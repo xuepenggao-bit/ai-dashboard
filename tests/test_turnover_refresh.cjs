@@ -56,7 +56,7 @@ test('lunch and after close still permit due catch-up and retain genuine snapsho
 });
 test('independent timer, tab access and Safari resume are wired without refreshing other market panels',()=>{
   assert.match(html,/setInterval\(_refreshTurnoverIfDue,30000\)/);
-  assert.match(html,/if\(tab==='tPort'\)\{ refreshPortAll\(true\); _refreshTurnoverIfDue\(\); \}/);
+  assert.match(html,/if\(tab==='tPort'\)\{ refreshPortAll\(true\); _refreshTurnoverIfDue\(\);/);
   const visibility=html.slice(html.indexOf("document.addEventListener('visibilitychange',function(){"));
   assert.match(visibility,/if\(!document.hidden\)\{[\s\S]*?_refreshTurnoverIfDue\(\)/);
   assert.match(visibility,/if\(e.persisted\)\{[\s\S]*?_refreshTurnoverIfDue\(\)/);

@@ -6732,7 +6732,7 @@ function _tabRefresh(idx){
   if(_TAB_TS[idx] && now-_TAB_TS[idx]<_TAB_THROTTLE) return; // 节流
   _TAB_TS[idx]=now;
   // 按标签页类型调用对应的动态数据刷新函数
-  if(tab==='tPort'){ refreshPortAll(true); _refreshTurnoverIfDue(); }  // 成交同期对比独立补查，不等待全市场统计。
+  if(tab==='tPort'){ refreshPortAll(true); _refreshTurnoverIfDue(); _refreshSectorVolumesIfDue(); }  // 成交与板块同期对比独立补查。
   else if(tab==='t0')    { refreshMacro(); }
   else if(tab==='tVal')   { fetchPortPrices(); fetchValData(); }
   else if(tab==='tHist') renderHistTable();
@@ -10684,6 +10684,8 @@ var _sectorVolumeCache = {};
 var _sectorVolumeFetching = false;
 var _sectorVolumeRestored = false;
 const _SECTOR_VOLUME_STORAGE = 'sector-close-snapshots-v1';
+const _SECTOR_VOLUME_REFRESH_INTERVAL=5*60*1000;
+var _sectorVolumeAttempts={}; // 按板块记录请求开始时间，失败也不反复重拉。
 
 function _sectorVolumeValid(data){
   const clock=_breadthBeijingClock();
@@ -10882,7 +10884,14 @@ async function _sectorVolumeCompare(meta){
   const cached=_sectorVolumeCache[meta.code];
   const clock=_breadthBeijingClock();
   if(cached&&cached.data.todayDate===clock.date&&clock.minute>=900&&_sectorVolumeIsClose(cached.data)) return cached.data;
-  if(cached&&cached.data&&Date.now()-cached.ts<25000) return cached.data;
+  // 常态五分钟；收盘未补齐时保留原来的短间隔，供独立收盘补查使用。
+  const interval=clock.minute>=900?25000:_SECTOR_VOLUME_REFRESH_INTERVAL;
+  const last=Math.max(cached&&cached.ts||0,_sectorVolumeAttempts[meta.code]||0);
+  if(last&&Date.now()-last<interval){
+    if(cached&&cached.data) return cached.data;
+    throw new Error('板块分钟数据稍后自动重试');
+  }
+  _sectorVolumeAttempts[meta.code]=Date.now();
   return _sectorVolumeRequest(meta);
 }
 
@@ -11080,7 +11089,7 @@ function _renderSectorVolume(meta,data,cached){
     +`</div></div><div class="market-turnover-chart-canvas">${chart||'<div class="market-turnover-chart-empty">分钟曲线暂不可用</div>'}</div></div>`
     +`<div class="sector-index-trend"><div class="sector-index-trend-head"><span class="sector-index-trend-title">${priceTitle}</span><strong class="sector-index-trend-change ${priceClass}"${pricePointText}>${priceText}</strong></div>`
     +`<div class="sector-index-trend-canvas">${priceChart||'<div class="sector-index-trend-empty">指数走势暂不可用</div>'}</div></div>`
-    +`<div class="sector-volume-foot">${meta.sourceName} · ${meta.code} · 东方财富分钟行情${data.delayed?' · 源延迟':''}${cached?' · 缓存':''}</div>`;
+    +`<div class="sector-volume-foot">${meta.sourceName} · ${meta.code} · 东方财富分钟行情${closed?'':' · 约5分钟更新'}${data.delayed?' · 源延迟':''}${cached?' · 缓存':''}</div>`;
   _updateSectorAmountShare(meta,data);
   const dateLabel=data.todayDate?data.todayDate.slice(5):'';
   if(ts) ts.textContent=(dateLabel?dateLabel+' ':'')+(data.asOf||data.tod)+(closed?' · 收盘':awaitingClose?' · 待收盘补齐':!sameTradingDay?' · 历史快照':'')+(cached?' · 已保存':'');
@@ -11110,6 +11119,20 @@ async function _doFetchSectorVolumes(){
 }
 
 function fetchSectorVolumes(){return _doFetchSectorVolumes();}
+
+function _refreshSectorVolumesIfDue(){
+  const tab=document.getElementById('tPort');
+  if(document.hidden||!tab||!tab.classList.contains('active')||_sectorVolumeFetching) return;
+  _sectorVolumeRestore();
+  const now=Date.now(),clock=_breadthBeijingClock();
+  const due=_SECTOR_VOLUME_META.some(meta=>{
+    const saved=_sectorVolumeCache[meta.code];
+    if(saved&&saved.data.todayDate===clock.date&&clock.minute>=900&&_sectorVolumeIsClose(saved.data)) return false;
+    const last=Math.max(saved&&saved.ts||0,_sectorVolumeAttempts[meta.code]||0);
+    return !last||now-last>=_SECTOR_VOLUME_REFRESH_INTERVAL;
+  });
+  if(due) return _doFetchSectorVolumes().catch(e=>console.warn('[板块同期自动刷新]',e.message));
+}
 
 // 主行情定时器收盘后会停止；三个板块单独补取最后一分钟，不牵动其它模块。
 var _sectorCloseAttempt=0;
@@ -13245,6 +13268,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   fetchMainFlow();      // 初始化时同时拉取主力净流入榜与净流出榜
   fetchMarketBreadth(); // 涨跌统计恢复有效快照，再异步拉取东方财富最新分布
   setInterval(_refreshTurnoverIfDue,30000); // 仅轻量检查到期，数据请求每5分钟一次，避免定时器与缓存相位错开漏刷。
+  setInterval(_refreshSectorVolumesIfDue,30000); // 三个板块同样独立按五分钟到期更新，不依赖股价档位。
   setInterval(()=>_refreshMarketPanelsAfterSession(false),60000);
   fetchNews(true);    // 首次打开立即强制读取最新要闻与自选股资讯
   setInterval(function(){
@@ -13257,6 +13281,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(!document.hidden){
       try{ fetchNews(true); }catch(e){}
       _refreshTurnoverIfDue();
+      _refreshSectorVolumesIfDue();
       _refreshVisibleMacroBreadth(true);
       _refreshMarketPanelsAfterSession(true);
     }
@@ -13265,6 +13290,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(e.persisted){
       try{ fetchNews(true); }catch(err){}
       _refreshTurnoverIfDue();
+      _refreshSectorVolumesIfDue();
       _refreshVisibleMacroBreadth(true);
       _refreshMarketPanelsAfterSession(true);
     }
