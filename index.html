@@ -6732,7 +6732,7 @@ function _tabRefresh(idx){
   if(_TAB_TS[idx] && now-_TAB_TS[idx]<_TAB_THROTTLE) return; // 节流
   _TAB_TS[idx]=now;
   // 按标签页类型调用对应的动态数据刷新函数
-  if(tab==='tPort'){ refreshPortAll(true); }  // 切到组合页：强制全刷（A档优化：不再依赖 fetchPortPrices 的 finally 串行链）
+  if(tab==='tPort'){ refreshPortAll(true); _refreshTurnoverIfDue(); }  // 成交同期对比独立补查，不等待全市场统计。
   else if(tab==='t0')    { refreshMacro(); }
   else if(tab==='tVal')   { fetchPortPrices(); fetchValData(); }
   else if(tab==='tHist') renderHistTable();
@@ -10381,7 +10381,7 @@ async function _fetchBreadthSnapshot(){
   }
 }
 
-// 成交额分时每 3 分钟更新；逐市场保留最近交易日分钟数据，失败时继续显示有效快照。
+// 成交额同期对比每 5 分钟独立更新；逐市场保留最近交易日分钟数据，失败时继续显示有效快照。
 var _turnoverCmpCache = { ts:0, data:null };
 var _turnoverCmpPending = null;
 var _turnoverCmpAttempt = 0;
@@ -10390,6 +10390,7 @@ var _turnoverStorageLoaded = false;
 var _turnoverRenderPending = null;
 var _marketTurnoverSnapshot = { yi:0, date:'', tod:'', ts:0 };
 const _TURNOVER_STORAGE_KEY='market_turnover_minutes_v2';
+const _TURNOVER_REFRESH_INTERVAL=5*60*1000;
 
 function _turnoverParseRows(rows){
   const days={};
@@ -10472,7 +10473,7 @@ async function _turnoverFetchMinutes(url){
 async function _turnoverCompare(){
   _turnoverLoadSaved();
   if(_turnoverCmpPending) return _turnoverCmpPending;
-  if(Date.now()-_turnoverCmpAttempt<180000) return _turnoverCmpCache.data;
+  if(Date.now()-_turnoverCmpAttempt<_TURNOVER_REFRESH_INTERVAL) return _turnoverCmpCache.data;
   _turnoverCmpAttempt=Date.now();
   _turnoverCmpPending=(async()=>{
     const fetchMarket=async secid=>{
@@ -10548,6 +10549,15 @@ async function _doFetchTurnover(){
   try{return await _turnoverRenderPending;}finally{_turnoverRenderPending=null;}
 }
 
+function _refreshTurnoverIfDue(){
+  const tab=document.getElementById('tPort');
+  if(document.hidden||!tab||!tab.classList.contains('active')) return;
+  if(_turnoverRenderPending||_turnoverCmpPending) return;
+  if(_turnoverCmpAttempt&&Date.now()-_turnoverCmpAttempt<_TURNOVER_REFRESH_INTERVAL) return;
+  // 不依赖股价自动刷新档位；午休、收盘时仍可补齐并保留最终有效值。
+  return _doFetchTurnover().catch(e=>console.warn('[成交同期自动刷新]',e.message));
+}
+
 function _turnoverChartBox(cmp){
   const svg=_turnoverAmountChartSvg(cmp);
   if(!svg) return '<div class="market-turnover-chart-box"><div class="market-turnover-chart-empty">正在获取分时曲线，稍后自动重试</div></div>';
@@ -10559,7 +10569,7 @@ function _turnoverChartBox(cmp){
     +(isToday?'今日':cmp.todayDate.slice(5))+' '+fmt(cmp.todayCumYi)+'</span>'
     +(previous?'<span class="market-turnover-legend-item"><i class="market-turnover-legend-line yesterday" style="--turn-color:#94a3b8"></i>前日同期 '+fmt(cmp.yestSameYi)+'</span>':'')
     +'</div></div><div class="market-turnover-chart-canvas">'+svg+'</div>'
-    +'<div style="font-size:9px;color:#94a3b8;text-align:right">'+cmp.todayDate+' '+cmp.tod+' · 约3分钟更新'
+    +'<div style="font-size:9px;color:#94a3b8;text-align:right">'+cmp.todayDate+' '+cmp.tod+' · 约5分钟更新'
     +(isToday?'':' · 最近有效交易日')+(previous?'':' · 前日分时暂缺')+'</div></div>';
 }
 
@@ -13234,6 +13244,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   try{ _arPick(10, '10秒', false); }catch(e){ console.warn('[default auto-refresh]', e); }
   fetchMainFlow();      // 初始化时同时拉取主力净流入榜与净流出榜
   fetchMarketBreadth(); // 涨跌统计恢复有效快照，再异步拉取东方财富最新分布
+  setInterval(_refreshTurnoverIfDue,30000); // 仅轻量检查到期，数据请求每5分钟一次，避免定时器与缓存相位错开漏刷。
   setInterval(()=>_refreshMarketPanelsAfterSession(false),60000);
   fetchNews(true);    // 首次打开立即强制读取最新要闻与自选股资讯
   setInterval(function(){
@@ -13245,6 +13256,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.addEventListener('visibilitychange',function(){
     if(!document.hidden){
       try{ fetchNews(true); }catch(e){}
+      _refreshTurnoverIfDue();
       _refreshVisibleMacroBreadth(true);
       _refreshMarketPanelsAfterSession(true);
     }
@@ -13252,6 +13264,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   window.addEventListener('pageshow',function(e){
     if(e.persisted){
       try{ fetchNews(true); }catch(err){}
+      _refreshTurnoverIfDue();
       _refreshVisibleMacroBreadth(true);
       _refreshMarketPanelsAfterSession(true);
     }

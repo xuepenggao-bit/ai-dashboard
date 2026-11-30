@@ -31,7 +31,7 @@ module.exports = (async () => {
   assert.ok(context._turnoverAmountChartSvg(first).includes('mktTurnoverChart'), 'Today-only curve must render');
   const firstCalls = calls;
   await context._turnoverCompare();
-  assert.equal(calls, firstCalls, 'Repeated refresh must respect three-minute throttle');
+  assert.equal(calls, firstCalls, 'Repeated refresh must respect five-minute throttle');
 
   context._turnoverMergeDays('1.000001', context._turnoverParseRows(minuteRows(previous,[1e8,1e8,2e8])));
   context._turnoverMergeDays('0.399106', context._turnoverParseRows(minuteRows(previous,[2e8,2e8,2e8])));
