@@ -140,10 +140,18 @@ def merge_observations(old, incoming, sources, as_of, issues=None, superseded=No
             continue
         key, previous = observation_key(o), result.get(observation_key(o))
         if previous:
+            same_source = (sources[o["sourceId"]]["url"] == sources[previous["sourceId"]]["url"])
+            reviewed_source_correction = (same_source and o.get("correction") is True
+                                          and o.get("correctsSourceDate") == previous["disclosedAt"]
+                                          and rank(sources[o["sourceId"]]) >= rank(sources[previous["sourceId"]]))
             if o["basisKey"] != previous["basisKey"] and not o.get("basisChange"):
                 issues.append("Metric basis changed without review: " + str(key))
                 continue
-            if o["disclosedAt"] < previous["disclosedAt"]:
+            if o["disclosedAt"] < previous["disclosedAt"] and not reviewed_source_correction:
+                continue
+            if same_source and previous.get("correctsSourceDate") and not reviewed_source_correction:
+                # This reviewed transcript's publication date and range must
+                # not move when it is indexed or parsed again.
                 continue
             if o["disclosedAt"] == previous["disclosedAt"] and rank(sources[o["sourceId"]]) < rank(sources[previous["sourceId"]]):
                 continue
@@ -169,10 +177,16 @@ def company_id(series):
 
 
 def new_source(company, label, url, date, suffix):
-    if not allowed(url, OFFICIAL.get(company, ()) + MEDIA):
+    path = urlparse(url).path.lower()
+    official = (allowed(url, OFFICIAL.get(company, ()))
+                or (company == "anthropic" and allowed(url, ("sec.gov",))
+                    and path.startswith("/archives/edgar/data/2130357/"))
+                or (company == "openai" and allowed(url, ("group.softbank",))
+                    and path.startswith("/media/project/sbg/sbg/pdf/ir/presentations/")))
+    if not official and not allowed(url, MEDIA):
         raise ValueError("Untrusted source for " + company)
     ident = suffix + "-" + hashlib.sha256((url + date).encode()).hexdigest()[:12]
-    return {"id": ident, "name": label, "url": url, "date": date, "rank": "official" if allowed(url, OFFICIAL.get(company, ())) else "reliable_media"}
+    return {"id": ident, "name": label, "url": url, "date": date, "rank": "official" if official else "reliable_media"}
 
 
 def provider_updates(trend, series, as_of):
@@ -214,7 +228,8 @@ def provider_updates(trend, series, as_of):
                 continue
             period = str(c.get("metric_period") or c.get("effective_period") or disclosed[:7])
             effective = day(c.get("effective_date"))
-            date_metadata = {}
+            precision = c.get("precision")
+            date_metadata = {"effectiveDatePrecision": precision} if precision in ("month", "month_end") else {}
             if not effective and re.fullmatch(r"20\d{2}-\d{2}", period):
                 # Prior-month reports use a labelled plotting anchor; the field
                 # explicitly does not pretend that the exact measurement day
@@ -408,6 +423,13 @@ def build_cycle(seed, trend, previous=None, as_of=None, scanned=None, checked_at
         issues.extend(warnings + scan_issues)
         prior = copy.deepcopy((old.get(series["id"]) or {}).get("observations") or [])
         incoming = copy.deepcopy([*(series.get("observations") or []), *updates, *scan_updates])
+        # Retract only a fully identified legacy point known to have a wrongly
+        # assigned measurement period. Other evidence for that month is valid.
+        identity = ("period", "type", "effectiveDate", "sourceId", "valueUsdB")
+        retracted = {tuple(o[k] for k in identity) for o in series.get("retractedObservations", [])
+                     if all(o.get(k) is not None for k in identity)}
+        prior = [o for o in prior if tuple(o.get(k) for k in identity) not in retracted]
+        incoming = [o for o in incoming if tuple(o.get(k) for k in identity) not in retracted]
         # A series-level basis key identifies the same accounting concept even
         # when the human-readable explanatory sentence evolves.
         for o in [*prior, *incoming]:

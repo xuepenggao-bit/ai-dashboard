@@ -7,7 +7,10 @@ const html = fs.readFileSync(process.env.TEST_HTML || path.join(__dirname, '../i
 const start = html.indexOf("const PRE_KEY='preflight_log_v1';");
 const end = html.indexOf('// ── REFRESH', start);
 const tabStart = html.indexOf('function _tabRefresh(idx){');
-const tabEnd = html.indexOf('function switchTab(idx){', tabStart);
+const tabEnd = html.indexOf('let _aiIndustryResizePending', tabStart);
+const tabOrder = html.match(/const TAB_ORDER=(\[[^\]]+\]);/)?.[1].match(/t\w+/g);
+assert.deepEqual(tabOrder?.slice(-2), ['tPre', 'tTrade']);
+const preTab = tabOrder.indexOf('tPre');
 assert.ok(start > 0 && end > start && tabStart > 0 && tabEnd > tabStart, 'Expected preflight source boundaries');
 const source = html.slice(start, end) + '\n' + html.slice(tabStart, tabEnd);
 const KEY = 'preflight_log_v1';
@@ -54,8 +57,8 @@ function harness({cache = null, token = '', blockedStorage = false, rawCache, ha
   const note = element('note'); note.dataset = {q: 'q4note'};
   const ctx = vm.createContext({Date: Clock, Number, Math, Promise, AbortController,
     console: {log() {}, warn() {}, error() {}},
-    TAB_ORDER: ['tPort', 't0', 'tHist', 'tPre', 'tTrade', 'tVal', 'tStage'],
-    _TAB_TS: {3: NOW}, _TAB_THROTTLE: 30000, PORT_GH_REPO: 'test/dashboard',
+    TAB_ORDER: tabOrder,
+    _TAB_TS: {[preTab]: NOW}, _TAB_THROTTLE: 30000, PORT_GH_REPO: 'test/dashboard',
     setTimeout(fn, delay) { const id = ++timerId; timers.set(id, {fn, at: now + delay}); return id; },
     clearTimeout(id) { timers.delete(id); },
     confirm: () => true,
@@ -103,7 +106,7 @@ module.exports = (async () => {
   await test('first visit renders all cached rows despite boot throttle', async () => {
     const remote = deferred(), log = history(77);
     const h = harness({cache: log, handler: () => remote.promise});
-    h.ctx._tabRefresh(3);
+    h.ctx._tabRefresh(preTab);
     assert.equal((h.element('preHist').innerHTML.match(/<tr style=/g) || []).length, 78);
     assert.equal(h.requests.length, 1, 'first tab access starts refresh despite _TAB_TS[3]');
     assert.equal(h.state('_PRE.q1'), '平稳');

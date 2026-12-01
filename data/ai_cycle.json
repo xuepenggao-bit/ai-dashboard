@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-12-01",
-  "updatedAt": "2026-11-19T04:39:43+08:00",
-  "lastChecked": "2026-12-01T15:00:48+08:00",
-  "evidenceVersion": "30bdc1dcf0620bda50b96f07461468826443c3a030592f188a2c279c83db2107",
+  "updatedAt": "2026-12-01T16:28:18+08:00",
+  "lastChecked": "2026-12-01T16:29:27+08:00",
+  "evidenceVersion": "2d10e719be8f5ad8d4c497cf762cc799f6370f11ba463b783141166393166b5f",
   "series": [
     {
       "id": "capex-alphabet",
@@ -42,32 +42,36 @@
         {
           "period": "CY2026",
           "effectiveDate": "2026-12-31",
-          "disclosedAt": "2026-11-18",
-          "valueUsdB": 205.0,
-          "lowUsdB": 205.0,
+          "disclosedAt": "2026-10-28",
+          "valueUsdB": 200.0,
+          "lowUsdB": 195.0,
           "highUsdB": 205.0,
           "type": "guidance",
-          "basis": "CY2026 · 公司正式Capex指引",
+          "basis": "CY2026 · 公司整体Capex，主要为技术基础设施；Q3实际$51.355B不能替代全年指引",
           "basisKey": "cash_ppe",
+          "sourceId": "alphabet-2026-guide",
           "comparable": true,
-          "comparisonNote": null,
-          "sourceId": "capex-cafd3e9759bf"
+          "correction": true,
+          "correctsSourceDate": "2026-11-18",
+          "correctionNote": "恢复原10月28日业绩会195–205B区间；11月18日为同一业绩会的搜索采集误标，不是新指引。"
         }
       ],
       "unit": "USD billion",
       "latest": {
         "period": "CY2026",
         "effectiveDate": "2026-12-31",
-        "disclosedAt": "2026-11-18",
-        "valueUsdB": 205.0,
-        "lowUsdB": 205.0,
+        "disclosedAt": "2026-10-28",
+        "valueUsdB": 200.0,
+        "lowUsdB": 195.0,
         "highUsdB": 205.0,
         "type": "guidance",
-        "basis": "CY2026 · 公司正式Capex指引",
+        "basis": "CY2026 · 公司整体Capex，主要为技术基础设施；Q3实际$51.355B不能替代全年指引",
         "basisKey": "cash_ppe",
+        "sourceId": "alphabet-2026-guide",
         "comparable": true,
-        "comparisonNote": null,
-        "sourceId": "capex-cafd3e9759bf"
+        "correction": true,
+        "correctsSourceDate": "2026-11-18",
+        "correctionNote": "恢复原10月28日业绩会195–205B区间；11月18日为同一业绩会的搜索采集误标，不是新指引。"
       }
     },
     {
@@ -273,7 +277,8 @@
         "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q2/CoreWeave-Q2-26-Earnings-Presentation.pdf",
         "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000429/crwv2026convertpresentat.htm",
         "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000362/coreweave2q26earningspress.htm",
-        "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm"
+        "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm",
+        "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx"
       ],
       "guidanceRevisions": [
         {
@@ -313,6 +318,18 @@
             "crwv_q2_2026_outlook"
           ],
           "sourceLocation": "PDF p3"
+        },
+        {
+          "date": "2026-11-10",
+          "fiscalYear": 2026,
+          "event": "raised_lower_bound",
+          "metric": "company_defined_capex",
+          "low": 37,
+          "high": 39,
+          "midpoint": 38,
+          "sourceIds": [
+            "crwv-q3-1110"
+          ]
         }
       ],
       "observations": [
@@ -353,40 +370,40 @@
         {
           "period": "CY2026",
           "effectiveDate": "2026-12-31",
-          "disclosedAt": "2026-08-11",
-          "valueUsdB": 37.0,
-          "lowUsdB": 35.0,
+          "disclosedAt": "2026-11-10",
+          "valueUsdB": 38.0,
+          "lowUsdB": 37.0,
           "highUsdB": 39.0,
           "type": "guidance",
           "basis": "公司定义Capex，包含融资租赁并扣在建工程变化",
           "basisKey": "capex_incurred",
           "basisChange": false,
-          "sourceId": "crwv_q2_2026_outlook",
+          "sourceId": "crwv-q3-1110",
           "sourceIds": [
-            "crwv_q2_2026_outlook"
+            "crwv-q3-1110"
           ],
           "comparable": true,
-          "comparisonNote": "截至 2026-11-01 可核验的最新全年指引。不要标记为 FY2026 实际。"
+          "comparisonNote": "11/10 财报将下限由350亿美元提高到370亿美元；非已发生支出。"
         }
       ],
       "unit": "USD billion",
       "latest": {
         "period": "CY2026",
         "effectiveDate": "2026-12-31",
-        "disclosedAt": "2026-08-11",
-        "valueUsdB": 37.0,
-        "lowUsdB": 35.0,
+        "disclosedAt": "2026-11-10",
+        "valueUsdB": 38.0,
+        "lowUsdB": 37.0,
         "highUsdB": 39.0,
         "type": "guidance",
         "basis": "公司定义Capex，包含融资租赁并扣在建工程变化",
         "basisKey": "capex_incurred",
         "basisChange": false,
-        "sourceId": "crwv_q2_2026_outlook",
+        "sourceId": "crwv-q3-1110",
         "sourceIds": [
-          "crwv_q2_2026_outlook"
+          "crwv-q3-1110"
         ],
         "comparable": true,
-        "comparisonNote": "截至 2026-11-01 可核验的最新全年指引。不要标记为 FY2026 实际。"
+        "comparisonNote": "11/10 财报将下限由350亿美元提高到370亿美元；非已发生支出。"
       }
     },
     {
@@ -403,7 +420,8 @@
         "https://assets.nebius.com/assets/dca799f8-35e6-4d27-b267-574d56c60974/Transcript_MS%20Conference.pdf",
         "https://www.sec.gov/Archives/edgar/data/1513845/000110465926094568/tm2622968d1_ex99-1.htm",
         "https://www.sec.gov/Archives/edgar/data/1513845/000110465926094568/tm2622968d1_ex99-2.htm",
-        "https://nebius.com/investor-hub"
+        "https://nebius.com/investor-hub",
+        "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm"
       ],
       "guidanceRevisions": [
         {
@@ -448,6 +466,30 @@
             "nbis_q2_2026_call_reproduction"
           ],
           "sourceQualification": "官方信函确认重申全年指引，20–25 金额来自管理层业绩会。"
+        },
+        {
+          "date": "2026-11-12",
+          "fiscalYear": 2026,
+          "event": "raised_to_point",
+          "metric": "management_capex_guidance",
+          "low": 27,
+          "high": 27,
+          "midpoint": 27,
+          "sourceIds": [
+            "nebius-q3-1112"
+          ]
+        },
+        {
+          "date": "2026-11-12",
+          "fiscalYear": 2027,
+          "event": "initial_guidance",
+          "metric": "management_capex_guidance",
+          "low": 40,
+          "high": 45,
+          "midpoint": 42.5,
+          "sourceIds": [
+            "nebius-q3-1112"
+          ]
         }
       ],
       "observations": [
@@ -490,44 +532,56 @@
         {
           "period": "CY2026",
           "effectiveDate": "2026-12-31",
-          "disclosedAt": "2026-08-12",
-          "valueUsdB": 22.5,
-          "lowUsdB": 20.0,
-          "highUsdB": 25.0,
+          "disclosedAt": "2026-11-12",
+          "valueUsdB": 27.0,
+          "lowUsdB": 27.0,
+          "highUsdB": 27.0,
           "type": "guidance",
           "basis": "管理层口述全年Capex指引，金额以官方录音及管理层转录交叉核验",
           "basisKey": "company_reported_capex",
           "basisChange": true,
-          "sourceId": "nbis_q2_2026_call_reproduction",
+          "sourceId": "nebius-q3-1112",
           "sourceIds": [
-            "nbis_q2_2026_letter",
-            "nbis_q2_2026_webcast",
-            "nbis_q2_2026_call_reproduction"
+            "nebius-q3-1112"
           ],
           "comparable": false,
-          "comparisonNote": "官方信函写明全年指引重申，但不列 20–25 金额；具体金额可从官方业绩会录音核对，本次文字复核使用该管理层原话的第三方转录，不能标成 SEC 财报表格内数字。"
+          "comparisonNote": "管理层将2026公司口径资本开支由200–250亿美元调整为约270亿美元；不作跨口径同比。"
+        },
+        {
+          "period": "CY2027",
+          "effectiveDate": "2027-12-31",
+          "disclosedAt": "2026-11-12",
+          "valueUsdB": 42.5,
+          "lowUsdB": 40.0,
+          "highUsdB": 45.0,
+          "type": "guidance",
+          "basis": "历史为现金购置固定资产及无形资产；2026为管理层业绩会口述Capex指引，未取得完整口径桥接",
+          "basisKey": "company_reported_capex",
+          "sourceId": "nebius-q3-1112",
+          "sourceIds": [
+            "nebius-q3-1112"
+          ],
+          "comparable": false,
+          "comparisonNote": "2027年管理层计划；预付款及基于现有合同的融资预计覆盖75%–85%，不是已落实的融资或已发生支出。"
         }
       ],
       "unit": "USD billion",
       "latest": {
-        "period": "CY2026",
-        "effectiveDate": "2026-12-31",
-        "disclosedAt": "2026-08-12",
-        "valueUsdB": 22.5,
-        "lowUsdB": 20.0,
-        "highUsdB": 25.0,
+        "period": "CY2027",
+        "effectiveDate": "2027-12-31",
+        "disclosedAt": "2026-11-12",
+        "valueUsdB": 42.5,
+        "lowUsdB": 40.0,
+        "highUsdB": 45.0,
         "type": "guidance",
-        "basis": "管理层口述全年Capex指引，金额以官方录音及管理层转录交叉核验",
+        "basis": "历史为现金购置固定资产及无形资产；2026为管理层业绩会口述Capex指引，未取得完整口径桥接",
         "basisKey": "company_reported_capex",
-        "basisChange": true,
-        "sourceId": "nbis_q2_2026_call_reproduction",
+        "sourceId": "nebius-q3-1112",
         "sourceIds": [
-          "nbis_q2_2026_letter",
-          "nbis_q2_2026_webcast",
-          "nbis_q2_2026_call_reproduction"
+          "nebius-q3-1112"
         ],
         "comparable": false,
-        "comparisonNote": "官方信函写明全年指引重申，但不列 20–25 金额；具体金额可从官方业绩会录音核对，本次文字复核使用该管理层原话的第三方转录，不能标成 SEC 财报表格内数字。"
+        "comparisonNote": "2027年管理层计划；预付款及基于现有合同的融资预计覆盖75%–85%，不是已落实的融资或已发生支出。"
       }
     },
     {
@@ -602,28 +656,18 @@
         {
           "period": "2026-09",
           "effectiveDate": "2026-09-30",
-          "disclosedAt": "2026-10-08",
+          "effectiveDatePrecision": "disclosed_month_plot_anchor",
+          "disclosedAt": "2026-11-10",
           "valueUsdB": 50.0,
           "type": "run_rate",
           "basis": "公司/媒体报告的annualized revenue run-rate；公司2026年1月CFO文章亦称ARR。公开披露含订阅、API及其它业务，不能简单当合同续费ARR。部分云渠道按净额记录，未取得完整审计口径桥接。",
           "basisKey": "annualized_revenue_run_rate",
-          "sourceId": "arr-2d6d57cff1a5",
+          "sourceId": "softbank-openai-1110",
+          "comparison": "~",
+          "note": "软银投资简报列9月约500亿美元，使用月末作绘图定位；不新增虚构10月观测。",
           "correction": true,
-          "correctionNote": "同一测量期的会计/比较口径修正，不是一个新的后续月份经营读数；不能据此计算负增长或触发行业阶段退档。",
-          "lowUsdB": null,
-          "highUsdB": null
-        },
-        {
-          "period": "2026-10",
-          "effectiveDate": "2026-10-09",
-          "disclosedAt": "2026-10-09",
-          "valueUsdB": 50.0,
-          "type": "run_rate",
-          "basis": "annualized_revenue_run_rate",
-          "basisKey": "annualized_revenue_run_rate",
-          "sourceId": "arr-ed0960c18b82",
-          "effectiveDatePrecision": "disclosed_as_of",
-          "dateNote": "Milestone known as of disclosure date; exact measurement day not inferred.",
+          "correctionNote": "10月8日Reuters称9月运行率接近500亿美元；此前约700亿美元主要涉及为对比Anthropic而做的口径模拟/投资人推算。将同一9月末观察修正为约500亿，不在曲线画700亿→500亿的经营下降。",
+          "previousReportedValueUsdB": 70,
           "lowUsdB": null,
           "highUsdB": null
         }
@@ -649,18 +693,32 @@
           "note": "10月媒体亦报道年底约700亿美元目标，与被修正的9月700亿不是同一个数据点；本次未取得足够官方核验，暂不作为曲线或阶段实际信号。"
         }
       ],
+      "retractedObservations": [
+        {
+          "period": "2026-10",
+          "type": "run_rate",
+          "effectiveDate": "2026-10-09",
+          "sourceId": "arr-ed0960c18b82",
+          "valueUsdB": 50,
+          "reason": "这篇10月文章报道的是9月约500亿美元，不是另一笔10月观测。"
+        }
+      ],
       "unit": "USD billion",
       "latest": {
-        "period": "2026-10",
-        "effectiveDate": "2026-10-09",
-        "disclosedAt": "2026-10-09",
+        "period": "2026-09",
+        "effectiveDate": "2026-09-30",
+        "effectiveDatePrecision": "disclosed_month_plot_anchor",
+        "disclosedAt": "2026-11-10",
         "valueUsdB": 50.0,
         "type": "run_rate",
-        "basis": "annualized_revenue_run_rate",
+        "basis": "公司/媒体报告的annualized revenue run-rate；公司2026年1月CFO文章亦称ARR。公开披露含订阅、API及其它业务，不能简单当合同续费ARR。部分云渠道按净额记录，未取得完整审计口径桥接。",
         "basisKey": "annualized_revenue_run_rate",
-        "sourceId": "arr-ed0960c18b82",
-        "effectiveDatePrecision": "disclosed_as_of",
-        "dateNote": "Milestone known as of disclosure date; exact measurement day not inferred.",
+        "sourceId": "softbank-openai-1110",
+        "comparison": "~",
+        "note": "软银投资简报列9月约500亿美元，使用月末作绘图定位；不新增虚构10月观测。",
+        "correction": true,
+        "correctionNote": "10月8日Reuters称9月运行率接近500亿美元；此前约700亿美元主要涉及为对比Anthropic而做的口径模拟/投资人推算。将同一9月末观察修正为约500亿，不在曲线画700亿→500亿的经营下降。",
+        "previousReportedValueUsdB": 70,
         "lowUsdB": null,
         "highUsdB": null
       }
@@ -772,6 +830,36 @@
           "dateNote": "Month-end plotting anchor; source only identified the month.",
           "lowUsdB": null,
           "highUsdB": null
+        },
+        {
+          "period": "2026-09",
+          "effectiveDate": "2026-09-30",
+          "effectiveDatePrecision": "month_end",
+          "disclosedAt": "2026-11-19",
+          "valueUsdB": 71.0,
+          "type": "run_rate",
+          "basis": "S-1定义：测量日前28天consumption-based fees×13，加测量日当月subscription fees×12。是短期用量/订阅年化指标，不是合同ARR，也非GAAP营收。云渠道gross呈现与OpenAI部分net呈现不同。",
+          "basisKey": "annualized_revenue_run_rate",
+          "sourceId": "anthrop-424b4-1119",
+          "comparison": "~",
+          "note": "10月末810亿美元减公司披露增加的100亿美元；约数推导。",
+          "lowUsdB": null,
+          "highUsdB": null
+        },
+        {
+          "period": "2026-10",
+          "effectiveDate": "2026-10-31",
+          "effectiveDatePrecision": "month_end",
+          "disclosedAt": "2026-11-19",
+          "valueUsdB": 81.0,
+          "type": "run_rate",
+          "basis": "S-1定义：测量日前28天consumption-based fees×13，加测量日当月subscription fees×12。是短期用量/订阅年化指标，不是合同ARR，也非GAAP营收。云渠道gross呈现与OpenAI部分net呈现不同。",
+          "basisKey": "annualized_revenue_run_rate",
+          "sourceId": "anthrop-424b4-1119",
+          "comparison": "~",
+          "note": "公司最终招股书披露；不是合同ARR或GAAP营收。",
+          "lowUsdB": null,
+          "highUsdB": null
         }
       ],
       "corrections": [],
@@ -786,16 +874,17 @@
       ],
       "unit": "USD billion",
       "latest": {
-        "period": "2026-07",
-        "effectiveDate": "2026-07-31",
-        "disclosedAt": "2026-08-18",
-        "valueUsdB": 65.0,
+        "period": "2026-10",
+        "effectiveDate": "2026-10-31",
+        "effectiveDatePrecision": "month_end",
+        "disclosedAt": "2026-11-19",
+        "valueUsdB": 81.0,
         "type": "run_rate",
-        "basis": "annualized_revenue_run_rate",
+        "basis": "S-1定义：测量日前28天consumption-based fees×13，加测量日当月subscription fees×12。是短期用量/订阅年化指标，不是合同ARR，也非GAAP营收。云渠道gross呈现与OpenAI部分net呈现不同。",
         "basisKey": "annualized_revenue_run_rate",
-        "sourceId": "arr-e084844b6f11",
-        "effectiveDatePrecision": "month",
-        "dateNote": "Month-end plotting anchor; source only identified the month.",
+        "sourceId": "anthrop-424b4-1119",
+        "comparison": "~",
+        "note": "公司最终招股书披露；不是合同ARR或GAAP营收。",
         "lowUsdB": null,
         "highUsdB": null
       }
@@ -887,6 +976,25 @@
         "fact": "截至及期后披露的约8954亿美元采购与租赁承诺中，约698亿美元将在2026年9月末之后12个月到期；绝大多数承诺涉及算力与基础设施，不是已发生Capex，也不得与云厂商资本开支相加。",
         "sourceId": "anth-s1a-20261102",
         "companyId": "anthropic"
+      },
+      {
+        "companyId": "anthropic",
+        "effectiveDate": "2026-09-30",
+        "disclosedAt": "2026-11-19",
+        "metric": "purchase_and_lease_commitments_next_12_months",
+        "valueUsdB": 70.7,
+        "status": "issuer_filing_forward_contractual_obligations",
+        "fact": "最终招股书修订：总承诺约9,009亿美元、9月末后12个月到期约707亿美元。跨多年采购与租赁，不计入年度Capex。",
+        "sourceId": "anthrop-424b4-1119"
+      },
+      {
+        "companyId": "anthropic",
+        "effectiveDate": "2026-11-20",
+        "disclosedAt": "2026-11-25",
+        "metric": "ipo_close",
+        "status": "issuer_filing",
+        "fact": "11月20日完成IPO，含超额配售合计11.27亿股，以每股83美元发售；所含老股不是公司募集。",
+        "sourceId": "anthrop-8k-1125"
       }
     ],
     "comparisonCaveat": "OpenAI与Anthropic对部分云渠道收入采用不同的gross/net呈现，不能将两条运行率金额直接视作同口径市场份额。Anthropic在S-1中定义的运行率为近28天用量费×13，加当月订阅费×12；既非已签约经常收入，也非未来一年业绩承诺。",
@@ -1366,6 +1474,48 @@
         "anth-s1a-20261102"
       ],
       "note": "公司按整数披露GAAP经营利润率；上季+8%，当季调整后15%不替代GAAP。"
+    },
+    {
+      "companyId": "coreweave",
+      "company": "CoreWeave",
+      "metric": "gaap_net_loss",
+      "value": -0.709,
+      "note": "会计净亏损，非现金消耗。",
+      "period": "2026-Q3",
+      "unit": "USD billion",
+      "effectiveDate": "2026-09-30",
+      "disclosedAt": "2026-11-10",
+      "sourceIds": [
+        "crwv-q3-1110"
+      ]
+    },
+    {
+      "companyId": "coreweave",
+      "company": "CoreWeave",
+      "metric": "revenue_backlog",
+      "value": 132.5,
+      "note": "含有条件生效的容量，尚非当期收入。",
+      "period": "2026-Q3",
+      "unit": "USD billion",
+      "effectiveDate": "2026-09-30",
+      "disclosedAt": "2026-11-10",
+      "sourceIds": [
+        "crwv-q3-1110"
+      ]
+    },
+    {
+      "companyId": "nebius",
+      "company": "Nebius",
+      "metric": "gaap_revenue",
+      "value": 0.9808,
+      "note": "同比+571%，含约3.25亿美元轻资产项目非经常性收入。",
+      "period": "2026-Q3",
+      "unit": "USD billion",
+      "effectiveDate": "2026-09-30",
+      "disclosedAt": "2026-11-12",
+      "sourceIds": [
+        "nebius-q3-1112"
+      ]
     }
   ],
   "sources": [
@@ -1705,9 +1855,10 @@
     {
       "id": "alphabet-2026-guide",
       "name": "Alphabet 2026 Q3官方业绩会 · CFO Anat Ashkenazi",
-      "url": "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf",
+      "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx",
       "date": "2026-10-28",
-      "rank": "official"
+      "rank": "official",
+      "corroboratingUrl": "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf"
     },
     {
       "id": "microsoft-annual-history",
@@ -1868,6 +2019,77 @@
       "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx",
       "date": "2026-11-18",
       "rank": "official"
+    },
+    {
+      "id": "anthrop-424b4-1119",
+      "name": "SEC｜Anthropic 最终招股书",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "date": "2026-11-19",
+      "kind": "issuer_filing",
+      "rank": "official",
+      "verified": true,
+      "locator": "p.203 Run-Rate Revenue；Contractual Obligations"
+    },
+    {
+      "id": "anthrop-8k-1125",
+      "name": "SEC｜Anthropic IPO 交割",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm",
+      "date": "2026-11-25",
+      "kind": "issuer_filing",
+      "rank": "official",
+      "verified": true,
+      "locator": "Item 8.01"
+    },
+    {
+      "id": "crwv-q3-1110",
+      "name": "CoreWeave｜2026 Q3 财报",
+      "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx",
+      "date": "2026-11-10",
+      "kind": "issuer_release",
+      "rank": "official",
+      "verified": true,
+      "locator": "2026 Outlook；Consolidated results"
+    },
+    {
+      "id": "nebius-q3-1112",
+      "name": "SEC｜Nebius 2026 Q3 股东信",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+      "date": "2026-11-12",
+      "kind": "issuer_filing",
+      "rank": "official",
+      "verified": true,
+      "locator": "p.4、p.16；2027资本支出计划"
+    },
+    {
+      "id": "softbank-openai-1110",
+      "name": "软银集团｜FY2026 Q2 投资简报",
+      "url": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf#page=40",
+      "date": "2026-11-10",
+      "kind": "investor_disclosure",
+      "rank": "official",
+      "verified": true,
+      "locator": "p.40 OpenAI运行率"
+    },
+    {
+      "id": "capex-9a640890d0df",
+      "name": "Alphabet 2026 Q3官方业绩会 · CFO",
+      "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx",
+      "date": "2026-10-28",
+      "rank": "official"
+    },
+    {
+      "id": "arr-4857466a931d",
+      "name": "软银集团｜FY2026 Q2 投资简报",
+      "url": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf#page=40",
+      "date": "2026-11-10",
+      "rank": "official"
+    },
+    {
+      "id": "arr-f88c79aba0a5",
+      "name": "SEC｜Anthropic 最终招股书",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "date": "2026-11-19",
+      "rank": "official"
     }
   ],
   "notes": [
@@ -1950,13 +2172,11 @@
         "amazon-2026-guide",
         "meta-2026-guide"
       ]
-    }
+    },
+    "2026-12-01：增加Anthropic终版招股书及IPO交割证据，更新CoreWeave公司指引与Nebius 2027管理层计划；观察值与披露日不同。"
   ],
   "quality": {
-    "issues": [
-      "coreweave page: 403 Client Error: Forbidden for url: https://www.sec.gov/Archives/edgar/data/1769628/000176962826000429/crwv2026convertpresentat.htm",
-      "coreweave page: Redirect left issuer domain"
-    ],
+    "issues": [],
     "supersededObservations": [
       {
         "observation": {
@@ -1974,6 +2194,70 @@
         },
         "replacedBySourceId": "capex-cafd3e9759bf",
         "correction": false
+      },
+      {
+        "observation": {
+          "period": "CY2026",
+          "effectiveDate": "2026-12-31",
+          "disclosedAt": "2026-08-11",
+          "valueUsdB": 37.0,
+          "lowUsdB": 35.0,
+          "highUsdB": 39.0,
+          "type": "guidance",
+          "basis": "公司定义Capex，包含融资租赁并扣在建工程变化",
+          "basisKey": "capex_incurred",
+          "basisChange": false,
+          "sourceId": "crwv_q2_2026_outlook",
+          "sourceIds": [
+            "crwv_q2_2026_outlook"
+          ],
+          "comparable": true,
+          "comparisonNote": "截至 2026-11-01 可核验的最新全年指引。不要标记为 FY2026 实际。"
+        },
+        "replacedBySourceId": "crwv-q3-1110",
+        "correction": false
+      },
+      {
+        "observation": {
+          "period": "CY2026",
+          "effectiveDate": "2026-12-31",
+          "disclosedAt": "2026-08-12",
+          "valueUsdB": 22.5,
+          "lowUsdB": 20.0,
+          "highUsdB": 25.0,
+          "type": "guidance",
+          "basis": "管理层口述全年Capex指引，金额以官方录音及管理层转录交叉核验",
+          "basisKey": "company_reported_capex",
+          "basisChange": true,
+          "sourceId": "nbis_q2_2026_call_reproduction",
+          "sourceIds": [
+            "nbis_q2_2026_letter",
+            "nbis_q2_2026_webcast",
+            "nbis_q2_2026_call_reproduction"
+          ],
+          "comparable": false,
+          "comparisonNote": "官方信函写明全年指引重申，但不列 20–25 金额；具体金额可从官方业绩会录音核对，本次文字复核使用该管理层原话的第三方转录，不能标成 SEC 财报表格内数字。"
+        },
+        "replacedBySourceId": "nebius-q3-1112",
+        "correction": false
+      },
+      {
+        "observation": {
+          "period": "CY2026",
+          "effectiveDate": "2026-12-31",
+          "disclosedAt": "2026-11-18",
+          "valueUsdB": 205.0,
+          "lowUsdB": 205.0,
+          "highUsdB": 205.0,
+          "type": "guidance",
+          "basis": "CY2026 · 公司正式Capex指引",
+          "basisKey": "cash_ppe",
+          "comparable": true,
+          "comparisonNote": null,
+          "sourceId": "capex-cafd3e9759bf"
+        },
+        "replacedBySourceId": "alphabet-2026-guide",
+        "correction": true
       }
     ],
     "hasNumericObservations": true,

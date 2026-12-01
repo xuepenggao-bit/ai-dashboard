@@ -501,7 +501,7 @@ _CAPEX_RE = re.compile(
 )
 _CAPEX_RANGE_RE = re.compile(
     r"(?<![\d.])\$?\s*([0-9]{1,3}(?:\.[0-9]+)?)\s*"
-    r"(billion|bn|million|mn)?\s*(to|through|[-–—]|and)\s*"
+    r"(billion|bn|million|mn)?\s*(to|through|[-‐‑‒–—−]|and)\s*"
     r"\$?\s*([0-9]{1,3}(?:\.[0-9]+)?)\s*(billion|bn|million|mn)\b", re.I
 )
 
@@ -1066,6 +1066,12 @@ def _arr_numeric_rejection(base, key, candidate):
     if previous_basis in explicit_bases and basis in explicit_bases and previous_basis != basis and not candidate.get("correction"):
         return "run-rate accounting basis changed without a reviewed correction"
     previous_value = _number(latest.get("arr_yi"))
+    if (previous_period and period != previous_period
+            and _normalized_source_url(candidate.get("source_url") or "")
+            == _normalized_source_url(latest.get("source_url") or "")):
+        return "same source cannot create a new measurement period"
+    if period == previous_period and latest.get("verified_filing") and not candidate.get("verified_filing"):
+        return "preserve the verified filing for this measurement period"
     if previous_date == date and previous_value is not None and value != previous_value and not candidate.get("correction"):
         return "same-date conflicting numeric milestone requires correction evidence"
     return ""
@@ -1179,6 +1185,11 @@ def main():
                 rejection_reasons.append("missing source date")
             elif previous_date and source_date < previous_date:
                 rejection_reasons.append("older source date")
+            elif (previous.get("source_tag") and
+                  _normalized_source_url(url) == _normalized_source_url(previous.get("source_url") or "")):
+                # A reviewed transcript is already tied to its original call
+                # date. Search recrawl dates and snippets cannot revise it.
+                rejection_reasons.append("reviewed source already recorded")
             if rejection_reasons:
                 print(
                     f"  [{key}] rejected "

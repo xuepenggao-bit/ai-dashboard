@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="assets/chain-monitor.css?v=20261116">
 <script defer src="assets/chain-monitor.js?v=20261116"></script>
 <link rel="stylesheet" href="assets/canslim-recommendations.css?v=20261101c">
-<script defer src="assets/canslim-recommendations.js?v=20261116"></script>
+<script defer src="assets/canslim-recommendations.js?v=20261201"></script>
 <script defer src="assets/valuation-hk.js?v=20261104a"></script>
 <link rel="stylesheet" href="assets/valuation-table.css?v=20261105a">
 <script defer src="assets/broker-forecasts.js?v=20261105-f9dd1c5c"></script>
@@ -142,10 +142,10 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
 .tabs-inner .tab:nth-child(1){--tab-c:#2563eb;--tab-sh:rgba(37,99,235,.34)}   /* 投资组合 */
 .tabs-inner .tab:nth-child(2){--tab-c:#7c3aed;--tab-sh:rgba(124,58,237,.32)}  /* 宏观趋势 */
 .tabs-inner .tab:nth-child(3){--tab-c:#4f46e5;--tab-sh:rgba(79,70,229,.32)}   /* 历史持仓 */
-.tabs-inner .tab:nth-child(4){--tab-c:#b45309;--tab-sh:rgba(180,83,9,.30)}    /* 盘前自检 */
-.tabs-inner .tab:nth-child(5){--tab-c:#475569;--tab-sh:rgba(71,85,105,.30)}   /* 交易系统 */
-.tabs-inner .tab:nth-child(6){--tab-c:#d97706;--tab-sh:rgba(217,119,6,.32)}   /* 估值分析 */
-.tabs-inner .tab:nth-child(7){--tab-c:#0d9488;--tab-sh:rgba(13,148,136,.32)}  /* 产业链监控 */
+.tabs-inner .tab:nth-child(4){--tab-c:#d97706;--tab-sh:rgba(217,119,6,.32)}   /* 估值分析 */
+.tabs-inner .tab:nth-child(5){--tab-c:#0d9488;--tab-sh:rgba(13,148,136,.32)}  /* 产业链监控 */
+.tabs-inner .tab:nth-child(6){--tab-c:#b45309;--tab-sh:rgba(180,83,9,.30)}    /* 盘前自检 */
+.tabs-inner .tab:nth-child(7){--tab-c:#475569;--tab-sh:rgba(71,85,105,.30)}   /* 交易系统 */
 /* 盘前自检问卷 */
 #tPre .pcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin-bottom:16px}
 #tPre .pcard h3{font-size:14px;font-weight:800;color:var(--text);margin:0 0 4px;display:flex;align-items:center;gap:8px}
@@ -963,10 +963,10 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
     <button class="tab active" onclick="switchTab(0)">💼 投资组合</button>
     <button class="tab" onclick="switchTab(1)">🌐 市场环境</button>
     <button class="tab" onclick="switchTab(2)">📋 历史持仓</button>
-    <button class="tab" onclick="switchTab(3)">🧭 盘前自检</button>
-    <button class="tab" onclick="switchTab(4)">📐 交易系统</button>
-    <button class="tab" onclick="switchTab(5)">📊 估值分析</button>
-    <button class="tab" onclick="switchTab(6)">🔴 产业链监控</button>
+    <button class="tab" onclick="switchTab(3)">📊 估值分析</button>
+    <button class="tab" onclick="switchTab(4)">🔴 产业链监控</button>
+    <button class="tab" onclick="switchTab(5)">🧭 盘前自检</button>
+    <button class="tab" onclick="switchTab(6)">📐 交易系统</button>
   </div>
 </nav>
 
@@ -2363,8 +2363,8 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
   <div class="g4 mb16">
     <div class="card">
       <div class="klabel">Hyperscaler总Capex 2026E <span style="background:#dcfce7;color:#166534;font-size:10px;padding:1px 5px;border-radius:3px;margin-left:4px">季报指引</span></div>
-      <div class="kval tb" id="kCapex26">$7,200–7,450亿</div>
-      <div class="kchange up" id="kYoy26">中值同比 +105.5%</div>
+      <div class="kval tb" id="kCapex26">—</div>
+      <div class="kchange neu" id="kYoy26">载入已核验指引…</div>
       <div class="tx3 mt4">Alphabet/MSFT/Amazon/Meta 指引合计</div>
     </div>
     <div class="card">
@@ -2376,8 +2376,8 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
     <div class="card">
       <div class="klabel">美股7姐妹 中位数TTM PE <span style="background:#fee2e2;color:#991b1b;font-size:10px;padding:1px 5px;border-radius:3px;margin-left:4px">2025A 参考</span></div>
       <div class="kval ty" id="kMag7Pe">36x</div>
-      <div class="kchange neu">均值 <span id="kMag7Avg">41x</span>，NVDA/TSLA拉高</div>
-      <div class="tx3 mt4">6只阶段4 · 1只阶段5(TSLA) · 无阶段3</div>
+      <div class="kchange neu">历史均值 <span id="kMag7Avg">—</span></div>
+      <div class="tx3 mt4">历史参考，不代表当前估值或 AI 周期阶段</div>
     </div>
     <div class="card">
       <div class="klabel">AI ETF 20日动量 <span style="background:#fee2e2;color:#7f1d1d;font-size:10px;padding:1px 5px;border-radius:3px;margin-left:4px">实时行情</span></div>
@@ -5516,7 +5516,7 @@ function _renderArrLatestEvent(d){
     .sort((a,b)=>String(b.source_date).localeCompare(String(a.source_date)));
   if(!events.length){ el.replaceChildren(); el.style.display='none'; return; }
   el.replaceChildren();
-  const allowed=['openai.com','anthropic.com','sec.gov','cnbc.com','reuters.com','bloomberg.com','bloomberglaw.com','axios.com','nytimes.com','ft.com','wsj.com'];
+  const allowed=['openai.com','anthropic.com','sec.gov','group.softbank','cnbc.com','reuters.com','bloomberg.com','bloomberglaw.com','axios.com','nytimes.com','ft.com','wsj.com'];
   // 两家公司分别展示；前瞻预期只作文字动态，不写入已实现里程碑曲线。
   events.forEach((event,index)=>{
     const row=document.createElement('div');
@@ -6700,7 +6700,7 @@ function renderValTable(){
 }
 
 // ── TAB ──────────────────────────────────────────────────────
-const TAB_ORDER=['tPort','t0','tHist','tPre','tTrade','tVal','tStage'];
+const TAB_ORDER=['tPort','t0','tHist','tVal','tStage','tPre','tTrade'];
 let _macroAutoFetched=false;
 const _TAB_TS={};  // 各标签页最近一次动态刷新的时间戳（用于节流）
 const _TAB_THROTTLE=30000; // 30秒内不重复刷新
@@ -13330,15 +13330,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     setTimeout(refreshMacro, 600);  // 宏观KPI/两融/成交量（等首屏行情请求基本完成后再拉）
   });
   const _tsEl=document.getElementById('tsEl'); if(_tsEl) _tsEl.textContent='最后更新: '+new Date().toLocaleString('zh-CN');
-  // 页面加载时已主动拉取所有动态数据，为各标签页初始化节流时间戳，
-  // 避免30秒内切换标签时立即重复请求（t0/t3为静态，不需要节流记录）
-  const _initTs=Date.now();
-  // 0(tPort) 不在此处预设：portInit 完成后 fetchPortPrices 会在 finally 里更新 _TAB_TS[0]，
-  // 确保节流起点是"实际取到价格的时刻"而不是"页面初始化时刻"，避免首次切换被误节流。
-  // 1(tVal)  不预加载，首次切换时立即拉取（同原逻辑）。
-  // 8(t3)    静态内容，无需节流。
-  // 产业链页不预设节流时间：首次访问要读取搬入的 AI 快照。
-  [2,3,5,7].filter(i=>TAB_ORDER[i]&&TAB_ORDER[i]!=='tPre').forEach(i=>_TAB_TS[i]=_initTs);
+  // 未在首屏实际取数的标签不预设节流；调换标签顺序也不会挡住首次刷新。
 });
 
 // Safari/手机浏览器会冻结后台标签页的定时器；恢复前台时主动补刷指数，

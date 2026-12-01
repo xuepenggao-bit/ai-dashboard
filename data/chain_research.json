@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-16",
-  "revision": "20261116a",
+  "asOf": "2026-12-01",
+  "revision": "20261201a",
   "previousRevision": {
-    "asOf": "2026-11-06",
-    "path": "data/chain_research_history/2026-11-06.json"
+    "asOf": "2026-11-16",
+    "path": "data/chain_research_history/2026-11-16.json"
   },
   "reviewNotes": [
-    "跟踪英伟达管理层交接、国会审查与A/H市场反应，逐环节更新需求、订单、交付和估值判断。",
-    "原有财报和历史公司披露保留日期。近期股价变化与经营数据分开，研究核验日期不等于公司披露日期。"
+    "更新全部10个环节的观察重点；以当期最新已披露财报和各股实际行情日期为准。",
+    "公司计划、市场价格和已确认收入分别列示；没有新披露时保留原报告期。"
   ],
-  "valuationReviewedAt": "2026-11-16",
+  "valuationReviewedAt": "2026-12-01",
   "valuationSource": {
     "name": "腾讯A股行情及最新已披露TTM归母利润（派生估值）",
     "url": "https://qt.gtimg.cn/q=sz000977,sh603019,sz000063,sz002463,sz002916,sh600183,sh688041,sh688256,sh688008,sh603986,sh688525,sz301308,sz002837,sz300499,sz002335,sz002230,sh688327,sh688787,sz300308,sz300502,sz300394,sz300442,sz300738,sh603881,sz300383,sh600845,sh688111,sh600588,sh600570",
@@ -18,134 +18,33 @@
   },
   "marketContext": [
     {
-      "title": "11月16日 · A/H与台湾分化",
-      "fact": "北京14:34左右沪深300跌1.24%、科创50跌5.77%，中际旭创、新易盛、天孚通信盘中均跌超11%。14:35左右恒指涨0.44%，港股中芯国际跌4.49%、剑桥科技跌7.59%、胜宏科技跌8.97%。台积电台湾收跌5.74%。",
-      "interpretation": "以各市场实际时点为准。宽基、互联网与硬件链走势分化。国产算力样本同样承压，替代须用交付验证。",
+      "title": "12月1日 · 市场表现与经营证据分开看",
+      "fact": "美国 11-30 样本+2.42%、宽基+0.65%；韩国 12-01 样本+0.83%、宽基+1.21%；台湾 12-01 样本+1.26%、宽基+1.02%；中国 A 股 12-01 样本-5.19%、宽基-0.78%。",
+      "interpretation": "美股和亚洲收盘时点不同；A股硬件样本跑输宽基不等于需求反转。估值需结合已披露利润、现金回款及客户验证。",
       "sources": [
         {
-          "name": "腾讯｜A股代表公司及指数",
-          "url": "https://qt.gtimg.cn/q=sh000300,sh000688,sz300308,sz300502,sz300394,sz300476,sh688256,sh688041",
-          "date": "2026-11-16",
+          "name": "美国 · Naver Finance 收盘日线",
+          "url": "https://api.stock.naver.com/chart/foreign/index/.INX?periodType=dayCandle",
+          "date": "2026-11-30",
           "evidence": "provider_standardized"
         },
         {
-          "name": "腾讯｜恒指与港股分时",
-          "url": "https://web.ifzq.gtimg.cn/appstock/app/minute/query?code=hkHSI",
-          "date": "2026-11-16",
+          "name": "韩国 · Naver Finance 收盘日线",
+          "url": "https://api.stock.naver.com/chart/domestic/index/KOSPI?periodType=dayCandle",
+          "date": "2026-12-01",
           "evidence": "provider_standardized"
         },
         {
-          "name": "台湾证券交易所｜台积电日成交",
-          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=html&stockNo=2330",
-          "date": "2026-11-16",
-          "evidence": "exchange_data"
-        }
-      ]
-    },
-    {
-      "title": "交接后核验 · 韩国供货与机柜配套",
-      "fact": "韩国科技部长11月13日表示，英伟达重申按原计划在韩国部署约26万颗先进GPU。同日，施耐德电气发布与技嘉合作的Rubin NVL72机柜供电和液冷方案更新。",
-      "interpretation": "前者是既有计划获重申，后者是工程支持进展。关注分批交货、验收和实际确认收入。",
-      "sources": [
-        {
-          "name": "韩联社｜韩国科技部长回应既有GPU计划",
-          "url": "https://en.yna.co.kr/view/AEN20261113008400320",
-          "date": "2026-11-13",
-          "evidence": "direct_interview"
+          "name": "台湾 · Naver Finance 收盘日线",
+          "url": "https://api.stock.naver.com/chart/foreign/index/.TWII?periodType=dayCandle",
+          "date": "2026-12-01",
+          "evidence": "provider_standardized"
         },
         {
-          "name": "施耐德电气｜Rubin NVL72供电与液冷方案",
-          "url": "https://blog.se.com/datacenter/2026/11/13/gigabyte-and-schneider-electric-ai-factory-infrastructure-for-nvidia-vera-rubin-nvl72/",
-          "date": "2026-11-13",
-          "evidence": "issuer_release"
-        }
-      ]
-    },
-    {
-      "title": "既有云投资计划 · 交接前基线",
-      "fact": "Alphabet维持全年资本开支1,950—2,050亿美元，亚马逊现金资本开支约2,200亿美元，微软日历年约1,700亿美元，Meta为1,350—1,450亿美元。几家公司在10月披露的统计口径不同。",
-      "interpretation": "后续逐家对照实际支出与设备交付。特定客户推迟一批订单与行业总预算变化须各自核对。",
-      "sources": [
-        {
-          "name": "Alphabet｜2026年三季业绩会",
-          "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx",
-          "date": "2026-10-28",
-          "evidence": "issuer_release"
-        },
-        {
-          "name": "亚马逊｜2026年三季报",
-          "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
-          "date": "2026-10-29",
-          "evidence": "issuer_release"
-        },
-        {
-          "name": "微软｜FY2027第一财季业绩会",
-          "url": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
-          "date": "2026-10-28",
-          "evidence": "issuer_release"
-        },
-        {
-          "name": "Meta｜2026年三季报",
-          "url": "https://s21.q4cdn.com/399680738/files/content_files/Meta-09-30-2026-Exhibit-99-1_FINAL.pdf",
-          "date": "2026-10-21",
-          "evidence": "issuer_release"
-        }
-      ]
-    },
-    {
-      "title": "代工、先进封装与定制芯片",
-      "fact": "台积电10月营收5,868.9亿新台币，同比增59.7%，此前已披露五倍光罩CoWoS在生产。AMD称首批Helios已有客户工作负载，博通三季度AI半导体营收167亿美元。",
-      "interpretation": "多平台部署在交接前已启动。先进封装和HBM需求可能在平台之间转移，供应商份额随设计、验证和量产重新分配。",
-      "sources": [
-        {
-          "name": "台积电｜10月营收",
-          "url": "https://pr.tsmc.com/system/files/newspdf/attachment/382be7eb993b44afd73aa6fbcf92ac792433c7d1/October%202026%20%28E%29_final_wmn.pdf",
-          "date": "2026-11-10",
-          "evidence": "issuer_release"
-        },
-        {
-          "name": "台积电｜第三季度业绩会CoWoS说明",
-          "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/eba4fac72873bf546b669bd2b5d973df5c93215d/TSMC%203Q26%20Transcript.pdf",
-          "date": "2026-10-15",
-          "evidence": "issuer_release"
-        },
-        {
-          "name": "AMD｜2026年三季报与Helios进度",
-          "url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results",
-          "date": "2026-11-03",
-          "evidence": "issuer_release"
-        },
-        {
-          "name": "博通｜FY2026三季报",
-          "url": "https://investors.broadcom.com/node/64671/pdf",
-          "date": "2026-09-02",
-          "evidence": "issuer_release"
-        }
-      ]
-    },
-    {
-      "title": "供电和交付约束已影响个别合同",
-      "fact": "Nscale在11月12日SEC文件披露，微软英国Loughton项目的32.2亿美元工作订单因当地供电接入安排撤回而终止。公司称其他微软合同仍在，并计划从2027年末在葡萄牙Sines部署逾6.6万颗Vera Rubin GPU。",
-      "interpretation": "英国合同变化有已披露的供电原因。葡萄牙排程仍是计划，关注正式通电、设备交付和客户验收。",
-      "sources": [
-        {
-          "name": "Nscale｜SEC修订招股书",
-          "url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm",
-          "date": "2026-11-12",
-          "evidence": "issuer_filing"
-        }
-      ]
-    },
-    {
-      "title": "模型采购承诺 · 交接前基线",
-      "fact": "Anthropic 11月10日修订招股书披露，截至9月底云和算力采购及租约承诺9,009亿美元，其中1,862亿美元涉及解约权或先决条件。",
-      "interpretation": "承诺要按时间表和条件兑现。对模型公司同时看可确认收入、推理成本与现金需求。",
-      "sources": [
-        {
-          "name": "Anthropic｜SEC修订招股书",
-          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm",
-          "date": "2026-11-10",
-          "evidence": "issuer_filing"
+          "name": "中国 A 股 · 腾讯财经收盘日线",
+          "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300%2Cday%2C%2C%2C140%2C",
+          "date": "2026-12-01",
+          "evidence": "provider_standardized"
         }
       ]
     }
@@ -154,15 +53,22 @@
   "groups": [
     {
       "id": "server",
-      "asOf": "2026-11-16",
+      "asOf": "2026-12-01",
       "reportDate": "2026-09-30",
-      "industry": "整机首先受客户排程、GPU/ASIC版本、机柜验证和验收影响。海外英伟达平台若延后，定制芯片和国产集群能否填补取决于板卡、软件和采购预算。",
+      "industry": "NVIDIA披露以色列多年期Blackwell/Rubin计划，部署数量尚未兑现。 上期产业背景：整机首先受客户排程、GPU/ASIC版本、机柜验证和验收影响。海外英伟达平台若延后，定制芯片和国产集群能否填补取决于板卡、软件和采购预算。",
       "fact": "已披露财报整理；累计与单季分列，负基数不用普通增长率解释。浪潮信息：1—9月收入+7.2%、扣非+157.9%，经营净现金-64.01亿元；单Q3收入+11.1%、扣非+54.3%。中科曙光：1—9月收入+38.8%、扣非+105.0%，经营净现金2.66亿元；单Q3收入+60.7%、扣非+275.5%。中兴通讯：1—9月收入+16.2%、扣非-27.5%，经营净现金7.15亿元；单Q3收入+34.0%、扣非同比扭亏（不以百分比外推）。 11月5日中兴通讯公告首期科技创新可续期公司债拟发不超过10亿元；是融资安排，不是已经到账的资金或新增服务器收入。",
-      "valuationAsOf": "2026-11-16",
-      "valuationJudgment": "低倍数结合收入结构和回款核对。平台交接提高项目时点误差，不能沿用旧出货速度外推利润。",
-      "catalyst": "复核英伟达财报指引、Rubin整机量产和云厂招标，再看浪潮、曙光和中兴的交付、库存、应收及回款。",
+      "valuationAsOf": "2026-12-01",
+      "valuationJudgment": "12月1日有正TTM归母利润且有当日行情的3只代表股，PE中位数约30.5倍。低倍数结合收入结构和回款核对。平台交接提高项目时点误差，不能沿用旧出货速度外推利润。",
+      "catalyst": "验证机柜出货、上电、整机验收与应收回款。",
       "falsifier": "整机验收持续延后、备货和应收增加而现金流走弱。",
       "sources": [
+        {
+          "name": "NVIDIA｜以色列算力建设计划",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout",
+          "date": "2026-11-30",
+          "evidence": "issuer_release",
+          "sourceId": "nvda-israel-1130"
+        },
         {
           "name": "英伟达｜管理层交接与财报日程",
           "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
@@ -235,15 +141,29 @@
     },
     {
       "id": "pcb",
-      "asOf": "2026-11-16",
+      "asOf": "2026-12-01",
       "reportDate": "2026-09-30",
-      "industry": "GPU、ASIC机柜都用到高阶高多层板及高频材料，变更平台会改变层数、认证及供应商份额。胜宏11月6日披露的订单展望早于交接。奥士康11月12日披露尚未与英伟达、谷歌开展订单合作，2025年及2026年上半年AI服务器收入占比均不足1%。",
+      "industry": "深南无锡募投项目建设期1年，投产爬坡取决于客户认证和订单；生益的异常波动核查并未披露经营重大变化。 上期产业背景：GPU、ASIC机柜都用到高阶高多层板及高频材料，变更平台会改变层数、认证及供应商份额。胜宏11月6日披露的订单展望早于交接。奥士康11月12日披露尚未与英伟达、谷歌开展订单合作，2025年及2026年上半年AI服务器收入占比均不足1%。",
       "fact": "已披露财报整理；累计与单季分列，负基数不用普通增长率解释。沪电股份：1—9月收入+71.9%、扣非+104.5%，经营净现金27.04亿元；单Q3收入+90.0%、扣非+159.5%。深南电路：1—9月收入+53.8%、扣非+87.8%，经营净现金19.59亿元；单Q3收入+66.3%、扣非+102.8%。生益科技：1—9月收入+61.1%、扣非+168.1%，经营净现金60.66亿元；单Q3收入+78.8%、扣非+246.7%。 11月6日胜宏称供应链稳定、订单强劲、部分高端排单延续到2028年；远期排产不等于已确认收入。鹏鼎10月初步合并收入50.44亿元、同比+19.28%，未单列AI PCB。东山11月2日说明会称AI PCB一期已投产，二期计划年底投产，产能释放主要在2027年。",
-      "valuationAsOf": "2026-11-16",
-      "valuationJudgment": "估值回撤可降低对增长的要求，仍须对照高阶产品毛利、扩产成本和应收周转。",
-      "catalyst": "跟踪沪电、深南、生益及胜宏的高阶板订单、良率、产能利用率与收款，区分新平台送样、量产和确认收入。",
+      "valuationAsOf": "2026-12-01",
+      "valuationJudgment": "12月1日有正TTM归母利润且有当日行情的3只代表股，PE中位数约26.0倍。估值回撤可降低对增长的要求，仍须对照高阶产品毛利、扩产成本和应收周转。",
+      "catalyst": "验证无锡建设里程碑、产品认证和高层板利用率。",
       "falsifier": "大客户重新设计或延期，实际交付、良率或回款持续不达预期。",
       "sources": [
+        {
+          "name": "深南电路｜11月26日投资者交流",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-11-26/1225691358.PDF",
+          "date": "2026-11-26",
+          "evidence": "issuer_release",
+          "sourceId": "shennan-ir-1126"
+        },
+        {
+          "name": "生益科技｜异常波动核查",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-12-01/1225697759.PDF",
+          "date": "2026-12-01",
+          "evidence": "issuer_filing",
+          "sourceId": "shengyi-motion-1201"
+        },
         {
           "name": "胜宏科技｜11月6日回购及经营披露",
           "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-11-06/b1fd9238-ef02-4223-aeae-837d3fa53e3b.pdf",
@@ -338,15 +258,22 @@
     },
     {
       "id": "chip",
-      "asOf": "2026-11-16",
+      "asOf": "2026-12-01",
       "reportDate": "2026-09-30",
-      "industry": "短期看英伟达交接和对华许可。中期看AMD、云厂ASIC及国内加速器验证。美国BIS已实行部分芯片逐案审查。国会推动的额外审查仍需等正式规则。",
+      "industry": "Rubin与Blackwell分期计划说明平台仍在扩建，但采购和合规节奏不能外推给任一国产芯片商。 上期产业背景：短期看英伟达交接和对华许可。中期看AMD、云厂ASIC及国内加速器验证。美国BIS已实行部分芯片逐案审查。国会推动的额外审查仍需等正式规则。",
       "fact": "已披露财报整理；累计与单季分列，负基数不用普通增长率解释。海光信息：1—9月收入+57.6%、扣非+42.2%，经营净现金-24.43亿元；单Q3收入+45.5%、扣非+31.1%。寒武纪：1—9月收入+106.8%、扣非+148.3%，经营净现金2.28亿元；单Q3收入+104.5%、扣非+168.1%。澜起科技：1—9月收入+33.4%、扣非+58.6%，经营净现金28.98亿元；单Q3收入+46.0%、扣非+167.2%。 海光11月5日发布5—8亿元回购报告书，拟用于员工持股或股权激励，未按已成交或注销处理。",
-      "valuationAsOf": "2026-11-16",
-      "valuationJudgment": "分别看成熟主业和算力新增利润。国产替代按可确认量产与回款评估，竞品单日涨跌不足以确认份额。",
-      "catalyst": "先核新许可和Rubin交付，再核国产算力招标、集群验收、软件迁移成本与实际利用率，以及代工封装供给。",
+      "valuationAsOf": "2026-12-01",
+      "valuationJudgment": "12月1日有正TTM归母利润且有当日行情的3只代表股，PE中位数约132.1倍。分别看成熟主业和算力新增利润。国产替代按可确认量产与回款评估，竞品单日涨跌不足以确认份额。",
+      "catalyst": "观察客户验证、实际集群验收与终端使用合规。",
       "falsifier": "政策预期带动询价后，客户未验收或实际使用率和现金回款不足。",
       "sources": [
+        {
+          "name": "NVIDIA｜以色列算力建设计划",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout",
+          "date": "2026-11-30",
+          "evidence": "issuer_release",
+          "sourceId": "nvda-israel-1130"
+        },
         {
           "name": "SEC｜英伟达8-K",
           "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
@@ -440,15 +367,29 @@
     },
     {
       "id": "memory",
-      "asOf": "2026-11-16",
+      "asOf": "2026-12-01",
       "reportDate": "2026-09-30",
-      "industry": "海力士早于交接披露HBM4放量，三星披露HBM4销售扩张。GPU转向其他训练或推理平台时，HBM规格和采购方可能变化。国内普通存储和企业级SSD各有价格与库存周期。",
+      "industry": "韩国11月半导体出口金额同比+264.9%；价格和产品结构共同影响总额，不能等同于国内存储公司销量。 上期产业背景：海力士早于交接披露HBM4放量，三星披露HBM4销售扩张。GPU转向其他训练或推理平台时，HBM规格和采购方可能变化。国内普通存储和企业级SSD各有价格与库存周期。",
       "fact": "已披露财报整理；累计与单季分列，负基数不用普通增长率解释。兆易创新：1—9月收入+197.1%、扣非+805.3%，经营净现金101.24亿元；单Q3收入+225.6%、扣非+814.4%。佰维存储：1—9月收入+230.3%、扣非同比扭亏（不以百分比外推），经营净现金-100.41亿元；单Q3收入+130.7%、扣非+759.9%。江波龙：1—9月收入+131.4%、扣非大幅增长（低基数，不外推），经营净现金-22.74亿元；单Q3收入+123.7%、扣非+832.1%。 江波龙11月6日自愿披露前三季企业级业务营收超过40亿元，并披露已在9月实施约8亿元回购。企业级业务金额为公司经营披露，不是本期经审计分部；回购不是11月新增。",
-      "valuationAsOf": "2026-11-16",
-      "valuationJudgment": "高周期盈利会压低滚动倍数。用正常价格和毛利率重估，分清HBM敞口与存储模组敞口。",
-      "catalyst": "核SK海力士、三星的HBM4交付和客户认证，并看国内企业级SSD出货、颗粒采购价格及存货周转。",
+      "valuationAsOf": "2026-12-01",
+      "valuationJudgment": "12月1日有正TTM归母利润且有当日行情的3只代表股，PE中位数约7.2倍。高周期盈利会压低滚动倍数。用正常价格和毛利率重估，分清HBM敞口与存储模组敞口。",
+      "catalyst": "看HBM4认证与企业SSD量价，国内公司核查存货和回款。",
       "falsifier": "从短缺转为需求延迟或库存累增，存储价格下行且现金流恶化。",
       "sources": [
+        {
+          "name": "韩国产业通商部｜11月出口初值",
+          "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
+          "date": "2026-12-01",
+          "evidence": "government_statistics",
+          "sourceId": "korea-exports-1201"
+        },
+        {
+          "name": "SK 海力士｜SC26展示",
+          "url": "https://news.skhynix.com/en/sc26-ai-hpc-exhibition/",
+          "date": "2026-11-20",
+          "evidence": "issuer_release",
+          "sourceId": "skhynix-sc26"
+        },
         {
           "name": "SK海力士｜三季报及HBM4出货",
           "url": "https://news.skhynix.com/en/q3-2026-business-results/",
@@ -523,15 +464,22 @@
     },
     {
       "id": "cooling",
-      "asOf": "2026-11-16",
+      "asOf": "2026-12-01",
       "reportDate": "2026-09-30",
-      "industry": "高功率机柜需要液冷、电源和配电。需求对机柜投产、上架功率、机房通电影响更敏感。Vertiv三季度营收同比增61%，涵盖全公司业务。",
+      "industry": "广达美国工厂微电网设备安排反映制造配套投入，不等同于液冷设备新增订单。 上期产业背景：高功率机柜需要液冷、电源和配电。需求对机柜投产、上架功率、机房通电影响更敏感。Vertiv三季度营收同比增61%，涵盖全公司业务。",
       "fact": "已披露财报整理；累计与单季分列，负基数不用普通增长率解释。英维克：1—9月收入+22.9%、扣非-7.1%，经营净现金2.14亿元；单Q3收入+33.0%、扣非-0.2%。高澜股份：1—9月收入+30.5%、扣非+122.1%，经营净现金-0.98亿元；单Q3收入+60.8%、扣非+293.7%。科华数据：1—9月收入+5.9%、扣非+6.2%，经营净现金6.78亿元；单Q3收入+9.4%、扣非-0.3%。",
-      "valuationAsOf": "2026-11-16",
-      "valuationJudgment": "不同产品、现金流和资本强度分别定价。新增收入看验收，电源及冷却的主题估值看持续订单和毛利。",
-      "catalyst": "看实际交付的高密度机柜、液冷项目验收、设备利用率与售后义务，配电缺口同步查电网接入。",
+      "valuationAsOf": "2026-12-01",
+      "valuationJudgment": "12月1日有正TTM归母利润且有当日行情的3只代表股，PE中位数约97.7倍。不同产品、现金流和资本强度分别定价。新增收入看验收，电源及冷却的主题估值看持续订单和毛利。",
+      "catalyst": "验证整机平台液冷采用、交货和收入归集，区分供电与冷却合同。",
       "falsifier": "项目通电晚于设备交付计划，库存、售后成本或应收持续攀升。",
       "sources": [
+        {
+          "name": "台湾证交所｜广达重大讯息",
+          "url": "https://wwwc.twse.com.tw/pdf/ch/2382_ch.pdf#page=5",
+          "date": "2026-11-25",
+          "evidence": "issuer_filing",
+          "sourceId": "quanta-power-1125"
+        },
         {
           "name": "施耐德电气｜Rubin NVL72供电与液冷方案",
           "url": "https://blog.se.com/datacenter/2026/11/13/gigabyte-and-schneider-electric-ai-factory-infrastructure-for-nvidia-vera-rubin-nvl72/",
@@ -598,15 +546,29 @@
     },
     {
       "id": "application",
-      "asOf": "2026-11-16",
+      "asOf": "2026-12-01",
       "reportDate": "2026-09-30",
-      "industry": "近期主要传导来自算力成本与可用性。多模型或多云路由有望缓解单一平台依赖。模型采购承诺体现未来资源需求，仍受供应、交付和合同条件约束。",
+      "industry": "Anthropic 10月末运行率约810亿美元；系公司年化口径，非合同ARR，不能外推给国内应用公司。 上期产业背景：近期主要传导来自算力成本与可用性。多模型或多云路由有望缓解单一平台依赖。模型采购承诺体现未来资源需求，仍受供应、交付和合同条件约束。",
       "fact": "已披露财报整理；累计与单季分列，负基数不用普通增长率解释。科大讯飞：1—9月收入+7.1%、扣非亏损扩大，经营净现金2.64亿元；单Q3收入+8.0%、扣非同比转亏。云从科技：1—9月收入-63.3%、扣非亏损收窄，经营净现金-1.19亿元；单Q3收入-83.7%、扣非亏损收窄。海天瑞声：1—9月收入+23.9%、扣非+993.8%，经营净现金0.05亿元；单Q3收入+26.7%、扣非同比扭亏（不以百分比外推）。",
-      "valuationAsOf": "2026-11-16",
-      "valuationJudgment": "亏损公司用可验证的变现与现金改善衡量。能收费、能续费并产生现金的产品才提高盈利预期。",
-      "catalyst": "百度定于11月16日港股收市后发布季报，跟踪AI云与模型商业化。应用公司重点看推理成本、付费活跃用户、合同续费、毛利和回款。",
+      "valuationAsOf": "2026-12-01",
+      "valuationJudgment": "12月1日有正TTM归母利润且有当日行情的2只代表股，PE中位数约207.7倍。亏损公司用可验证的变现与现金改善衡量。能收费、能续费并产生现金的产品才提高盈利预期。",
+      "catalyst": "核对付费渗透、留存和推理毛利，排除一次性项目收入。",
       "falsifier": "调用增长而付费和净收入停滞，或推理成本吞噬毛利。",
       "sources": [
+        {
+          "name": "SEC｜Anthropic 最终招股书",
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+          "date": "2026-11-19",
+          "evidence": "issuer_filing",
+          "sourceId": "anthrop-424b4-1119"
+        },
+        {
+          "name": "腾讯｜2026年三季报",
+          "url": "https://www.tencent.com/wp-content/uploads/2026/11/Tencent-Announces-2026-Third-Quarter-Results.pdf",
+          "date": "2026-11-18",
+          "evidence": "issuer_report",
+          "sourceId": "tencent-q3-1118"
+        },
         {
           "name": "百度｜11月16日第三季度财报安排",
           "url": "https://www.sec.gov/Archives/edgar/data/1329099/000119312526432580/d179452dex991.htm",
@@ -668,15 +630,29 @@
     },
     {
       "id": "optical",
-      "asOf": "2026-11-16",
+      "asOf": "2026-12-01",
       "reportDate": "2026-09-30",
-      "industry": "800G／1.6T需求随集群端口和网络架构变化。中际旭创11月6日披露订单环比增长，早于交接。Lumentum此前披露新的NPO／CPO项目采购承诺，需按交付确认收入。",
+      "industry": "中际首次回购约5,009万元；MSCI纳入变动涉及中际H股，不是光模块客户订单。 上期产业背景：800G／1.6T需求随集群端口和网络架构变化。中际旭创11月6日披露订单环比增长，早于交接。Lumentum此前披露新的NPO／CPO项目采购承诺，需按交付确认收入。",
       "fact": "已披露财报整理；累计与单季分列，负基数不用普通增长率解释。中际旭创：1—9月收入+178.1%、扣非+212.1%，经营净现金80.08亿元；单Q3收入+171.8%、扣非+190.1%。新易盛：1—9月收入+93.0%、扣非+76.8%，经营净现金14.64亿元；单Q3收入+80.3%、扣非+53.3%。天孚通信：1—9月收入+21.3%、扣非+44.3%，经营净现金14.62亿元；单Q3收入+31.5%、扣非+55.8%。 11月6日中际称单Q3的800G和1.6T订单环比增长，主要客户订单基本覆盖2027年；新易盛称在手订单充足，交付扩产按需推进；天孚1—1.5亿元注销式回购仍待11月9日股东会审议。光迅11月4日澄清停工和物料短缺传闻不实。",
-      "valuationAsOf": "2026-11-16",
-      "valuationJudgment": "用同日PE对照出货、客户集中度与可实现毛利。光模块与器件敞口不同，估值下跌后仍等订单和现金验证。",
-      "catalyst": "检查交接后客户订单、光模块实际出货和回款。追踪NPO／CPO量产时点和产品份额，也看ASIC网络是否维持端口需求。",
+      "valuationAsOf": "2026-12-01",
+      "valuationJudgment": "12月1日有正TTM归母利润且有当日行情的3只代表股，PE中位数约22.5倍。用同日PE对照出货、客户集中度与可实现毛利。光模块与器件敞口不同，估值下跌后仍等订单和现金验证。",
+      "catalyst": "看1.6T批量交付、良率、新产品毛利和应收回款。",
       "falsifier": "新平台延期、端口单价或毛利下降，或新架构更换供应商，导致订单和现金低于预期。",
       "sources": [
+        {
+          "name": "中际旭创｜首次回购股份",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-12-01/1225696388.PDF",
+          "date": "2026-12-01",
+          "evidence": "issuer_filing",
+          "sourceId": "zj-buyback-1201"
+        },
+        {
+          "name": "MSCI｜11月指数定期调整",
+          "url": "https://ir.msci.com/news-releases/news-release-details/msci-equity-indexes-november-2026-index-review",
+          "date": "2026-11-11",
+          "evidence": "index_provider",
+          "sourceId": "msci-1111"
+        },
         {
           "name": "中际旭创｜11月6日回购及经营披露",
           "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-11-06/2f157d83-5aaf-486b-be0b-b9c0f01bf8e6.PDF",
@@ -781,15 +757,29 @@
     },
     {
       "id": "aidc",
-      "asOf": "2026-11-16",
+      "asOf": "2026-12-01",
       "reportDate": "2026-09-30",
-      "industry": "AI机房的直接风险在通电、机柜上架、客户验收和信用。Nscale披露一个英国微软项目因供电原因终止，同时列出葡萄牙Rubin后续计划。",
+      "industry": "Nebius预计2027年资本开支400–450亿美元，预付款及基于现有合同融资预计覆盖75%–85%；均为管理层计划。 上期产业背景：AI机房的直接风险在通电、机柜上架、客户验收和信用。Nscale披露一个英国微软项目因供电原因终止，同时列出葡萄牙Rubin后续计划。",
       "fact": "已披露财报整理；累计与单季分列，负基数不用普通增长率解释。润泽科技：1—9月收入+42.5%、扣非+33.0%，经营净现金45.08亿元；单Q3收入+29.6%、扣非+24.9%。奥飞数据：1—9月收入+25.1%、扣非+24.0%，经营净现金12.02亿元；单Q3收入+20.2%、扣非-83.9%。数据港：1—9月收入-2.3%、扣非-2.6%，经营净现金6.74亿元；单Q3收入+0.0%、扣非-17.5%。 奥飞11月3日披露第二期股份回购方案，拟投入0.5—1亿元，尚需股东会审议；股份用途含部分注销、转债转股或员工激励，不视作全部注销。",
-      "valuationAsOf": "2026-11-16",
-      "valuationJudgment": "分开评估已投产和待建设产能，优先核单位投入、出租率、融资成本和项目回报。",
-      "catalyst": "逐项目核通电日期、上架率、租约起租条件、机柜设备到货和客户集中度。境外算力额外看远程访问合规。",
+      "valuationAsOf": "2026-12-01",
+      "valuationJudgment": "12月1日有正TTM归母利润且有当日行情的3只代表股，PE中位数约70.8倍。分开评估已投产和待建设产能，优先核单位投入、出租率、融资成本和项目回报。",
+      "catalyst": "验证签约容量、通电、账单起始三时点及融资落实。",
       "falsifier": "签约不带来按时电力、上架和租金回收，高负债且空置持续。",
       "sources": [
+        {
+          "name": "SEC｜Nebius 2026 Q3 股东信",
+          "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+          "date": "2026-11-12",
+          "evidence": "issuer_filing",
+          "sourceId": "nebius-q3-1112"
+        },
+        {
+          "name": "NVIDIA｜以色列算力建设计划",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout",
+          "date": "2026-11-30",
+          "evidence": "issuer_release",
+          "sourceId": "nvda-israel-1130"
+        },
         {
           "name": "Nscale｜SEC修订招股书",
           "url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm",
@@ -855,15 +845,29 @@
     },
     {
       "id": "idc",
-      "asOf": "2026-11-16",
+      "asOf": "2026-12-01",
       "reportDate": "2026-09-30",
-      "industry": "传统机房受英伟达交接的直接影响较小。老机房若改为高功率密度，传导来自机电改造、可供电量和新租约。",
+      "industry": "CoreWeave将全年公司口径Capex指引下限抬至370亿美元；Q3仍然亏损。 上期产业背景：传统机房受英伟达交接的直接影响较小。老机房若改为高功率密度，传导来自机电改造、可供电量和新租约。",
       "fact": "已披露财报整理；累计与单季分列，负基数不用普通增长率解释。宝信软件：1—9月收入+17.0%、扣非-7.7%，经营净现金22.85亿元；单Q3收入+12.1%、扣非-23.3%。光环新网：1—9月收入-7.3%、扣非-71.7%，经营净现金9.85亿元；单Q3收入-1.0%、扣非-44.5%。",
       "valuationAsOf": "2026-11-16",
       "valuationJudgment": "区分传统机房与高密机柜回报。盈利样本不足时更重视出租率、现金和负债。",
-      "catalyst": "核已上架IT负荷、入住率、续约、单柜租金和改造资本开支，追踪租金现金是否覆盖折旧与利息。",
+      "catalyst": "传统IDC与AI高功率资源分开核查；看利用率、租赁回款和再融资条件。",
       "falsifier": "新租约不足、改造或通电推迟，租金回收无法覆盖资金及运营成本。",
       "sources": [
+        {
+          "name": "CoreWeave｜2026 Q3 财报",
+          "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx",
+          "date": "2026-11-10",
+          "evidence": "issuer_release",
+          "sourceId": "crwv-q3-1110"
+        },
+        {
+          "name": "SEC｜Nebius 2026 Q3 股东信",
+          "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+          "date": "2026-11-12",
+          "evidence": "issuer_filing",
+          "sourceId": "nebius-q3-1112"
+        },
         {
           "name": "Nscale｜SEC修订招股书",
           "url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm",
@@ -903,15 +907,29 @@
     },
     {
       "id": "software",
-      "asOf": "2026-11-16",
+      "asOf": "2026-12-01",
       "reportDate": "2026-09-30",
-      "industry": "企业软件更受客户预算、模型推理成本和产品整合能力影响。模型选择扩大可帮助控制成本，迁移、数据权限和客户信任会影响交付周期。",
+      "industry": "AWS首日发布代理协作功能；阿里业绩会将MaaS年末目标与已达成里程碑分开。 上期产业背景：企业软件更受客户预算、模型推理成本和产品整合能力影响。模型选择扩大可帮助控制成本，迁移、数据权限和客户信任会影响交付周期。",
       "fact": "已披露财报整理；累计与单季分列，负基数不用普通增长率解释。金山办公：1—9月收入+21.6%、扣非+126.5%，经营净现金11.10亿元；单Q3收入+16.1%、扣非-72.9%。用友网络：1—9月收入+3.1%、扣非亏损收窄，经营净现金-9.23亿元；单Q3收入+1.2%、扣非亏损收窄。恒生电子：1—9月收入-5.7%、扣非+70.2%，经营净现金-7.51亿元；单Q3收入+8.0%、扣非+190.6%。",
-      "valuationAsOf": "2026-11-16",
-      "valuationJudgment": "优先观察能按订阅和续费兑现的利润。一次性收益和账面高倍数不替代经营数据。",
-      "catalyst": "核金山办公、用友、恒生电子的AI付费席位、客单价、合同确认和续费，跟踪推理成本占服务收入。",
+      "valuationAsOf": "2026-12-01",
+      "valuationJudgment": "12月1日有正TTM归母利润且有当日行情的2只代表股，PE中位数约29.6倍。优先观察能按订阅和续费兑现的利润。一次性收益和账面高倍数不替代经营数据。",
+      "catalyst": "检查新增付费席位、续费、真实用量和毛利率；发布会不构成订单。",
       "falsifier": "AI功能使用量提升却缺少付费，或低价换量使续费质量和经营现金下滑。",
       "sources": [
+        {
+          "name": "AWS｜re:Invent 首日发布",
+          "url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+          "date": "2026-11-30",
+          "evidence": "issuer_release",
+          "sourceId": "aws-reinvent-1130"
+        },
+        {
+          "name": "阿里巴巴｜9月季度业绩会",
+          "url": "https://data.alibabagroup.com/ecms-files/1508695866/87d58f6a-5e0e-4114-a706-92716642156a/EN%20Sep%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf#page=15",
+          "date": "2026-11-19",
+          "evidence": "issuer_release",
+          "sourceId": "alibaba-call-1119"
+        },
         {
           "name": "Alphabet｜2026年三季业绩会",
           "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx",
@@ -965,130 +983,125 @@
     }
   ],
   "eventReview": {
-    "title": "黄仁勋离任 · AI产业链影响",
-    "summary": "11月16日核验。估值先承压，订单和资本开支是否变化仍需验证。最直接的风险在英伟达执行与对华合规，硬件链看平台交付，应用链看算力成本和客户付费。",
+    "title": "本期事件｜算力落地、模型商业化与硬件估值",
+    "summary": "更强的需求证据与更高的资金压力并存。保留11月16日研究作为上期存档。",
     "cards": [
       {
-        "title": "公司交接已经确认",
-        "fact": "SEC记载董事会11月11日接受黄仁勋辞去总裁、CEO及董事职务，英伟达11月12日公开。原CFO科莱特·克雷斯兼任临时CEO，哈维·琼斯任董事长。董事会预计客户承诺和产品路线图按计划推进。",
-        "watch": "北京时间11月18日约05:20发布财报，06:00召开业绩会。优先核对下一季指引、Vera Rubin量产交付和客户排程。 上次指引为营收1,080亿美元±2%、GAAP毛利率74%±0.5个百分点，营收指引未计中国数据中心计算业务。",
+        "title": "存储出口创高，政策利率也上调",
+        "fact": "11月半导体出口629.8亿美元、同比+264.9%；韩国央行将基准利率由3.00%调至3.25%。",
+        "watch": "总额同时受单价、品类与出货量驱动。用实际HBM供货核查公司受益程度，不用总出口倒推股价。",
         "sources": [
           {
-            "name": "SEC｜英伟达8-K",
-            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
-            "date": "2026-11-12",
-            "evidence": "issuer_filing"
+            "name": "韩国产业通商部｜11月出口初值",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
+            "date": "2026-12-01",
+            "evidence": "government_statistics",
+            "sourceId": "korea-exports-1201"
           },
           {
-            "name": "英伟达｜管理层交接与财报日程",
-            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
-            "date": "2026-11-12",
-            "evidence": "issuer_release"
-          },
-          {
-            "name": "英伟达｜FY2027第二财季实际与Q3指引",
-            "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2027/default.aspx",
-            "date": "2026-08-26",
-            "evidence": "issuer_release"
-          },
-          {
-            "name": "英伟达独董｜聘请独立调查律师",
-            "url": "https://nvidianews.nvidia.com/news/statement-from-the-independent-members-of-the-nvidia-board",
-            "date": "2026-11-10",
-            "evidence": "issuer_release"
+            "name": "韩国央行｜利率决议",
+            "url": "https://www.bok.or.kr/eng/bbs/E0000634/view.do?depth=400423&menuNo=400423&nttId=11067086&programType=newsDataEng&relate=Y",
+            "date": "2026-11-26",
+            "evidence": "central_bank",
+            "sourceId": "bok-1126"
           }
         ]
       },
       {
-        "title": "对华合规进入审查",
-        "fact": "众议院三委员会11月13日发出第二轮函件。议员11月15日表示黄仁勋与公司代表同意闭门访谈，具体日期待公布。既有BIS规则对H200、MI325X等按条件逐案审查。 马来西亚同期公告正在核查相关进口与再出口。",
-        "watch": "跟踪BIS生效规则、许可数量和客户验收。国会提案、调查与出口许可按各自状态记录。",
+        "title": "中际旭创首次执行回购",
+        "fact": "11月30日首次回购99,162股A股，成交约5,009万元（不含费用）。",
+        "watch": "回购开始不代表计划完成或1.6T收入确认。MSCI调整涉及其H股，资金流与订单分开看。",
         "sources": [
           {
-            "name": "美国众议院｜11月13日第二轮函件",
-            "url": "https://intelligence.house.gov/2026/11/13/chairmen-crawford-mast-and-moolenaar-send-second-request-to-jensen-huang-and-nvidia-to-brief-congress-on-the-chinese-intelligence-asset/",
-            "date": "2026-11-13",
-            "evidence": "regulator_release"
+            "name": "中际旭创｜首次回购股份",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-12-01/1225696388.PDF",
+            "date": "2026-12-01",
+            "evidence": "issuer_filing",
+            "sourceId": "zj-buyback-1201"
           },
           {
-            "name": "CBS｜众议员11月15日访谈全文",
-            "url": "https://www.cbsnews.com/news/john-moolenaar-michigan-republican-face-the-nation-transcript-11-15-2026/",
-            "date": "2026-11-16",
-            "evidence": "direct_interview"
-          },
-          {
-            "name": "美国商务部BIS｜H200等许可审查",
-            "url": "https://www.bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china",
-            "date": "2026-01-13",
-            "evidence": "regulator_release"
-          },
-          {
-            "name": "马来西亚MITI｜核查进口及再出口",
-            "url": "https://www.miti.gov.my/miti/resources/Speech/MEDIA_STATEMENT_13112026.pdf",
-            "date": "2026-11-13",
-            "evidence": "regulator_release"
+            "name": "MSCI｜11月指数定期调整",
+            "url": "https://ir.msci.com/news-releases/news-release-details/msci-equity-indexes-november-2026-index-review",
+            "date": "2026-11-11",
+            "evidence": "index_provider",
+            "sourceId": "msci-1111"
           }
         ]
       },
       {
-        "title": "市场已经重估",
-        "fact": "美东11月12日英伟达收跌4.34%，AMD和博通分别涨5.86%和5.54%。13日三者分别跌2.01%、8.75%、4.76%，费城半导体指数跌3.43%。两日英伟达累计跌6.26%，费半跌3.95%。",
-        "watch": "11月16日A/H光通信和芯片样本明显偏弱。关注成交分化之后是否出现客户改单、交货推迟或指引调整。",
+        "title": "PCB扩产与认证仍有时差",
+        "fact": "深南称无锡AI算力电子电路项目建设期1年、按计划推进；生益科技12月1日异常波动公告未报告经营重大变化。",
+        "watch": "观察项目投产、客户认证与实际利用率；涨幅偏离值不等于绝对股价涨幅。",
         "sources": [
           {
-            "name": "Stock Analysis｜NVDA历史收盘",
-            "url": "https://stockanalysis.com/stocks/nvda/history/?period=daily",
-            "date": "2026-11-13",
-            "evidence": "provider_standardized"
+            "name": "深南电路｜11月26日投资者交流",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-11-26/1225691358.PDF",
+            "date": "2026-11-26",
+            "evidence": "issuer_release",
+            "sourceId": "shennan-ir-1126"
           },
           {
-            "name": "FRED／纳斯达克｜费城半导体指数",
-            "url": "https://fred.stlouisfed.org/data/NASDAQSOX",
-            "date": "2026-11-13",
-            "evidence": "provider_standardized"
-          },
-          {
-            "name": "Stock Analysis｜AMD历史收盘",
-            "url": "https://stockanalysis.com/stocks/amd/history/",
-            "date": "2026-11-13",
-            "evidence": "provider_standardized"
-          },
-          {
-            "name": "Stock Analysis｜AVGO历史收盘",
-            "url": "https://stockanalysis.com/stocks/avgo/history/",
-            "date": "2026-11-13",
-            "evidence": "provider_standardized"
+            "name": "生益科技｜异常波动核查",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-12-01/1225697759.PDF",
+            "date": "2026-12-01",
+            "evidence": "issuer_filing",
+            "sourceId": "shengyi-motion-1201"
           }
         ]
       },
       {
-        "title": "接下来核对三种经营结果",
-        "fact": "若客户排程和Rubin交付兑现，优先验证互连、PCB和供电的收入及回款。若出口许可收紧，国内替代要等集群验收，海外专用GPU租赁先看合规与利用率。若多家云厂削减实际投入，高估值硬件、新建AIDC和高杠杆租赁受影响较大。",
-        "watch": "同时看云厂实际资本开支、租赁上架率、模型付费及毛利。平台份额变化还可能带来供应商切换。",
+        "title": "AWS re:Invent 首日聚焦应用落地",
+        "fact": "首日公布Amplify、协作式Kiro和Project C2等产品。",
+        "watch": "没有上修年度Capex；发布不等于可计费负载，下一轮看上线时间和实际用量。",
         "sources": [
           {
-            "name": "英伟达｜管理层交接与财报日程",
-            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
+            "name": "AWS｜re:Invent 首日发布",
+            "url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+            "date": "2026-11-30",
+            "evidence": "issuer_release",
+            "sourceId": "aws-reinvent-1130"
+          }
+        ]
+      },
+      {
+        "title": "以色列新增多年期建设规划",
+        "fact": "NVIDIA与伙伴计划到2030年前在以色列分期部署超过20万块Blackwell、Rubin GPU。",
+        "watch": "需验证项目分期、上电和利用率；不把规划GPU数计入已实现出货。",
+        "sources": [
+          {
+            "name": "NVIDIA｜以色列算力建设计划",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout",
+            "date": "2026-11-30",
+            "evidence": "issuer_release",
+            "sourceId": "nvda-israel-1130"
+          },
+          {
+            "name": "SEC｜Nebius 2026 Q3 股东信",
+            "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
             "date": "2026-11-12",
-            "evidence": "issuer_release"
+            "evidence": "issuer_filing",
+            "sourceId": "nebius-q3-1112"
+          }
+        ]
+      },
+      {
+        "title": "NVIDIA恢复CEO职务，同时扩大出口合规",
+        "fact": "11月23日董事会恢复黄仁勋职务，独立调查继续；11月30日宣布扩大非美云伙伴的芯片识别和位置验证计划。",
+        "watch": "恢复职务不等于调查结束；后续观察是否实际影响海外租赁、客户验证和交付。",
+        "sources": [
+          {
+            "name": "NVIDIA｜扩大出口合规计划",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+            "date": "2026-11-30",
+            "evidence": "issuer_release",
+            "sourceId": "nvda-compliance-1130"
           },
           {
-            "name": "Alphabet｜2026年三季业绩会",
-            "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx",
-            "date": "2026-10-28",
-            "evidence": "issuer_release"
-          },
-          {
-            "name": "亚马逊｜2026年三季报",
-            "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
-            "date": "2026-10-29",
-            "evidence": "issuer_release"
-          },
-          {
-            "name": "美国商务部BIS｜H200等许可审查",
-            "url": "https://www.bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china",
-            "date": "2026-01-13",
-            "evidence": "regulator_release"
+            "name": "NVIDIA｜董事会恢复黄仁勋职务",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director/",
+            "date": "2026-11-23",
+            "evidence": "issuer_release",
+            "sourceId": "nvda-huang-1123"
           }
         ]
       }

@@ -1,67 +1,156 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-20",
-  "cutoff": "核验截止 11:26 北京时间；盘中不冒充收盘",
-  "headline": "AI产业仍在扩张，股票市场转向检验：交付能否变成现金，风险溢价是否见顶",
-  "summary": "本期判断：不能用“AI需求崩塌”解释所有下跌，也不能用强财报推断股票必然反弹。四地的共同约束来自客户融资、合规和资本回报；分歧在于美国平台治理、韩国存储升级、台湾制造兑现、中国本土云增长与海外限制。先看下方价格与宽基对照，再用事件和现金回报检验叙事。研究姿态为分化观察、等待验证，不提供组合加减仓指令。",
+  "asOf": "2026-12-01",
+  "cutoff": "核验截止 16:29 北京时间；各市场以本地已收盘日为准",
+  "headline": "存储出口继续加速，云和模型兑现与硬件股走势仍然分化",
+  "summary": "11月30日美股AI样本反弹；12月1日韩国和台湾样本上涨，A股硬件样本跑输沪深300。韩国出口、Anthropic招股书和美国基础设施新计划都指向强需求，但订单、上电、验收和回款要分开看。国内光模块与PCB的回购、扩产或指数调整，不等同于收入上修。",
   "regions": [
     {
       "id": "us",
       "label": "美国 · 计算平台与云资本开支",
-      "title": "增长兑现很强，风险溢价却不只看增长",
-      "fact": "NVIDIA 11月17日披露FY27 Q3收入同比翻倍；Q4收入指引包含额外一周，毛利率指引低于Q3。与此同时，公司已正式启动领导层过渡。",
-      "view": "当前要区分交付、盈利质量、治理及融资四条线。芯片与云巨头也不应同涨同跌地看待：设备商先确认收入，客户随后承受折旧、算力成本与资本回报压力。宏观贴现率上升可压低股票估值，而不必先等到订单减少。",
-      "watch": "关注Rubin实际交付、毛利率和应收；12月1日NVIDIA公开会议及下一轮云厂商指引。只有股价相对宽基与财务证据共同改善，才将一次反弹视为可持续修复。",
+      "title": "美国样本反弹，关注算力投入何时变成回报",
+      "fact": "AWS re:Invent 首日公布开发和代理产品；NVIDIA披露以色列分期部署计划。Anthropic已完成上市，最终招股书披露10月末年化运行率约810亿美元。",
+      "view": "新品发布不是全年Capex变更；融资到位、GPU部署计划与已实现收入是三条不同的证据。",
+      "watch": "观察北京时间12月2日凌晨的AWS CEO主题演讲及随后披露；跟踪英伟达恢复CEO职务后仍在进行的独立调查。",
       "sourceIds": [
-        "nvda-fy27q3-20261117",
-        "nvda-transition-20261112",
-        "fed-minutes-20261118"
+        "aws-reinvent-1130",
+        "nvda-israel-1130",
+        "anthrop-424b4-1119",
+        "anthrop-8k-1125",
+        "nvda-huang-1123"
       ]
     },
     {
       "id": "kr",
       "label": "韩国 · HBM与服务器存储",
-      "title": "HBM4升级，不等于锁定未来利润",
-      "fact": "SK hynix预期Q4 HBM4出货与收入超过HBM3E，2027、2028年各逾半产能已有长协覆盖。三星Q3披露HBM4销售扩大，11月20日又公布先进存储出身的新业务负责人。",
-      "view": "这些是产品结构和执行的积极线索；长协锁量不代表锁住毛利，三星追赶也可能改变供给和议价。韩国两股样本高度集中于存储，波动不应解读为全韩国AI板块的统计表现。",
-      "watch": "HBM4认证、良率与长协定价；服务器DRAM价格、2027扩产与自由现金流。若扩产先于终端回报改善，应重新核验盈利可持续性。",
+      "title": "出口增速强，存储股票并未同步跑赢",
+      "fact": "韩国11月半导体出口初值629.8亿美元，同比+264.9%；韩国央行11月26日加息25基点至3.25%。SK海力士展示定制HBM等方案。",
+      "view": "出口为行业金额、含量价及品类组合；不能据此估算三星或SK海力士的客户份额。贴现率上升也会压缩估值。",
+      "watch": "跟踪HBM4认证与实际出货、普通DRAM和企业级SSD的量价拆分；下一次业绩会核对毛利及设备投入。",
       "sourceIds": [
-        "kr_hynix_q3",
-        "kr_samsung_q3",
-        "kr_samsung_leadership"
+        "korea-exports-1201",
+        "bok-1126",
+        "skhynix-sc26"
       ]
     },
     {
       "id": "tw",
       "label": "台湾 · 先进制造、ASIC与机柜",
-      "title": "制造端仍强，价格与交易约束另有逻辑",
-      "fact": "台积电10月新台币营收同比+59.7%；联发科披露AI加速器已开始初始交付，鸿海则上调产品线展望。金管会11月19日宣布次日起收紧部分卖空交易约束。",
-      "view": "需求线索来自不同环节：代工看产能与结构，ASIC看项目兑现，机柜看交付和现金。限空措施改变交易条件，不保证见底；台积电整体月营收也不是纯AI收入。GPU以外的定制硅增长，会重分配而非简单增加所有供应商份额。",
-      "watch": "11月月营收、ASIC与机柜指引兑现、先进封装爬坡、外资与市场广度。不得把临时价格稳定写成盈利或风险溢价已经改善。",
+      "title": "集团收入和供电扩建提供线索，不能直接映射出货",
+      "fact": "联发科10月营收550.26亿新台币，同比+5.77%；广达披露美国两地工厂微电网设备安排。台积电11月董事会批准资本预算，非单年现金Capex。",
+      "view": "先进制程、ASIC和机柜产能的验证节奏不同；广达供电扩建先看项目进度和利用率，集团营收不是AI单品。",
+      "watch": "下一轮11月月营收与公司公告核对先进制程、ASIC及机柜放量；用公司披露验证实际交付。",
       "sourceIds": [
-        "tw_tsmc_october",
-        "tw_mediatek_asic",
-        "tw_foxconn_q3",
-        "tw_fsc_short_rules"
+        "mediatek-oct-1110",
+        "quanta-power-1125",
+        "tsmc-board-1110"
       ]
     },
     {
       "id": "cn",
       "label": "中国 · A股硬件样本与国内云需求",
-      "title": "海外合规压力，叠加国内云需求扩张",
-      "fact": "新易盛11月18日表示尚无需求预期下修或砍单；胜宏披露部分高阶产品排单较长。腾讯、阿里最新季度披露国内云需求增长，同时资本投入较重。",
-      "view": "海外需求、国内替代与本土AI变现必须分开看。公司经营表述可反驳无来源的全面砍单传闻，但还不是可审计的客户订单表；董事长回购提议和银行贷款承诺都不等于已经执行回购。中国行情样本仅为A股光模块/PCB，不代表港股或全部AI应用公司。",
-      "watch": "1.6T与高阶PCB交付、海外良率、毛利和应收回款；国内云外部客户收入、自由现金流与算力采购可得性。以原始公告和收入确认检验“强订单”是否兑现。",
+      "title": "光通信与PCB回落，订单与估值需分别核对",
+      "fact": "中际旭创启动已审议的A股回购；深南电路表示无锡AI算力项目按计划推进；生益科技披露自查未见经营重大变化。11月高技术制造业PMI为50.9，整体制造业为49.4。",
+      "view": "个股流动性、扩产规划与行业份额变化不同。云付费增长也可能伴随折旧和推理成本上升，不能以国产替代概念直接推利润。",
+      "watch": "核查1.6T结构、PCB客户认证、云推理收费、应收及经营现金流；高倍数仅在利润与回款兑现时更有支撑。",
       "sourceIds": [
-        "cn_eoptolink_operations",
-        "cn_victory_pcb",
-        "cn_tencent_q3",
-        "cn_alibaba_q3",
-        "cn_innolight_buyback"
+        "zj-buyback-1201",
+        "shennan-ir-1126",
+        "shengyi-motion-1201",
+        "nbs-pmi-1130",
+        "tencent-q3-1118",
+        "alibaba-call-1119"
       ]
     }
   ],
   "events": [
+    {
+      "title": "存储出口创高，政策利率也上调",
+      "date": "2026-12-01",
+      "type": "官方初值 / 宏观事实",
+      "fact": "11月半导体出口629.8亿美元、同比+264.9%；韩国央行将基准利率由3.00%调至3.25%。",
+      "readThrough": "总额同时受单价、品类与出货量驱动。用实际HBM供货核查公司受益程度，不用总出口倒推股价。",
+      "sourceIds": [
+        "korea-exports-1201",
+        "bok-1126"
+      ]
+    },
+    {
+      "title": "中际旭创首次执行回购",
+      "date": "2026-12-01",
+      "type": "上市公司公告",
+      "fact": "11月30日首次回购99,162股A股，成交约5,009万元（不含费用）。",
+      "readThrough": "回购开始不代表计划完成或1.6T收入确认。MSCI调整涉及其H股，资金流与订单分开看。",
+      "sourceIds": [
+        "zj-buyback-1201",
+        "msci-1111"
+      ]
+    },
+    {
+      "title": "AWS re:Invent 首日聚焦应用落地",
+      "date": "2026-11-30",
+      "type": "公司发布",
+      "fact": "首日公布Amplify、协作式Kiro和Project C2等产品。",
+      "readThrough": "没有上修年度Capex；发布不等于可计费负载，下一轮看上线时间和实际用量。",
+      "sourceIds": [
+        "aws-reinvent-1130"
+      ]
+    },
+    {
+      "title": "以色列新增多年期建设规划",
+      "date": "2026-11-30",
+      "type": "公司计划 / 非已交付",
+      "fact": "NVIDIA与伙伴计划到2030年前在以色列分期部署超过20万块Blackwell、Rubin GPU。",
+      "readThrough": "需验证项目分期、上电和利用率；不把规划GPU数计入已实现出货。",
+      "sourceIds": [
+        "nvda-israel-1130",
+        "nebius-q3-1112"
+      ]
+    },
+    {
+      "title": "NVIDIA恢复CEO职务，同时扩大出口合规",
+      "date": "2026-11-30",
+      "type": "公司公告",
+      "fact": "11月23日董事会恢复黄仁勋职务，独立调查继续；11月30日宣布扩大非美云伙伴的芯片识别和位置验证计划。",
+      "readThrough": "恢复职务不等于调查结束；后续观察是否实际影响海外租赁、客户验证和交付。",
+      "sourceIds": [
+        "nvda-compliance-1130",
+        "nvda-huang-1123"
+      ]
+    },
+    {
+      "title": "中国制造业仍有结构分化",
+      "date": "2026-11-30",
+      "type": "官方统计",
+      "fact": "11月制造业PMI为49.4、高技术制造业50.9；1—10月电子设备制造利润同比+100%。",
+      "readThrough": "总体数据不代表各AI公司订单，更不能用行业同比替代单家公司扣非业绩。",
+      "sourceIds": [
+        "nbs-pmi-1130",
+        "nbs-profit-1127"
+      ]
+    },
+    {
+      "title": "PCB扩产与认证仍有时差",
+      "date": "2026-11-26",
+      "type": "管理层说明 / 公告",
+      "fact": "深南称无锡AI算力电子电路项目建设期1年、按计划推进；生益科技12月1日异常波动公告未报告经营重大变化。",
+      "readThrough": "观察项目投产、客户认证与实际利用率；涨幅偏离值不等于绝对股价涨幅。",
+      "sourceIds": [
+        "shennan-ir-1126",
+        "shengyi-motion-1201"
+      ]
+    },
+    {
+      "title": "Anthropic 上市完成；运行率与算力承诺同时抬升",
+      "date": "2026-11-25",
+      "type": "SEC文件 / 公司口径",
+      "fact": "11月20日完成IPO；最终招股书披露10月末运行率约810亿美元，采购与租赁总承诺约9,009亿美元。",
+      "readThrough": "运行率不是GAAP收入，承诺跨多年且多为算力及基建，不是单年Capex。跟踪上电、合同付款与利润率。",
+      "sourceIds": [
+        "anthrop-8k-1125",
+        "anthrop-424b4-1119"
+      ]
+    },
     {
       "title": "算力限制从芯片出口延伸到远程访问",
       "date": "2026-11-19",
@@ -71,108 +160,6 @@
       "sourceIds": [
         "bis-remote-20261116",
         "bis-effective-20261119"
-      ]
-    },
-    {
-      "title": "台湾金管会扩大稳定股市措施",
-      "date": "2026-11-19",
-      "type": "公司/监管原始披露",
-      "fact": "11月20日起，收盘跌幅达3.5%的股票次日融券/借券卖出不得低于前收；借券卖出日委托量上限由过去30日均量的3%降至1%，合资格避险和做市等有例外。",
-      "readThrough": "改变短期卖空约束和交易流动性，与企业盈利基本面属于不同维度。政策支持不能替代AI投资回报及盈利验证。 口径提醒：不是全面禁止做空，亦不是股价底部保证",
-      "sourceIds": [
-        "tw_fsc_short_rules"
-      ]
-    },
-    {
-      "title": "Alibaba September Quarter 2026 Results",
-      "date": "2026-11-19",
-      "type": "公司/监管原始披露",
-      "fact": "AI云与计算服务收入同比53%、外部客户收入64%，分部调整EBITA同比121%、利润率14.5%；季度资本支出504.77亿元、同比60%。",
-      "readThrough": "国内AI需求开始同时体现在云增长与分部利润，但投资对现金流的占用依然大；需求扩张不自动等于A股每家硬件公司的份额增长。 口径提醒：分部包含云与平头哥，不能等同纯模型收入；集团资本支出不等于纯GPU采购",
-      "sourceIds": [
-        "cn_alibaba_q3"
-      ]
-    },
-    {
-      "title": "利率不是单向下行背景",
-      "date": "2026-11-18",
-      "type": "宏观事实 / 估值传导判断",
-      "fact": "10月28日FOMC保持目标区间3.75%—4%；11月18日发布的纪要讨论AI债务、复杂融资和通胀压力，几乎所有与会者认为基准情形下进一步收紧可能合适，但取决于后续数据。BLS 11月10日公布10月CPI环比+0.4%、核心环比+0.3%；因2025年10月基数缺失，未发布对应同比。",
-      "readThrough": "这是对当时政策与通胀的已公布信息，不能称为11月已经加息；更高贴现率和融资成本对远期利润占比较高、依赖外部融资的AI资产更敏感。 验证：下一次FOMC为12月8—9日。跟踪通胀、长端利率和融资费用，不能以预测市场概率充当政策决定。",
-      "sourceIds": [
-        "fed-statement-20261028",
-        "fed-minutes-20261118",
-        "cpi-20261110"
-      ]
-    },
-    {
-      "title": "Tencent Announces 2026 Third Quarter Results",
-      "date": "2026-11-18",
-      "type": "公司/监管原始披露",
-      "fact": "云服务收入同比35%。资本开支付款651亿元、同比225%；总资本开支814.33亿元是另一口径。non-IFRS运营利润下降6%，剔除新AI产品则增长8%。",
-      "readThrough": "国内AI云需求及采购强，但AI投入压低短期利润和现金流；对国内供应链既有需求机会，也有采购可得性和回报风险。 口径提醒：必须区分资本开支付款与总资本开支；不得把两种口径叠加",
-      "sourceIds": [
-        "cn_tencent_q3"
-      ]
-    },
-    {
-      "title": "收入翻倍，并非需求已经坍塌",
-      "date": "2026-11-17",
-      "type": "已披露事实 / 研究解读",
-      "fact": "NVIDIA FY27 Q3收入1158亿美元，同比+103%；数据中心收入1076亿美元，同比+110%。公司已开始Vera Rubin NVL72量产交付。",
-      "readThrough": "产业端仍有真实交付；对HBM、先进封装、网络与高阶PCB属于需求线索，不等于任何一家亚洲供应商已确认订单。 验证：确认新平台实际交付、产品结构与回款；若收入增长无法覆盖毛利和融资风险，股价仍可弱于业绩。",
-      "sourceIds": [
-        "nvda-fy27q3-20261117"
-      ]
-    },
-    {
-      "title": "Q4指引很强，但要剔除额外一周的错觉",
-      "date": "2026-11-17",
-      "type": "公司指引 / 非已实现业绩",
-      "fact": "Q4收入指引1300亿美元±3%，该季度比通常多一周，且未计中国数据中心计算收入；GAAP与非GAAP毛利率指引71%—72%，低于Q3实际74.8%与74.9%。",
-      "readThrough": "收入指引不宜按完全相同季度长度机械比较；先分清销量、平台切换及利润率的变化，再讨论估值修复。 验证：跟踪相同周数的收入、Rubin爬坡成本和毛利指引，不能只看名义收入环比。",
-      "sourceIds": [
-        "nvda-fy27q3-20261117"
-      ]
-    },
-    {
-      "title": "领导层过渡增加独立风险溢价",
-      "date": "2026-11-12",
-      "type": "官方人事事实 / 公司预期",
-      "fact": "NVIDIA官方宣布Jensen Huang辞去CEO、总裁及董事职务，Colette Kress任临时CEO兼CFO，董事会启动永久继任者遴选。公司称经营、客户承诺和产品路线图预计持续。",
-      "readThrough": "治理与关键人风险可使股票表现脱离财报；此处不把社交争议或指控写成已经裁定的事实。 验证：关注董事会正式披露、继任进展与客户履约；没有新公告前不据传闻推断订单中止。",
-      "sourceIds": [
-        "nvda-transition-20261112"
-      ]
-    },
-    {
-      "title": "资本开支上调与利息压力并存",
-      "date": "2026-11-10",
-      "type": "财报事实 / 管理层前瞻指引",
-      "fact": "CoreWeave将2026 Capex区间下限由350亿美元提高至370亿美元，上限维持390亿美元；Q3 GAAP净亏损7.09亿美元。Q4利息费用指引10.5亿—11.5亿美元，公司预计未来三个月收到约90亿美元客户预付款与存款。",
-      "readThrough": "客户预付款与外部融资支持基础设施建设，但不等于可持续自由现金；关注账面订单转成交付和应收回款的速度。 验证：比较Capex、客户预付款到款、当期经营现金流及利息支出；若融资转弱，建设需求可先强后放缓。",
-      "sourceIds": [
-        "crwv-q3-20261110"
-      ]
-    },
-    {
-      "title": "TSMC October 2026 Revenue Report",
-      "date": "2026-11-10",
-      "type": "公司/监管原始披露",
-      "fact": "10月合并营收新台币5868.9亿元，环比14.7%、同比59.7%；1—10月合计44856.2亿元、同比43.3%。",
-      "readThrough": "强劲月营收是先进制造需求的硬证据，但不能据此推导每一种GPU/ASIC客户订单；股价还受资本回报、风险溢价及出口规则影响。 口径提醒：公司整体月营收，不是纯AI营收；新台币同比不可与美元年度指引直接混比",
-      "sourceIds": [
-        "tw_tsmc_october"
-      ]
-    },
-    {
-      "title": "SK hynix Q3 2026 Business Results",
-      "date": "2026-10-28",
-      "type": "公司/监管原始披露",
-      "fact": "公司表示HBM4及服务器高附加值产品销售扩大；预期第四季HBM4的出货量和收入超过HBM3E。与14家主要客户的长期供应协议覆盖2027、2028年各逾一半产能。",
-      "readThrough": "HBM4升级有利产品结构；长协降低销量不确定性，但定价仍会反映市况。不能将产能覆盖率等同利润锁定率。 口径提醒：已披露业务进展与管理层前瞻指引并列，HBM4四季度占比尚待业绩验证",
-      "sourceIds": [
-        "kr_hynix_q3"
       ]
     }
   ],
@@ -239,8 +226,8 @@
       "action": "从云客户到硬件供应商逐层重新核验合同、现金流和利润；没有原始披露前，不把传言作为砍单事实。"
     }
   ],
-  "counterargument": "最强反方是：订单、月营收与HBM交付继续强劲，近期市场可能先为极端风险定价；治理或融资缓和后，价格修复可先于新财报。相反，若只有融资支撑建设、现金回报持续落后，强营收也不足以结束估值压缩。两种路径均需要相对价格、毛利和现金共同检验。",
-  "limitations": "行情为各地最近已完成交易日的固定代表股本币价格收益，非行业指数，不含股息、汇率、交易成本和生存者偏差修正。代表股选择偏向大型硬件及云平台，韩国仅两家存储公司，中国为A股硬件样本，不能外推整个市场。未取得可靠的全行业一致预期、客户订单明细或全平台社交情绪；社交仅为可读署名/匿名观点样本，未取得可核对的新鲜亚洲X原帖，不以二次转述补造。政策仅作为股票研究的风险因素，不代替法律意见。",
+  "counterargument": "反面证据：强出口与需求不保证持续跑赢，融资承诺、存储涨价、折旧和交付延期都可能挤压后续回报。关注云厂实际付款、模型单位推理成本及供应商营运资金，而非单日涨跌。",
+  "limitations": "行情为各地最近已完成交易日的固定代表股本币价格收益，非行业指数，不含股息、汇率、交易成本和生存者偏差修正。代表股选择偏向大型硬件及云平台，韩国仅两家存储公司，中国为A股硬件样本，不能外推整个市场。未取得可靠的全行业一致预期、客户订单明细或全平台社交情绪；社交仅为可读署名/匿名观点样本，未取得可核对的新鲜亚洲X原帖，不以二次转述补造。政策仅作为股票研究的风险因素，不代替法律意见。 社交样本保留各原帖日期，未将旧帖改标为本次更新；下方X关注意见领袖模块独立采集。",
   "sources": [
     {
       "id": "nvda-fy27q3-20261117",
@@ -429,6 +416,206 @@
       "date": "2026-11-19",
       "url": "https://www.reddit.com/r/baba/comments/1y06ubu/alibabas_ai_cloud_grew_53_as_ecommerce_profit/",
       "type": "community_opinion"
+    },
+    {
+      "id": "anthrop-424b4-1119",
+      "title": "SEC｜Anthropic 最终招股书",
+      "date": "2026-11-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "type": "issuer_filing",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "anthrop-8k-1125",
+      "title": "SEC｜Anthropic IPO 交割",
+      "date": "2026-11-25",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm",
+      "type": "issuer_filing",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "nvda-israel-1130",
+      "title": "NVIDIA｜以色列算力建设计划",
+      "date": "2026-11-30",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout",
+      "type": "issuer_release",
+      "status": "issuer_management_claim"
+    },
+    {
+      "id": "nvda-huang-1123",
+      "title": "NVIDIA｜董事会恢复黄仁勋职务",
+      "date": "2026-11-23",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director/",
+      "type": "issuer_release",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "nvda-compliance-1130",
+      "title": "NVIDIA｜扩大出口合规计划",
+      "date": "2026-11-30",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+      "type": "issuer_release",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "aws-reinvent-1130",
+      "title": "AWS｜re:Invent 首日发布",
+      "date": "2026-11-30",
+      "url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+      "type": "issuer_release",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "nebius-q3-1112",
+      "title": "SEC｜Nebius 2026 Q3 股东信",
+      "date": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+      "type": "issuer_filing",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "crwv-q3-1110",
+      "title": "CoreWeave｜2026 Q3 财报",
+      "date": "2026-11-10",
+      "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx",
+      "type": "issuer_release",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "korea-exports-1201",
+      "title": "韩国产业通商部｜11月出口初值",
+      "date": "2026-12-01",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
+      "type": "government_statistics",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "bok-1126",
+      "title": "韩国央行｜利率决议",
+      "date": "2026-11-26",
+      "url": "https://www.bok.or.kr/eng/bbs/E0000634/view.do?depth=400423&menuNo=400423&nttId=11067086&programType=newsDataEng&relate=Y",
+      "type": "central_bank",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "skhynix-sc26",
+      "title": "SK 海力士｜SC26展示",
+      "date": "2026-11-20",
+      "url": "https://news.skhynix.com/en/sc26-ai-hpc-exhibition/",
+      "type": "issuer_release",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "tsmc-board-1110",
+      "title": "台积电｜董事会决议",
+      "date": "2026-11-10",
+      "url": "https://pr.tsmc.com/chinese/news/3352",
+      "type": "issuer_release",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "mediatek-oct-1110",
+      "title": "联发科｜10月月营收",
+      "date": "2026-11-10",
+      "url": "https://www.mediatek.com/hubfs/MediaTek-Assets/Pdfs/Monthly%20Reports/2026/Monthly%20Sales%20Revenue%20October%2C%202026.pdf",
+      "type": "issuer_release",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "quanta-power-1125",
+      "title": "台湾证交所｜广达重大讯息",
+      "date": "2026-11-25",
+      "url": "https://wwwc.twse.com.tw/pdf/ch/2382_ch.pdf#page=5",
+      "type": "issuer_filing",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "nbs-pmi-1130",
+      "title": "国家统计局｜11月PMI",
+      "date": "2026-11-30",
+      "url": "https://www.stats.gov.cn/sj/sjjd/202611/t20261130_1965954.html",
+      "type": "government_statistics",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "nbs-profit-1127",
+      "title": "国家统计局｜1—10月工业利润",
+      "date": "2026-11-27",
+      "url": "https://www.stats.gov.cn/sj/sjjd/202611/t20261127_1965950.html",
+      "type": "government_statistics",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "zj-buyback-1201",
+      "title": "中际旭创｜首次回购股份",
+      "date": "2026-12-01",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-01/1225696388.PDF",
+      "type": "issuer_filing",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "shennan-ir-1126",
+      "title": "深南电路｜11月26日投资者交流",
+      "date": "2026-11-26",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-11-26/1225691358.PDF",
+      "type": "issuer_release",
+      "status": "issuer_management_claim"
+    },
+    {
+      "id": "shengyi-motion-1201",
+      "title": "生益科技｜异常波动核查",
+      "date": "2026-12-01",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-01/1225697759.PDF",
+      "type": "issuer_filing",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "msci-1111",
+      "title": "MSCI｜11月指数定期调整",
+      "date": "2026-11-11",
+      "url": "https://ir.msci.com/news-releases/news-release-details/msci-equity-indexes-november-2026-index-review",
+      "type": "index_provider",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "alibaba-call-1119",
+      "title": "阿里巴巴｜9月季度业绩会",
+      "date": "2026-11-19",
+      "url": "https://data.alibabagroup.com/ecms-files/1508695866/87d58f6a-5e0e-4114-a706-92716642156a/EN%20Sep%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf#page=15",
+      "type": "issuer_release",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "tencent-q3-1118",
+      "title": "腾讯｜2026年三季报",
+      "date": "2026-11-18",
+      "url": "https://www.tencent.com/wp-content/uploads/2026/11/Tencent-Announces-2026-Third-Quarter-Results.pdf",
+      "type": "issuer_report",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "softbank-openai-1110",
+      "title": "软银集团｜FY2026 Q2 投资简报",
+      "date": "2026-11-10",
+      "url": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/2026/earnings-presentation_q2fy2026_01_en.pdf#page=40",
+      "type": "investor_disclosure",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "alphabet-cad-1119",
+      "title": "SEC｜Alphabet 加元新债定价文件",
+      "date": "2026-11-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526469213/d21316dfwp.htm",
+      "type": "issuer_filing",
+      "status": "fact_source_reported"
+    },
+    {
+      "id": "meta-eur-1104",
+      "title": "SEC｜Meta 欧元新债定价文件",
+      "date": "2026-11-04",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526447522/d154804dfwp.htm",
+      "type": "issuer_filing",
+      "status": "fact_source_reported"
     }
   ]
 }

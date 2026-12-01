@@ -56,11 +56,15 @@ class CapexPeriodBindingTests(unittest.TestCase):
         self.assertEqual(extract("Our previous 2026 capex guidance was $175 billion to $180 billion."), {})
 
     def test_range_units_both_endpoints_and_single_suffix(self):
-        for written in ["$185 to $190 billion", "$185–190 billion", "$185 billion to $190 billion",
+        for written in ["$185 to $190 billion", "$185–190 billion", "$185‑$190 billion", "$185 billion to $190 billion",
                         "$185 bn through $190 bn", "between $185 and $190 billion"]:
             with self.subTest(written=written):
                 item = extract("We expect full-year 2026 capex of " + written + ".")
                 self.assertEqual((item["guidance_low_yi"], item["guidance_high_yi"]), (1850, 1900))
+
+    def test_unchanged_guidance_with_nonbreaking_hyphens(self):
+        item = extract("Our full‑year 2026 CapEx guidance range of $195‑$205 billion remains unchanged.")
+        self.assertEqual((item["guidance_low_yi"], item["guidance_high_yi"]), (1950, 2050))
 
     def test_current_publication_does_not_relabel_next_year_plan(self):
         self.assertEqual(extract("We expect calendar year 2027 capital expenditures of $220 billion."), {})

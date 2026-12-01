@@ -47,6 +47,16 @@ class ObservationTests(unittest.TestCase):
                                       self.sources, ASOF)
         self.assertEqual(result[0]["valueUsdB"], 50)
 
+    def test_reviewed_original_transcript_date_replaces_search_recrawl(self):
+        sources = {**self.sources, "crawl": {**source("crawl", "2026-10-25"), "url": self.sources["new"]["url"]}}
+        bad = observation(55, "2026-10-25", ident="crawl")
+        good = observation(50, correction=True, correctsSourceDate="2026-10-25")
+        superseded = []
+        points = m.merge_observations([bad], [good, bad], sources, ASOF, superseded=superseded)
+        self.assertEqual(points[0]["disclosedAt"], "2026-10-08")
+        self.assertEqual(points[0]["valueUsdB"], 50)
+        self.assertEqual(len(superseded), 1)
+
     def test_real_later_period_decline_is_preserved(self):
         later = observation(45, period="2026-10", date="2026-10-30")
         result = m.merge_observations([observation(50)], [later], self.sources, ASOF)
@@ -91,6 +101,13 @@ class ObservationTests(unittest.TestCase):
 
 
 class ProviderTests(unittest.TestCase):
+    def test_model_run_rate_uses_only_specific_filing_and_investor_sources(self):
+        for company, url in [("anthropic", "https://www.sec.gov/Archives/edgar/data/2130357/test.htm"),
+                             ("openai", "https://group.softbank/media/Project/sbg/sbg/pdf/ir/presentations/test.pdf")]:
+            self.assertEqual(m.new_source(company, company, url, ASOF, "arr")["rank"], "official")
+        with self.assertRaisesRegex(ValueError, "Untrusted source"):
+            m.new_source("anthropic", "another company", "https://www.sec.gov/Archives/edgar/data/2130358/test.htm", ASOF, "arr")
+
     def test_csp_usd_100million_converts_to_billions_and_not_aggregate_yoy(self):
         trend = {"comparison_comparable": False, "capex_companies": {
             "alphabet": {"period": "CY2026", "source_date": "2026-10-28", "guidance_low_yi": 1900,
