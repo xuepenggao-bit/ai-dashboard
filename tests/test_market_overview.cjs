@@ -18,7 +18,7 @@ test('total-cap card removes duplicate copy while retaining the full scope expla
   assert.ok(first.includes('id="marketTotalCapCard"'));
   assert.ok(first.includes('沪市主板A股、深市主板A股、创业板、科创板总市值之和'));
   assert.ok(first.includes('四舍五入'));
-  assert.match(first,/class="tx3 mt4 market-total-note">不含 B 股、北交所<\/div>/);
+  assert.match(first,/class="tx3 mt4 market-total-note">市值不含 B 股、北交所<\/div>/);
   assert.doesNotMatch(first,/右侧四板块合计|<br>/);
   assert.match(css,/#t0 #marketTotalCapCard \.market-total-note \{[^}]*margin-top: auto/);
 });

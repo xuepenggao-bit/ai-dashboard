@@ -114,9 +114,21 @@
 #t0 .macro-market-cap-date { color: #63758c; font-size: 12px; line-height: 1.6; margin-top: 5px; }
 #t0 .market-overview-card .macro-market-cap { background: rgba(255, 255, 255, .74); border-color: var(--overview-border); }
 #t0 .market-overview-card .macro-market-cap-value { color: var(--overview-accent); }
-#t0 #marketTotalCapCard .kval { margin-bottom: 17px; font-size: 31px; line-height: 1.28; letter-spacing: -.045em; }
+#t0 #marketTotalCapCard .kval { margin-bottom: 8px; font-size: 31px; line-height: 1.28; letter-spacing: -.045em; }
 #t0 #marketTotalCapCard .market-total-scope { min-height: 0; font-size: 13px; line-height: 1.85; font-weight: 600; color: #405a7b; }
-#t0 #marketTotalCapCard .market-total-note { margin-top: auto; padding-top: 15px; border-top: 1px solid var(--overview-border); font-size: 12.5px; line-height: 1.8; color: #536b86; }
+#t0 #marketTotalCapCard .market-total-note { margin-top: auto; padding-top: 7px; font-size: 12px; line-height: 1.55; color: #536b86; }
+#t0 .market-industry-leaders { margin: 9px 0 1px; padding: 8px 9px 6px; border: 1px solid var(--overview-border); border-radius: 9px; background: rgba(255,255,255,.82); }
+#t0 .market-industry-heading { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+#t0 .market-industry-heading h2 { display:flex; align-items:center; gap:5px; margin:0; color:#2b4265; font-size:13px; font-weight:760; white-space:nowrap; }
+#t0 .market-industry-heading h2 span { padding:1px 4px; border-radius:4px; background:#eaf1fc; color:#3d5e93; font-size:9px; letter-spacing:.025em; }
+#t0 .market-industry-heading a { font-size:11px; white-space:nowrap; }
+#t0 #marketIndustryLeadersList { list-style:none; margin:4px 0 0; padding:0; }
+#t0 #marketIndustryLeadersList li { display:grid; grid-template-columns:16px minmax(0,1fr) auto; align-items:center; gap:5px; min-height:22px; font-size:12px; }
+#t0 .market-industry-rank { display:grid; place-items:center; width:16px; height:16px; background:#edf2fa; color:#526d93; border-radius:5px; font-size:10px; font-weight:750; }
+#t0 #marketIndustryLeadersList li:first-child .market-industry-rank { background:#e3edfe; color:#265ca7; }
+#t0 .market-industry-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#293a52; font-weight:650; }
+#t0 #marketIndustryLeadersList strong { color:#a52e31; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:770; }
+#t0 #marketIndustryLeadersStatus { margin:3px 0 0; color:#586c86; font-size:11px; line-height:1.45; font-variant-numeric:tabular-nums; }
 
 /* Daily series: a common header, summary tray, plot and source treatment. */
 #t0 .market-series-card { padding-top: 24px; }

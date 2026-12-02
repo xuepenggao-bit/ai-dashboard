@@ -38,9 +38,10 @@
 <link rel="stylesheet" href="assets/market-risk.css?v=20261015a">
 <link rel="stylesheet" href="assets/market-quality.css?v=20261015a">
 <link rel="stylesheet" href="assets/market-heat.css?v=20261111a">
-<link rel="stylesheet" href="assets/market-environment.css?v=20261019a">
+<link rel="stylesheet" href="assets/market-environment.css?v=20261202">
 <script defer src="assets/market-close-refresh.js?v=20261030a"></script>
 <script defer src="assets/market-kpi-snapshot.js?v=20261105a"></script>
+<script defer src="assets/market-industry-leaders.js?v=20261202"></script>
 <script defer src="assets/market-backfill-refresh.js?v=20261105a"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -1927,7 +1928,15 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
       <div class="klabel">沪深A股总市值 <span id="kTmcDate" style="background:#e0e7ff;color:#3730a3;font-size:10px;padding:1px 5px;border-radius:3px;margin-left:4px">加载中…</span></div>
       <div class="kval tb" id="kTmc" style="color:#94a3b8">--</div>
       <div class="kchange neu market-total-scope" id="kTmcChange">--</div>
-      <div class="tx3 mt4 market-total-note">不含 B 股、北交所</div>
+      <section class="market-industry-leaders" aria-labelledby="marketIndustryLeadersTitle">
+        <div class="market-industry-heading">
+          <h2 id="marketIndustryLeadersTitle">领涨行业 <span>TOP 3</span></h2>
+          <a href="https://quote.eastmoney.com/center/hsbk.html" target="_blank" rel="noopener" title="东方财富：行业板块涨幅，不含概念榜">来源 ↗</a>
+        </div>
+        <ol id="marketIndustryLeadersList" aria-label="行业板块涨幅排序"></ol>
+        <div id="marketIndustryLeadersStatus">等待行业行情…</div>
+      </section>
+      <div class="tx3 mt4 market-total-note">市值不含 B 股、北交所</div>
     </div>
     <div class="card market-overview-card">
       <div class="klabel">上证综指 PE(TTM) <span id="kSsePeDate" style="background:#e0e7ff;color:#3730a3;font-size:10px;padding:1px 5px;border-radius:3px;margin-left:4px">加载中…</span></div>
@@ -6728,6 +6737,7 @@ function _tabRefresh(idx){
   const tab=TAB_ORDER[idx];
   // 自检页先同步显示缓存，后台读取自行去重；不能被其他页的初始化节流挡住。
   if(tab==='tPre'){ preLoad(); return; }
+  if(tab==='t0')globalThis.MarketIndustryLeaders?.refresh()?.catch(()=>{});
   const now=Date.now();
   if(_TAB_TS[idx] && now-_TAB_TS[idx]<_TAB_THROTTLE) return; // 节流
   _TAB_TS[idx]=now;
@@ -8288,6 +8298,8 @@ function _applyMarketKpiSnapshot(snapshot){
 // ── 日频 KPI 卡片实时刷新（总市值、PE、两融）────────────────────
 async function fetchMacroKpis(force=false){
   const marketCapsJob=fetchMacroMarketCaps(force);
+  // The board ranking uses its own source and timestamp; it never blocks the KPI cards.
+  globalThis.MarketIndustryLeaders?.refresh()?.catch(()=>{});
   let peOk=false;
   // Keep valid observations visible during a source retry.
   Object.entries(_MACRO_PE_CONFIG).forEach(([sc,cfg])=>{
@@ -8466,6 +8478,7 @@ async function refreshMacro(options={}){
   const alertEl=document.getElementById('macroAlert');if(alertEl)alertEl.style.display='none';
   refreshMacro.pendingManual=manual;
   refreshMacro.pending=(async()=>{
+    if(manual)globalThis.MarketIndustryLeaders?.refresh(true)?.catch(()=>{});
     const task=(name,fn)=>_macroRefreshTask(name,()=>{
       if(typeof fn!=='function')throw new Error('模块尚未就绪');
       return fn(force);
