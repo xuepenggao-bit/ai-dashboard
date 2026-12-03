@@ -202,12 +202,13 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
 @media(max-width:900px){.g2,.g3,.g4,.g5{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}}
 
-/* ── Portfolio market dashboard: breadth + turnover / style + sector rotation ── */
+/* ── Portfolio market dashboard: breadth and turnover / holdings / sectors / style and rotation ── */
 .market-dashboard-grid{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  grid-template-rows:auto auto auto;gap:16px;align-items:stretch
+  gap:16px;align-items:stretch
 }
-.market-breadth-card{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-height:0}
+.market-dashboard-grid>.portfolio-summary-row{grid-column:1/-1;min-width:0}
+.market-breadth-card{display:flex;flex-direction:column;min-height:0}
 .market-breadth-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .market-breadth-head>span:first-child{font-size:14px!important;font-weight:850!important}
 .market-breadth-summary{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;margin-bottom:10px}
@@ -223,7 +224,6 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
 .market-breadth-label{font-size:10.5px;font-weight:650;color:#5f6b7a;text-align:center;margin-top:5px;white-space:nowrap;line-height:1.2}
 .market-breadth-total{font-size:10.5px;font-weight:600;color:#8b98a9;text-align:center;margin-top:8px;line-height:1.35}
 #mktFlatRow{font-size:11px!important;font-weight:600;margin-top:7px!important}
-.market-turnover-card{grid-column:2;grid-row:1}
 .market-turnover-chart-box{
   margin-top:10px;padding:10px 11px 8px;border:1px solid #dbeafe;border-radius:10px;
   background:linear-gradient(180deg,#f8fbff 0%,#fff 100%)
@@ -237,7 +237,7 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
 .market-turnover-chart-canvas{position:relative;height:132px;min-height:132px}
 .market-turnover-chart-canvas svg{display:block;width:100%;height:132px;overflow:visible}
 .market-turnover-chart-empty{height:132px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:10px}
-.sector-volume-row{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-width:0}
+.sector-volume-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-width:0}
 .sector-volume-card{
   --sector-volume-accent:#2563eb;position:relative;min-width:0;padding:16px;overflow:hidden;
   border-top:3px solid var(--sector-volume-accent)!important;
@@ -278,11 +278,11 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
 .sector-volume-foot{margin-top:6px;color:#94a3b8;font-size:9px;font-weight:600;text-align:center;white-space:nowrap}
 .sector-volume-loading,.sector-volume-error{min-height:407px;display:flex;align-items:center;justify-content:center;padding:18px;color:#94a3b8;font-size:10.5px;line-height:1.7;text-align:center}
 .market-style-card{
-  grid-column:1;grid-row:3;display:flex;flex-direction:column;min-width:0;min-height:410px;
+  display:flex;flex-direction:column;min-width:0;min-height:410px;
   border-top:3px solid #7c3aed!important;background:linear-gradient(150deg,#faf8ff 0%,#fff 50%)!important
 }
 .market-rotation-card{
-  grid-column:2;grid-row:3;display:flex;flex-direction:column;min-width:0;min-height:410px;
+  display:flex;flex-direction:column;min-width:0;min-height:410px;
   border-top:3px solid #0f766e!important;background:linear-gradient(150deg,#f0fdfa 0%,#fff 50%)!important
 }
 .market-rotation-card .market-style-refresh{border-color:#99f6e4;background:#f0fdfa;color:#0f766e}
@@ -345,14 +345,7 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
 .market-rotation-name{font-size:11px;color:#344256;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .market-rotation-value{font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:950px){.sector-volume-row{grid-template-columns:1fr}}
-@media(max-width:820px){
-  .market-dashboard-grid{grid-template-columns:1fr;grid-template-rows:auto}
-  .market-breadth-card{grid-column:1;grid-row:1}
-  .market-turnover-card{grid-column:1;grid-row:2}
-  .sector-volume-row{grid-column:1;grid-row:3;grid-template-columns:1fr}
-  .market-style-card{grid-column:1;grid-row:4;min-height:410px}
-  .market-rotation-card{grid-column:1;grid-row:5;min-height:410px}
-}
+@media(max-width:820px){.market-dashboard-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){
   .sector-volume-card{padding:14px}
   .sector-volume-kpi-value{font-size:18px}
@@ -1399,7 +1392,7 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
 
   </div>
 
-  <!-- Row 1.5: 第一行涨跌统计+成交分析，第二行三类板块成交额，第三行市场风格+板块轮动 -->
+  <!-- 涨跌与成交分析 → 持仓概览 → 细分板块成交额 → 市场风格与板块轮动 -->
   <div class="market-dashboard-grid mb16">
     <!-- 涨跌统计（仿东方财富牛熊风向标格式） -->
     <div class="card market-breadth-card" style="border-top:3px solid #dc2626;background:#fff">
@@ -1454,78 +1447,8 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
       </div>
     </div>
 
-    <!-- 细分板块成交额：今日累计 vs 前一交易日同期 -->
-    <div id="sectorVolumeRow" class="sector-volume-row">
-      <div class="card sector-volume-card" style="--sector-volume-accent:#7c3aed">
-        <div class="sector-volume-head">
-          <span class="sector-volume-title"><i class="sector-volume-dot"></i>光模块</span>
-          <span id="sectorVolumeTs-BK1136" class="sector-volume-ts"></span>
-        </div>
-        <div id="sectorVolumeBody-BK1136" class="sector-volume-loading">加载中…</div>
-      </div>
-      <div class="card sector-volume-card" style="--sector-volume-accent:#2563eb">
-        <div class="sector-volume-head">
-          <span class="sector-volume-title"><i class="sector-volume-dot"></i>PCB</span>
-          <span id="sectorVolumeTs-BK0877" class="sector-volume-ts"></span>
-        </div>
-        <div id="sectorVolumeBody-BK0877" class="sector-volume-loading">加载中…</div>
-      </div>
-      <div class="card sector-volume-card" style="--sector-volume-accent:#d97706">
-        <div class="sector-volume-head">
-          <span class="sector-volume-title"><i class="sector-volume-dot"></i>存储芯片</span>
-          <span id="sectorVolumeTs-BK1137" class="sector-volume-ts"></span>
-        </div>
-        <div id="sectorVolumeBody-BK1137" class="sector-volume-loading">加载中…</div>
-      </div>
-    </div>
-
-    <!-- 国证市场风格：大/中/小盘 × 成长/价值 -->
-    <div class="card market-style-card">
-      <div class="market-style-head">
-        <span class="market-style-title">🧭 市场风格</span>
-        <div class="market-style-head-right">
-          <span id="mktStyleTs" class="market-style-ts"></span>
-          <button id="mktStyleBtn" class="market-style-refresh" type="button" onclick="fetchMarketStyle()" title="刷新市场风格" aria-label="刷新市场风格">↻</button>
-        </div>
-      </div>
-      <div id="mktStyleLegend" class="market-style-legend">
-        <div class="market-style-empty" style="grid-column:1/-1;min-height:48px">正在读取六类风格指数…</div>
-      </div>
-      <div id="mktStyleChart" class="market-style-chart">
-        <div class="market-style-empty">加载中…</div>
-        <div id="mktStyleTooltip" class="market-style-tooltip" aria-hidden="true"></div>
-      </div>
-      <div class="market-style-foot">
-        <span>点击上方指数可高亮 · 再点恢复</span>
-        <span>相对昨收涨跌幅 · 腾讯 / 东方财富</span>
-      </div>
-    </div>
-
-    <!-- 宏观板块/策略轮动：信息、储能、生物医药、消费、红利、周期 -->
-    <div class="card market-rotation-card">
-      <div class="market-style-head">
-        <span class="market-style-title">🔄 板块轮动</span>
-        <div class="market-style-head-right">
-          <span id="mktRotationTs" class="market-style-ts"></span>
-          <button id="mktRotationBtn" class="market-style-refresh" type="button" onclick="fetchMarketRotation()" title="刷新板块轮动" aria-label="刷新板块轮动">↻</button>
-        </div>
-      </div>
-      <div id="mktRotationLegend" class="market-rotation-legend">
-        <div class="market-style-empty" style="grid-column:1/-1;min-height:66px">正在读取六类板块指数…</div>
-      </div>
-      <div id="mktRotationChart" class="market-style-chart">
-        <div class="market-style-empty">加载中…</div>
-        <div id="mktRotationTooltip" class="market-style-tooltip" aria-hidden="true"></div>
-      </div>
-      <div class="market-style-foot">
-        <span>点击上方指数可高亮 · 再点恢复</span>
-        <span>相对昨收涨跌幅 · 腾讯 / 东方财富</span>
-      </div>
-    </div>
-  </div>
-
   <!-- Row 2: 持仓概览 + 仓位分配明细 + 主力净流入TOP20 + 主力净流出TOP20 -->
-  <div class="g4 mb16 portfolio-summary-row">
+  <div class="g4 portfolio-summary-row">
     <!-- 持仓概览 -->
     <div class="card portfolio-row-card port-overview-card">
       <div class="port-overview-head">
@@ -1698,6 +1621,76 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
       </div>
       <div class="portfolio-flow-list" id="mfOutList">
         <div style="color:var(--text2);font-size:11px;text-align:center;padding:10px 0">点击「↻」加载</div>
+      </div>
+    </div>
+  </div>
+
+    <!-- 细分板块成交额：今日累计 vs 前一交易日同期 -->
+    <div id="sectorVolumeRow" class="sector-volume-row">
+      <div class="card sector-volume-card" style="--sector-volume-accent:#7c3aed">
+        <div class="sector-volume-head">
+          <span class="sector-volume-title"><i class="sector-volume-dot"></i>光模块</span>
+          <span id="sectorVolumeTs-BK1136" class="sector-volume-ts"></span>
+        </div>
+        <div id="sectorVolumeBody-BK1136" class="sector-volume-loading">加载中…</div>
+      </div>
+      <div class="card sector-volume-card" style="--sector-volume-accent:#2563eb">
+        <div class="sector-volume-head">
+          <span class="sector-volume-title"><i class="sector-volume-dot"></i>PCB</span>
+          <span id="sectorVolumeTs-BK0877" class="sector-volume-ts"></span>
+        </div>
+        <div id="sectorVolumeBody-BK0877" class="sector-volume-loading">加载中…</div>
+      </div>
+      <div class="card sector-volume-card" style="--sector-volume-accent:#d97706">
+        <div class="sector-volume-head">
+          <span class="sector-volume-title"><i class="sector-volume-dot"></i>存储芯片</span>
+          <span id="sectorVolumeTs-BK1137" class="sector-volume-ts"></span>
+        </div>
+        <div id="sectorVolumeBody-BK1137" class="sector-volume-loading">加载中…</div>
+      </div>
+    </div>
+
+    <!-- 国证市场风格：大/中/小盘 × 成长/价值 -->
+    <div class="card market-style-card">
+      <div class="market-style-head">
+        <span class="market-style-title">🧭 市场风格</span>
+        <div class="market-style-head-right">
+          <span id="mktStyleTs" class="market-style-ts"></span>
+          <button id="mktStyleBtn" class="market-style-refresh" type="button" onclick="fetchMarketStyle()" title="刷新市场风格" aria-label="刷新市场风格">↻</button>
+        </div>
+      </div>
+      <div id="mktStyleLegend" class="market-style-legend">
+        <div class="market-style-empty" style="grid-column:1/-1;min-height:48px">正在读取六类风格指数…</div>
+      </div>
+      <div id="mktStyleChart" class="market-style-chart">
+        <div class="market-style-empty">加载中…</div>
+        <div id="mktStyleTooltip" class="market-style-tooltip" aria-hidden="true"></div>
+      </div>
+      <div class="market-style-foot">
+        <span>点击上方指数可高亮 · 再点恢复</span>
+        <span>相对昨收涨跌幅 · 腾讯 / 东方财富</span>
+      </div>
+    </div>
+
+    <!-- 宏观板块/策略轮动：信息、储能、生物医药、消费、红利、周期 -->
+    <div class="card market-rotation-card">
+      <div class="market-style-head">
+        <span class="market-style-title">🔄 板块轮动</span>
+        <div class="market-style-head-right">
+          <span id="mktRotationTs" class="market-style-ts"></span>
+          <button id="mktRotationBtn" class="market-style-refresh" type="button" onclick="fetchMarketRotation()" title="刷新板块轮动" aria-label="刷新板块轮动">↻</button>
+        </div>
+      </div>
+      <div id="mktRotationLegend" class="market-rotation-legend">
+        <div class="market-style-empty" style="grid-column:1/-1;min-height:66px">正在读取六类板块指数…</div>
+      </div>
+      <div id="mktRotationChart" class="market-style-chart">
+        <div class="market-style-empty">加载中…</div>
+        <div id="mktRotationTooltip" class="market-style-tooltip" aria-hidden="true"></div>
+      </div>
+      <div class="market-style-foot">
+        <span>点击上方指数可高亮 · 再点恢复</span>
+        <span>相对昨收涨跌幅 · 腾讯 / 东方财富</span>
       </div>
     </div>
   </div>
