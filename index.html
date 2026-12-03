@@ -202,7 +202,7 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
 @media(max-width:900px){.g2,.g3,.g4,.g5{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}}
 
-/* ── Portfolio market dashboard: breadth and turnover / holdings / sectors / style and rotation ── */
+/* ── Portfolio market dashboard: breadth and turnover / holdings / style and rotation / sectors ── */
 .market-dashboard-grid{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   gap:16px;align-items:stretch
@@ -1392,7 +1392,7 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
 
   </div>
 
-  <!-- 涨跌与成交分析 → 持仓概览 → 细分板块成交额 → 市场风格与板块轮动 -->
+  <!-- 涨跌与成交分析 → 持仓概览 → 市场风格与板块轮动 → 细分板块成交额 -->
   <div class="market-dashboard-grid mb16">
     <!-- 涨跌统计（仿东方财富牛熊风向标格式） -->
     <div class="card market-breadth-card" style="border-top:3px solid #dc2626;background:#fff">
@@ -1625,31 +1625,6 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
     </div>
   </div>
 
-    <!-- 细分板块成交额：今日累计 vs 前一交易日同期 -->
-    <div id="sectorVolumeRow" class="sector-volume-row">
-      <div class="card sector-volume-card" style="--sector-volume-accent:#7c3aed">
-        <div class="sector-volume-head">
-          <span class="sector-volume-title"><i class="sector-volume-dot"></i>光模块</span>
-          <span id="sectorVolumeTs-BK1136" class="sector-volume-ts"></span>
-        </div>
-        <div id="sectorVolumeBody-BK1136" class="sector-volume-loading">加载中…</div>
-      </div>
-      <div class="card sector-volume-card" style="--sector-volume-accent:#2563eb">
-        <div class="sector-volume-head">
-          <span class="sector-volume-title"><i class="sector-volume-dot"></i>PCB</span>
-          <span id="sectorVolumeTs-BK0877" class="sector-volume-ts"></span>
-        </div>
-        <div id="sectorVolumeBody-BK0877" class="sector-volume-loading">加载中…</div>
-      </div>
-      <div class="card sector-volume-card" style="--sector-volume-accent:#d97706">
-        <div class="sector-volume-head">
-          <span class="sector-volume-title"><i class="sector-volume-dot"></i>存储芯片</span>
-          <span id="sectorVolumeTs-BK1137" class="sector-volume-ts"></span>
-        </div>
-        <div id="sectorVolumeBody-BK1137" class="sector-volume-loading">加载中…</div>
-      </div>
-    </div>
-
     <!-- 国证市场风格：大/中/小盘 × 成长/价值 -->
     <div class="card market-style-card">
       <div class="market-style-head">
@@ -1691,6 +1666,31 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
       <div class="market-style-foot">
         <span>点击上方指数可高亮 · 再点恢复</span>
         <span>相对昨收涨跌幅 · 腾讯 / 东方财富</span>
+      </div>
+    </div>
+
+    <!-- 细分板块成交额：今日累计 vs 前一交易日同期 -->
+    <div id="sectorVolumeRow" class="sector-volume-row">
+      <div class="card sector-volume-card" style="--sector-volume-accent:#7c3aed">
+        <div class="sector-volume-head">
+          <span class="sector-volume-title"><i class="sector-volume-dot"></i>光模块</span>
+          <span id="sectorVolumeTs-BK1136" class="sector-volume-ts"></span>
+        </div>
+        <div id="sectorVolumeBody-BK1136" class="sector-volume-loading">加载中…</div>
+      </div>
+      <div class="card sector-volume-card" style="--sector-volume-accent:#2563eb">
+        <div class="sector-volume-head">
+          <span class="sector-volume-title"><i class="sector-volume-dot"></i>PCB</span>
+          <span id="sectorVolumeTs-BK0877" class="sector-volume-ts"></span>
+        </div>
+        <div id="sectorVolumeBody-BK0877" class="sector-volume-loading">加载中…</div>
+      </div>
+      <div class="card sector-volume-card" style="--sector-volume-accent:#d97706">
+        <div class="sector-volume-head">
+          <span class="sector-volume-title"><i class="sector-volume-dot"></i>存储芯片</span>
+          <span id="sectorVolumeTs-BK1137" class="sector-volume-ts"></span>
+        </div>
+        <div id="sectorVolumeBody-BK1137" class="sector-volume-loading">加载中…</div>
       </div>
     </div>
   </div>
