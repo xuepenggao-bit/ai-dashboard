@@ -196,6 +196,22 @@ class MarketQualityTests(unittest.TestCase):
     def test_valid_payload(self):
         self.assertEqual(len(q.validate_payload(valid_payload())['series']), 60)
 
+    def test_scheduled_catchup_skips_only_when_both_artifacts_are_current(self):
+        with tempfile.TemporaryDirectory() as d:
+            output, baseline = Path(d) / 'quality.json', Path(d) / 'roster.json'
+            current = valid_payload()
+            dates = [r['date'] for r in current['series']]
+            output.write_text(json.dumps(current))
+            roster = {'schemaVersion': 1, 'scope': '沪深A股', 'asOfDate': dates[-1], 'stocks': [{}] * 4000}
+            baseline.write_text(json.dumps(roster))
+            with mock.patch.object(q, 'fetch_calendar', return_value=dates), \
+                    mock.patch.object(q, 'fetch_valuations', side_effect=RuntimeError('would fetch')) as fetch:
+                self.assertEqual(q.refresh(output, baseline, Path(d), only_if_stale=True), (current, roster))
+                fetch.assert_not_called()
+                baseline.unlink()
+                with self.assertRaisesRegex(RuntimeError, 'would fetch'):
+                    q.refresh(output, baseline, Path(d), only_if_stale=True)
+
     def test_wrong_ratio_rejected(self):
         payload = valid_payload()
         payload['series'][-1]['top20SharePct'] = 20

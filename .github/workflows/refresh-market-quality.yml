@@ -14,6 +14,10 @@ on:
     - cron: '5,15,25 7 * * 1-5'
     # Full daily-roster calibration at Beijing 15:25, 16:25 and 20:25.
     - cron: '25 7,8,12 * * 1-5'
+    # Beijing 17:43 catch-up for both sources after delayed publication/runs.
+    - cron: '43 9 * * 1-5'
+    # Beijing 08:52: recover the previous close before the next open if missed.
+    - cron: '52 0 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -21,7 +25,7 @@ permissions:
 
 jobs:
   close-snapshot:
-    if: github.event_name != 'schedule' || github.event.schedule == '5,15,25 7 * * 1-5'
+    if: github.event_name != 'schedule' || github.event.schedule == '5,15,25 7 * * 1-5' || github.event.schedule == '43 9 * * 1-5'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
@@ -55,7 +59,7 @@ jobs:
           done
           exit 1
   refresh:
-    if: github.event_name != 'schedule' || github.event.schedule == '25 7,8,12 * * 1-5'
+    if: github.event_name != 'schedule' || github.event.schedule == '25 7,8,12 * * 1-5' || github.event.schedule == '43 9 * * 1-5' || github.event.schedule == '52 0 * * 1-5'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency:
@@ -79,7 +83,12 @@ jobs:
           key: market-quality-${{ github.run_id }}
           restore-keys: market-quality-
       - name: Refresh verified 60-session history and next-session universe
-        run: python .github/scripts/refresh_market_quality.py --cache-dir "$RUNNER_TEMP/market-quality-cache" --workers 6
+        run: |
+          flags=()
+          if [[ "$EVENT_SCHEDULE" == '52 0 * * 1-5' || "$EVENT_SCHEDULE" == '43 9 * * 1-5' ]]; then flags+=(--only-if-stale); fi
+          python .github/scripts/refresh_market_quality.py --cache-dir "$RUNNER_TEMP/market-quality-cache" --workers 6 "${flags[@]}"
+        env:
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
       - name: Persist verified market quality snapshots
         run: |
           git config user.name 'github-actions[bot]'

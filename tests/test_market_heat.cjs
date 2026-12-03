@@ -27,7 +27,11 @@ test('zeroactualeventsvalidneutralbutmissingcountsnull',()=>{const x=fixture();O
 test('coveragebelow85leavesscoregapandmissingnotzero',()=>{const x=fixture();x.ma.series.at(-1).windows[120]=null;x.highLow.series.pop();x.breadth.series.at(-1).limitUp=null;x.etf.funds=[];const r=M.build(x).series.at(-1);assert.equal(r.coveragePct,80);assert.equal(r.score,null);assert.equal(r.phase,'样本不足');});
 test('criticalcoremissingcanblockscoreevenabove85',()=>{const x=fixture();x.ma.series.at(-1).windows[20]=null;const r=M.build(x).series.at(-1);assert.equal(r.coveragePct,92);assert.equal(r.coreReady,false);assert.equal(r.score,null);});
 test('first20withoutamountwarmupcannotusenewerhistoryorpartialmean',()=>{const x=fixture();x.amountHistory.series=[];const p=M.build(x);assert.ok(p.series.slice(0,20).every(r=>r.score===null&&comp(r,'amountRatio20').score===null));assert.equal(p.series[20].score,50);});
-test('livepartialdayvaluesexcludedfromclosescore',()=>{const x=fixture();x.quality.series.at(-1).status='live';x.quality.series.at(-1).asOf='10:00';const p=M.build(x);assert.equal(p.series.length,59);assert.ok(p.series.every(r=>r.status==='close'));});
+test('live partial quality cannot score even if another source confirms the date closed',()=>{
+  const x=fixture(),row=x.quality.series.at(-1);row.status='live';row.asOf='10:00';
+  const p=M.build(x);assert.equal(p.series.at(-1).date,row.date);assert.equal(p.series.at(-1).score,null);
+  assert.equal(comp(p.series.at(-1),'medianReturn').available,false);
+});
 test('RVstressdoesnotraiseorlowerheatpoints',()=>{const x=fixture(),a=M.build(x).series.at(-1);x.risk.series.at(-1).rv20=60;const b=M.build(x).series.at(-1);assert.equal(a.score,b.score);assert.equal(b.contexts.volatilityStress,'高波动');});
 test('componentcontributionsandgroupsexplainexacttotal',()=>{const x=fixture();x.quality.series.at(-1).medianReturnPct=.721;delete x.breadth.series.at(-1).limitUp;const r=M.build(x).series.at(-1),sum=r.components.reduce((s,c)=>s+(c.contribution||0),0);assert.ok(Math.abs(r.score-sum/r.coveragePct*100)<.00001);assert.ok(Math.abs(sum-r.groups.reduce((s,g)=>s+g.contribution,0))<.00001);for(const c of r.components)if(c.available)assert.ok(Math.abs(c.contribution-c.score*c.weight/100)<.00001);});
 test('strictdatevalidationrejectsnonexistentdates',()=>{assert.equal(M.dateValid('2026-02-30'),false);assert.equal(M.dateValid('2026-10-15'),true);assert.equal(M.dateValid('26-10-15'),false);});

@@ -34,10 +34,33 @@ test('completion advances the date without a false pending warning or altered sc
 });
 test('live intraday input never becomes a closing score or a pending closing target',()=>{
   const old=build(fixture(90)),input=fixture();Object.assign(input.quality.series.at(-1),{status:'live',asOf:'10:00'});
+  for(const key of ['ma','highLow','risk'])Object.assign(input[key].series.at(-1),{status:'live',asOf:'10:00'});
   const computed=build(input);assert.equal(computed.series.at(-1).date,PREVIOUS);
   const p=M.retainPublished(old,computed,{nowMs:NOW});assert.equal(p.asOf,PREVIOUS);assert.equal(p.refreshStatus.targetDate,PREVIOUS);assert.equal(p.refreshStatus.pending,false);
   const live={...clone(old.series.at(-1)),date:LATEST,status:'live',asOf:'10:00'};computed.series.push(live);
   const defensive=M.retainPublished(old,computed,{nowMs:NOW});assert.equal(defensive.refreshStatus.targetDate,PREVIOUS);assert.ok(defensive.series.every(row=>row.status==='close'));
+});
+test('closed MA/risk evidence exposes missing quality without inventing a close score',()=>{
+  const old=build(fixture(90)),input=fixture();input.quality.series.pop();
+  const p=M.retainPublished(old,build(input),{nowMs:NOW});
+  assert.equal(p.asOf,PREVIOUS);assert.equal(p.refreshStatus.targetDate,LATEST);assert.equal(p.refreshStatus.pending,true);
+  assert.ok(['medianReturn','amountRatio20','concentration'].every(id=>p.refreshStatus.blockedBy.includes(id)));
+});
+test('a complete provisional close can publish, then yields to a calibrated score for that date',()=>{
+  const old=build(fixture(90)),input=fixture(),q=input.quality.series.at(-1);
+  Object.assign(q,{provisional:true,universeAsOf:PREVIOUS,medianReturnPct:1.5});
+  const temporary=M.retainPublished(old,build(input),{nowMs:NOW});
+  assert.equal(temporary.asOf,LATEST);assert.equal(temporary.series.at(-1).qualityBasis,'provisional_close');
+  assert.equal(temporary.series.at(-1).universeAsOf,PREVIOUS);
+  const exact=fixture();exact.margin.series.splice(-2,1);
+  const definitive=M.retainPublished(temporary,build(exact),{nowMs:NOW});
+  assert.equal(definitive.series.at(-1).qualityBasis,undefined);assert.equal(definitive.series.at(-1).coveragePct,95);
+  assert.equal(M.retainPublished(definitive,build(input),{nowMs:NOW}).series.at(-1).qualityBasis,undefined);
+});
+test('optional support outage can reuse warm-up amounts while scoring a newly confirmed close',()=>{
+  const input=fixture(),saved=fixture(90),support={schemaVersion:1,scope:'沪深A股',calendar:saved.calendar,amountHistory:saved.amountHistory,margin:saved.margin,etf:saved.etf};
+  const score=build(M.combineSupport(input,support)).series.at(-1);
+  assert.equal(score.date,LATEST);assert.equal(score.activityReference.meanPrevious20AmountYuan,100);assert.equal(score.score,50);
 });
 test('legacy snapshots without refresh state or without a target date stay compatible',()=>{
   const {api}=ui(),p=payload(false);delete p.refreshStatus;let parsed=api.normalizePayload(p,NOW);assert.ok(parsed);assert.equal(parsed.meta.refreshStatus,null);

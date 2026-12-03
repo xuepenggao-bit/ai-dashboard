@@ -44,6 +44,7 @@
   }
   function onDate(row,date){return row&&row.date===date;}
   function validClose(row){return row&&(!row.status||row.status==='close')&&(!row.asOf||row.asOf>='15:00');}
+  function completedDate(date,now){return tradingDateValid(date)&&date<=now.date&&(date!==now.date||now.minute>=900);}
   function calendarOf(input){
     if(Array.isArray(input.calendar)&&input.calendar.length){
       const days=input.calendar.filter(tradingDateValid),unique=[...new Set(days)].sort();
@@ -123,13 +124,21 @@
     const rv20=validClose(r)&&finite(r?.rv20)&&r.rv20>=0?r.rv20:null;
     const groups=[...new Set(DEFINITIONS.map(x=>x.group))].map(label=>{const items=components.filter(c=>c.group===label),weight=items.reduce((s,c)=>s+c.weight,0),availableWeight=items.reduce((s,c)=>s+(c.available?c.weight:0),0),contribution=round(items.reduce((s,c)=>s+(c.contribution||0),0));return {id:label,label,weight,availableWeight,score:availableWeight?round(contribution/availableWeight*100):null,contribution};});
     return {date,asOf:'15:00',status:'close',score,phase:phase(score),coveragePct,coverage:coveragePct,availableWeight:coveragePct,coreReady,components,groups,
+      ...(q?.provisional===true?{qualityBasis:'provisional_close',universeAsOf:q.universeAsOf}:{}),
       contexts:{rv20,volatilityStress:rv20===null?'未取得':rv20>=30?'高波动':rv20>=20?'波动偏高':'波动平稳'},
       ...(amount?{activityReference:{meanPrevious20AmountYuan:round(amount.average),window:20,excludesCurrent:true}}:{})};
   }
   function build(input,options={}){
     if(!input||typeof input!=='object')throw new Error('market heat input is required');
     const maps={quality:indexed(input.quality),ma:indexed(input.ma),breadth:indexed(input.breadth),highLow:indexed(input.highLow),risk:indexed(input.risk)},calendar=calendarOf(input);
-    const now=clock(options.nowMs),target=sorted(input.quality).filter(r=>validClose(r)&&tradingDateValid(r.date)&&r.date<=now.date&&(r.date!==now.date||now.minute>=900)).map(r=>r.date).slice(-(options.limit||60));
+    const now=clock(options.nowMs),qualityDays=sorted(input.quality).filter(r=>validClose(r)&&completedDate(r.date,now)).map(r=>r.date);
+    const latestQuality=qualityDays.at(-1)||'';
+    // An independently observed close can be pending before the quality
+    // table arrives. Never treat a trade-calendar date alone or an intraday
+    // row as a completed session, and keep the existing score guards.
+    const newerClosings=[input.ma,input.highLow,input.risk].flatMap(source=>getSeries(source))
+      .filter(r=>r?.date>latestQuality&&r.status==='close'&&r.asOf==='15:00'&&completedDate(r.date,now)).map(r=>r.date);
+    const target=[...new Set([...qualityDays,...newerClosings])].sort().slice(-(options.limit||60));
     if(!target.length)throw new Error('no closed market-quality trading dates');
     const series=target.map(date=>buildRow(date,input,maps,calendar));
     return {schemaVersion:1,modelVersion:VERSION,updatedAt:options.updatedAt||new Date().toISOString(),scope:'沪深A股',
@@ -152,6 +161,7 @@
   function validatePublishedRow(row,options={}){
     const now=clock(options.nowMs);
     if(!row||!tradingDateValid(row.date)||row.date>now.date||(row.date===now.date&&now.minute<900)||row.status!=='close'||row.asOf!=='15:00'||!Array.isArray(row.components)||row.components.length!==DEFINITIONS.length||!finite(row.score)||row.score<0||row.score>100)return false;
+    if(row.qualityBasis!=null&&(row.qualityBasis!=='provisional_close'||!tradingDateValid(row.universeAsOf)||row.universeAsOf>row.date||Date.parse(row.date)-Date.parse(row.universeAsOf)>20*864e5))return false;
     let availableWeight=0,contributions=0;const ids=new Set();
     for(const c of row.components){
       const d=definition(c?.id);if(!d||ids.has(c.id)||c.weight!==d.weight||typeof c.available!=='boolean')return false;ids.add(c.id);
@@ -166,10 +176,16 @@
   }
   function combineSupport(input,support){
     if(!support||support.schemaVersion!==1||support.scope!=='沪深A股'||!Array.isArray(support.calendar)||!Array.isArray(support.amountHistory?.series)||!Array.isArray(support.margin?.series)||!Array.isArray(support.etf?.funds))throw new Error('market heat support schema is invalid');
-    const result={...input,calendar:support.calendar,amountHistory:support.amountHistory,margin:support.margin};
+    const saved=calendarOf({calendar:support.calendar}),last=saved.at(-1)||'';
+    // When a support fetch fails, carry forward its verified warm-up history.
+    // Add only later sessions actually observed closed by a primary input.
+    const later=[input.quality,input.ma,input.highLow,input.risk].flatMap(getSeries)
+      .filter(r=>r?.date>last&&tradingDateValid(r.date)&&r.status==='close'&&r.asOf==='15:00').map(r=>r.date);
+    const calendar=[...saved,...[...new Set(later)].sort()];
+    const result={...input,calendar,amountHistory:support.amountHistory,margin:support.margin};
     const funds=new Map((input.etf?.funds||[]).map(f=>[f.code,{...f,series:f.series||[]}]));
     for(const f of support.etf.funds){const prior=funds.get(f.code)||{},rows=indexed(prior.series);for(const r of f.series||[])rows.set(r.date,{...(rows.get(r.date)||{}),...r});funds.set(f.code,{...prior,...f,series:[...rows.values()].sort((a,b)=>a.date.localeCompare(b.date))});}
-    result.etf={...(input.etf||{}),...(support.etf||{}),tradingDates:support.calendar,funds:[...funds.values()]};
+    result.etf={...(input.etf||{}),...(support.etf||{}),tradingDates:calendar,funds:[...funds.values()]};
     return result;
   }
   function retainPublished(previous,next,options={}){
@@ -179,7 +195,10 @@
     let rejected=0;
     for(const r of next.series){
       if(!validatePublishedRow(r,options)){rejected++;continue;}
-      const old=rows.get(r.date);if(old&&old.coveragePct>r.coveragePct)continue;
+      const old=rows.get(r.date);
+      // Published calibrated observations outrank last-roster close snapshots.
+      // For the same basis prefer the more complete verified observation.
+      if(old&&((old.qualityBasis==null&&r.qualityBasis!=null)||(old.qualityBasis===r.qualityBasis&&old.coveragePct>r.coveragePct)))continue;
       rows.set(r.date,r);
     }
     const series=[...rows.values()].sort((a,b)=>a.date.localeCompare(b.date)).slice(-60);

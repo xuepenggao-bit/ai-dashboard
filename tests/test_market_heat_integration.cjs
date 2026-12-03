@@ -55,6 +55,7 @@ test('overlapping published scores reproduce while newer incomplete inputs remai
   assert.ok(retained.series.every(r=>engine.validatePublishedRow(r)));
   assert.ok(retained.series.at(-1).date>=payload.series.at(-1).date);
   for(const r of actual.series){
+    if(!r.activityReference){assert.equal(r.score,null);continue;}
     const prior=support.amountHistory.series.filter(v=>v.date<r.date).slice(-20);
     assert.equal(prior.length,20);
     assert.equal(r.activityReference.window,20);

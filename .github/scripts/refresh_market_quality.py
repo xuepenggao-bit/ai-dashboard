@@ -386,7 +386,7 @@ def validate_payload(payload, expected_dates=None):
     return payload
 
 
-def refresh(output, baseline_output, cache_dir, workers=6, force=False, now=None, rebuild_history=False):
+def refresh(output, baseline_output, cache_dir, workers=6, force=False, now=None, rebuild_history=False, only_if_stale=False):
     now = now or dt.datetime.now(TZ)
     dates = fetch_calendar(now)
     old = None
@@ -394,6 +394,15 @@ def refresh(output, baseline_output, cache_dir, workers=6, force=False, now=None
         old = validate_payload(json.loads(Path(output).read_text()))
         if old['series'][-1]['date'] > dates[-1]:
             raise ValueError('Reject source date regression')
+        if only_if_stale and not force and not rebuild_history and [r['date'] for r in old['series']] == dates:
+            try:
+                baseline = json.loads(Path(baseline_output).read_text())
+                if (baseline.get('schemaVersion') == 1 and baseline.get('scope') == '沪深A股'
+                        and baseline.get('asOfDate') == dates[-1] and len(baseline['stocks']) >= 4000):
+                    print('Verified daily quality already current: ' + dates[-1], flush=True)
+                    return old, baseline
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                pass  # Rebuild if a required artifact is missing or incomplete.
     cache_dir = Path(cache_dir)
     # Historical published days are immutable; only the newest closed day is
     # recomputed so official corrections can be reflected without full backfill.
@@ -460,11 +469,12 @@ def main():
     parser.add_argument('--cache-dir', type=Path, default=ROOT / '.cache/market-quality')
     parser.add_argument('--workers', type=int, default=6)
     parser.add_argument('--force', action='store_true')
+    parser.add_argument('--only-if-stale', action='store_true', help='Skip a scheduled catch-up when both artifacts are already current')
     parser.add_argument('--rebuild-history', action='store_true',
                         help='Recompute retained days using validated download caches')
     args = parser.parse_args()
     refresh(args.output, args.baseline_output, args.cache_dir, max(1, min(args.workers, 6)),
-            args.force, rebuild_history=args.rebuild_history)
+            args.force, rebuild_history=args.rebuild_history, only_if_stale=args.only_if_stale)
 
 
 if __name__ == '__main__':

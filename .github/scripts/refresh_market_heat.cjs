@@ -5,6 +5,7 @@ const repo=path.resolve(__dirname,'../..');
 let enginePath=path.join(repo,'assets/market-heat-engine.js');
 if(!fs.existsSync(enginePath))enginePath='/private/tmp/market-heat-engine.js';
 const engine=require(enginePath);
+const {normalizeRow:normalizeQuality}=require(path.join(repo,'assets/market-quality.js'));
 const inputFlag=process.argv.indexOf('--input-dir'),outputFlag=process.argv.indexOf('--output'),supportFlag=process.argv.indexOf('--support');
 const inputDir=inputFlag>=0?path.resolve(process.argv[inputFlag+1]):path.join(repo,'data');
 const output=outputFlag>=0?path.resolve(process.argv[outputFlag+1]):path.join(repo,'data/market_heat.json');
@@ -18,6 +19,25 @@ for(const [key,name]of Object.entries(files)){
 const supportFile=supportFlag>=0?path.resolve(process.argv[supportFlag+1]):path.join(inputDir,'market_heat_support.json');
 if(!fs.existsSync(supportFile))throw new Error('market heat support file is required');
 const support=JSON.parse(fs.readFileSync(supportFile,'utf8'));
+const qualityCloseFile=path.join(inputDir,'market_quality_close.json');
+// The separately verified closing file is an early bridge, not a rewrite of
+// the exact-roster history. Use it only for dates not yet calibrated.
+if(fs.existsSync(qualityCloseFile)){
+  try{
+    const snapshot=JSON.parse(fs.readFileSync(qualityCloseFile,'utf8')),now=Date.now();
+    const stamp=snapshot?.updatedAt,rev=typeof stamp==='string'&&/(?:Z|[+-]\d\d:\d\d)$/.test(stamp)?Date.parse(stamp):NaN;
+    const published=Number.isFinite(rev)&&rev<=now?engine.clock(rev):null;
+    if(snapshot?.schemaVersion!==1||snapshot.scope!=='沪深A股'||!published||!Array.isArray(snapshot.series))throw Error('closing quality schema or timestamp invalid');
+    const rows=new Map(input.quality.series.map(r=>[r.date,r]));
+    for(const raw of snapshot.series){
+      if(rows.has(raw?.date)||raw?.provisional!==true||raw.status!=='close'||raw.date>published.date||(raw.date===published.date&&published.minute<900))continue;
+      const row=normalizeQuality(raw,now);
+      if(row)rows.set(row.date,row);
+    }
+    input.quality={...input.quality,series:[...rows.values()].sort((a,b)=>a.date.localeCompare(b.date)).slice(-60)};
+    input.qualityClose=snapshot;
+  }catch(err){console.warn('Keeping canonical quality data: '+err.message);}
+}
 input=engine.combineSupport(input,support);
 const previous=fs.existsSync(output)?JSON.parse(fs.readFileSync(output,'utf8')):null;
 const computed=engine.build(input),result=engine.retainPublished(previous,computed),latest=result.series.at(-1);
