@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "modelVersion": "2026-10-15-v1",
-  "updatedAt": "2026-12-04T15:45:41.531Z",
+  "updatedAt": "2026-12-04T15:49:05.601Z",
   "scope": "沪深A股",
   "source": "本页沪深A股市场广度、个股收益、成交额、趋势位置及已披露资金数据；中证全指风险趋势含其官方成分范围",
   "methodology": "收盘综合热度，固定权重100分；市场广度35、赚钱效应20、成交热度25、趋势位置10、资金需求10。仅使用评分日及此前可获得数据；缺项不作零分，有效权重至少85且20/60日均线广度、个股收益中位数、成交活跃度及60日高点位置齐备才出分；有效项按其权重重新归一至100分。分数越高代表交易环境更热，不代表预期收益或市场健康。",
@@ -15931,11 +15931,11 @@
       "date": "2026-12-04",
       "asOf": "15:00",
       "status": "close",
-      "score": 39.596959,
+      "score": 37.0835,
       "phase": "偏冷",
-      "coveragePct": 86,
-      "coverage": 86,
-      "availableWeight": 86,
+      "coveragePct": 100,
+      "coverage": 100,
+      "availableWeight": 100,
       "coreReady": true,
       "components": [
         {
@@ -15996,15 +15996,15 @@
           "weight": 8,
           "unit": "%",
           "formula": "上涨家数÷（上涨家数+下跌家数）×100；平盘不计入分母；涨跌均为零时50分",
-          "value": null,
-          "score": null,
-          "contribution": null,
-          "available": false,
-          "sourceDate": null,
-          "date": null,
-          "availableOn": null,
-          "availability": "缺少有效数据",
-          "reason": "该日数据未披露或未通过校验"
+          "value": 8.637938,
+          "score": 8.637938,
+          "contribution": 0.691035,
+          "available": true,
+          "sourceDate": "2026-12-04",
+          "date": "2026-12-04",
+          "availableOn": "2026-12-04",
+          "availability": "当日收盘数据",
+          "reason": ""
         },
         {
           "id": "newHighLowBalance",
@@ -16030,15 +16030,15 @@
           "weight": 6,
           "unit": "%",
           "formula": "（涨停家数−跌停家数）÷当日有成交且收益有效的沪深A股数×100；-2%、0%、+2%对应0、50、100分；分母来自同日个股收益统计，不推算未知平盘家数",
-          "value": null,
-          "score": null,
-          "contribution": null,
-          "available": false,
-          "sourceDate": null,
-          "date": null,
-          "availableOn": null,
-          "availability": "缺少有效数据",
-          "reason": "该日数据未披露或未通过校验"
+          "value": -0.440613,
+          "score": 38.984674,
+          "contribution": 2.33908,
+          "available": true,
+          "sourceDate": "2026-12-04",
+          "date": "2026-12-04",
+          "availableOn": "2026-12-04",
+          "availability": "当日收盘数据",
+          "reason": ""
         },
         {
           "id": "medianReturn",
@@ -16148,9 +16148,9 @@
           "id": "市场广度",
           "label": "市场广度",
           "weight": 35,
-          "availableWeight": 21,
-          "score": 26.048667,
-          "contribution": 5.47022
+          "availableWeight": 35,
+          "score": 24.286671,
+          "contribution": 8.500335
         },
         {
           "id": "赚钱效应",
@@ -16216,8 +16216,8 @@
       "latestDate": "2026-12-04"
     },
     "breadth": {
-      "updatedAt": "2026-12-04T14:47+08:00",
-      "latestDate": "2026-12-03"
+      "updatedAt": "2026-12-04T23:48+08:00",
+      "latestDate": "2026-12-04"
     },
     "highLow": {
       "updatedAt": "2026-12-04T16:02:01+08:00",
@@ -16244,7 +16244,7 @@
       "latestDate": "2026-12-03"
     },
     "support": {
-      "updatedAt": "2026-12-04T23:45:39+08:00",
+      "updatedAt": "2026-12-04T23:49:02+08:00",
       "latestDate": "2026-12-04"
     }
   }
