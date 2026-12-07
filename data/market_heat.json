@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "modelVersion": "2026-10-15-v1",
-  "updatedAt": "2026-12-07T08:18:02.063Z",
+  "updatedAt": "2026-12-07T08:24:50.827Z",
   "scope": "沪深A股",
   "source": "本页沪深A股市场广度、个股收益、成交额、趋势位置及已披露资金数据；中证全指风险趋势含其官方成分范围",
   "methodology": "收盘综合热度，固定权重100分；市场广度35、赚钱效应20、成交热度25、趋势位置10、资金需求10。仅使用评分日及此前可获得数据；缺项不作零分，有效权重至少85且20/60日均线广度、个股收益中位数、成交活跃度及60日高点位置齐备才出分；有效项按其权重重新归一至100分。分数越高代表交易环境更热，不代表预期收益或市场健康。",
@@ -15931,7 +15931,7 @@
       "date": "2026-12-07",
       "asOf": "15:00",
       "status": "close",
-      "score": 34.333487,
+      "score": 34.318642,
       "phase": "偏冷",
       "coveragePct": 100,
       "coverage": 100,
@@ -16047,9 +16047,9 @@
           "weight": 20,
           "unit": "%",
           "formula": "中位数收益-3%、0%、+3%分别对应0、50、100分，区间线性映射并封顶封底",
-          "value": -1.47,
-          "score": 25.5,
-          "contribution": 5.1,
+          "value": -1.474453,
+          "score": 25.425783,
+          "contribution": 5.085157,
           "available": true,
           "sourceDate": "2026-12-07",
           "date": "2026-12-07",
@@ -16065,8 +16065,8 @@
           "unit": "倍",
           "formula": "当日成交额÷此前20个已收盘交易日平均成交额；0.5、1、1.5倍对应0、50、100分；不含当日均值，不回填未来数据",
           "value": 0.957304,
-          "score": 45.730424,
-          "contribution": 9.146085,
+          "score": 45.730417,
+          "contribution": 9.146083,
           "available": true,
           "sourceDate": "2026-12-07",
           "date": "2026-12-07",
@@ -16157,16 +16157,16 @@
           "label": "赚钱效应",
           "weight": 20,
           "availableWeight": 20,
-          "score": 25.5,
-          "contribution": 5.1
+          "score": 25.425785,
+          "contribution": 5.085157
         },
         {
           "id": "成交热度",
           "label": "成交热度",
           "weight": 25,
           "availableWeight": 25,
-          "score": 45.740464,
-          "contribution": 11.435116
+          "score": 45.740456,
+          "contribution": 11.435114
         },
         {
           "id": "趋势位置",
@@ -16185,8 +16185,6 @@
           "contribution": 6.805243
         }
       ],
-      "qualityBasis": "provisional_close",
-      "universeAsOf": "2026-12-04",
       "contexts": {
         "rv20": 32.1115,
         "volatilityStress": "高波动"
@@ -16210,7 +16208,7 @@
   },
   "inputDates": {
     "quality": {
-      "updatedAt": "2026-12-05T01:09:40+08:00",
+      "updatedAt": "2026-12-07T16:13:46+08:00",
       "latestDate": "2026-12-07"
     },
     "ma": {
@@ -16235,7 +16233,7 @@
     },
     "amountHistory": {
       "updatedAt": null,
-      "latestDate": "2026-12-04"
+      "latestDate": "2026-12-07"
     },
     "margin": {
       "updatedAt": null,
@@ -16246,7 +16244,7 @@
       "latestDate": "2026-12-07"
     },
     "support": {
-      "updatedAt": "2026-12-07T16:17:59+08:00",
+      "updatedAt": "2026-12-07T16:24:48+08:00",
       "latestDate": "2026-12-07"
     }
   }
