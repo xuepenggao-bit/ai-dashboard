@@ -36,7 +36,7 @@
 <script defer src="assets/account-openings.js?v=20261019a"></script>
 <link rel="stylesheet" href="assets/ma-breadth.css?v=20261014a">
 <link rel="stylesheet" href="assets/market-risk.css?v=20261015a">
-<link rel="stylesheet" href="assets/market-quality.css?v=20261015a">
+<link rel="stylesheet" href="assets/market-quality.css?v=20261209">
 <link rel="stylesheet" href="assets/market-heat.css?v=20261111a">
 <link rel="stylesheet" href="assets/market-environment.css?v=20261202">
 <script defer src="assets/market-close-refresh.js?v=20261030a"></script>
@@ -2085,8 +2085,8 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
 <section class="card market-quality-card" id="marketMedianCard" style="margin-top:18px">
   <div class="market-quality-heading"><div><div class="ct">沪深 A 股 · 个股收益中位数</div><div class="market-quality-subtitle">观察普通股票的当日表现 · 近60个交易日</div></div><span class="market-quality-date" id="marketMedianDate">等待有效数据</span></div>
   <div class="market-quality-summary"><div class="market-quality-main"><span>当日收益中位数</span><strong id="marketMedianValue">—</strong></div><div class="market-quality-detail"><span id="marketMedianQuartiles">中间50%的股票收益区间：—</span><span id="marketMedianCoverage">有效交易股票：—</span></div></div>
-  <div class="market-quality-legend"><span><i class="quality-line"></i>个股收益中位数</span><span><i class="quality-band"></i>25%—75%分位区间</span></div>
-  <div class="market-quality-plot"><canvas id="cMarketMedian" role="img" aria-label="最近60个交易日沪深A股个股收益中位数及25%至75%分位区间"></canvas></div>
+  <div class="market-quality-legend"><span><i class="quality-line"></i>个股收益中位数</span><span><i class="quality-ma5"></i>MA5（5日均线）</span><span><i class="quality-band"></i>25%—75%分位区间</span></div>
+  <div class="market-quality-plot"><canvas id="cMarketMedian" role="img" aria-label="最近60个交易日沪深A股个股收益中位数、MA5及25%至75%分位区间"></canvas></div>
   <div class="market-quality-range" id="marketMedianRange"></div><div class="market-quality-footer" id="marketMedianFooter">以有效交易股票的当日涨跌幅计算；缺失行情不计作平盘。</div>
 </section>
 <section class="card market-quality-card market-concentration-card" id="marketConcentrationCard" style="margin-top:18px">
@@ -13600,7 +13600,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 <script src="assets/ma-breadth.js?v=20261030a" defer></script>
 <script src="assets/market-risk.js?v=20261030a" defer></script>
-<script src="assets/market-quality.js?v=20261030a" defer></script>
+<script src="assets/market-quality.js?v=20261209" defer></script>
 <script src="assets/market-heat-engine.js?v=20261203" defer></script>
 <script src="assets/market-heat.js?v=20261203" defer></script>
 <script src="assets/high-low-52w-live.js?v=20261030a" defer></script>

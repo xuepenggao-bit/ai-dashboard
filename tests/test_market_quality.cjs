@@ -8,6 +8,29 @@ function row(changes={}){return{date:'2026-10-14',asOf:'15:00',status:'close',el
 function payload(series=[row()],changes={}){return{schemaVersion:1,updatedAt:'2026-10-15T09:00:00+08:00',scope:'沪深A股',source:'测试实际交易样本',methodology:'个股涨跌幅中位数；前20只成交额/总成交额',series,...changes};}
 function liveFixture(){const stocks=Array.from({length:4100},(_,i)=>({code:'sh'+String(600000+i),lastDate:'2026-10-14',close:10})),quotes=new Map(stocks.map((s,i)=>[s.code,{price:i<2050?9.9004:10.1004,previous:10,returnPct:i<2050?-1:1,volume:100,amountYuan:1e7,date:'2026-10-15',time:'11:30'}]));return{baseline:{schemaVersion:1,updatedAt:'2026-10-14T17:00:00+08:00',asOfDate:'2026-10-14',scope:'沪深A股',stocks},quotes};}
 test('median and quartiles interpolate correctly rather than averaging all returns',()=>{const m=fresh();assert.equal(m.quantile([-20,1,2,3,100],.5),2);assert.equal(m.quantile([4,1,3,2],.5),2.5);assert.equal(m.quantile([4,1,3,2],.25),1.75);assert.equal(m.quantile([4,1,3,2],.75),3.25);});
+test('median MA5 is a trailing arithmetic average, with no partial windows or zero fill',()=>{
+  const m=fresh();
+  const dates=['2026-10-09','2026-10-12','2026-10-13','2026-10-14','2026-10-15','2026-10-16'];
+  const values=[1,-2,0,3,8,-4].map((medianReturnPct,i)=>row({date:dates[i],medianReturnPct}));
+  assert.deepEqual(m.medianMA5(values),[null,null,null,null,2,1]);
+  values[0].medianReturnPct=null;
+  assert.deepEqual(m.medianMA5(values),[null,null,null,null,null,1]);
+  assert.deepEqual(m.medianMA5(values.filter(r=>r.date!=='2026-10-14')),[null,null,null,null,null]);
+});
+test('verified exchange holidays do not interrupt the MA5 of consecutive sessions',()=>{
+  const m=fresh(),session=require('../assets/market-session.js');
+  const values=['2026-09-28','2026-09-29','2026-09-30','2026-10-08','2026-10-09'].map(date=>row({date}));
+  assert.equal(m.medianMA5(values,at,session).at(-1),-.5);
+  assert.equal(m.medianMA5(values,at,null).at(-1),null);
+});
+test('only the last point may use a current-session live median and the close recomputes it',()=>{
+  const m=fresh(),values=['2026-10-09','2026-10-12','2026-10-13','2026-10-14'].map(date=>row({date,medianReturnPct:1}));
+  values.push(row({date:'2026-10-15',status:'live',asOf:'11:30',medianReturnPct:-6}));
+  assert.equal(m.medianMA5(values,at).at(-1),-.4);
+  assert.equal(m.medianMA5(values,Date.parse('2026-10-16T11:30:00+08:00')).at(-1),null);
+  values[4]=row({date:'2026-10-15',medianReturnPct:6});
+  assert.equal(m.medianMA5(values,at).at(-1),2);
+});
 test('Top20 ranks by amount and uses the same sample denominator',()=>{const m=fresh(),stocks=Array.from({length:30},(_,i)=>({returnPct:i-15,amountYuan:i+1})),r=m.computeStatistics(stocks);assert.equal(r.top20AmountYuan,410);assert.equal(r.totalAmountYuan,465);assert.equal(r.top20SharePct,410/465*100);assert.equal(r.medianReturnPct,-.5);assert.equal(m.computeStatistics(stocks.slice(0,19)),null);});
 test('absent and zero-turnover records never become median zero or concentration zero',()=>{const m=fresh(),stocks=Array.from({length:20},()=>({returnPct:1,amountYuan:10}));assert.equal(m.computeStatistics([...stocks,{returnPct:null,amountYuan:10}]),null);assert.equal(m.computeStatistics([...stocks,{returnPct:0,amountYuan:0}]),null);assert.equal(m.computeStatistics(stocks.map(s=>({...s,amountYuan:Number.MAX_VALUE}))),null);});
 test('row rejects future, weekend, preclose and malformed date observations',()=>{const m=fresh();assert.ok(m.normalizeRow(row(),at));for(const r of [row({date:'2026-02-30'}),row({date:'2026-10-17'}),row({date:'2026-10-18'}),row({date:'2026-10-15'}),row({status:'live',asOf:'09:29'}),row({asOf:'14:59'})])assert.equal(m.normalizeRow(r,at),null);});
