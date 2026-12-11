@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "modelVersion": "2026-10-15-v1",
-  "updatedAt": "2026-12-11T06:43:16.723Z",
+  "updatedAt": "2026-12-11T07:37:41.821Z",
   "scope": "沪深A股",
   "source": "本页沪深A股市场广度、个股收益、成交额、趋势位置及已披露资金数据；中证全指风险趋势含其官方成分范围",
   "methodology": "收盘综合热度，固定权重100分；市场广度35、赚钱效应20、成交热度25、趋势位置10、资金需求10。仅使用评分日及此前可获得数据；缺项不作零分，有效权重至少85且20/60日均线广度、个股收益中位数、成交活跃度及60日高点位置齐备才出分；有效项按其权重重新归一至100分。分数越高代表交易环境更热，不代表预期收益或市场健康。",
@@ -16198,11 +16198,21 @@
   ],
   "asOf": "2026-12-10",
   "refreshStatus": {
-    "rejectedIncompleteDates": 0,
+    "rejectedIncompleteDates": 1,
     "latestClosedDate": "2026-12-10",
-    "targetDate": "2026-12-10",
-    "pending": false,
-    "blockedBy": [],
+    "targetDate": "2026-12-11",
+    "pending": true,
+    "blockedBy": [
+      "ma20",
+      "ma60",
+      "ma120",
+      "advanceRatio",
+      "newHighLowBalance",
+      "limitBalance",
+      "medianReturn",
+      "amountRatio20",
+      "concentration"
+    ],
     "mode": "close_only",
     "note": "各源分批更新期间保留已验证收盘数据，待核心指标齐备后更新当日得分"
   },
@@ -16224,8 +16234,8 @@
       "latestDate": "2026-12-10"
     },
     "risk": {
-      "updatedAt": "2026-12-11T14:37:05+08:00",
-      "latestDate": "2026-12-10"
+      "updatedAt": "2026-12-11T15:37:07+08:00",
+      "latestDate": "2026-12-11"
     },
     "etf": {
       "updatedAt": "2026-12-11T14:42:57+08:00",
@@ -16244,7 +16254,7 @@
       "latestDate": "2026-12-07"
     },
     "support": {
-      "updatedAt": "2026-12-11T14:43:13+08:00",
+      "updatedAt": "2026-12-11T15:37:39+08:00",
       "latestDate": "2026-12-11"
     }
   }
