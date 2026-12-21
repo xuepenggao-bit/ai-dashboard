@@ -1,22 +1,9 @@
 {
-  "updatedAt": "2026-12-21T13:50+08:00",
+  "updatedAt": "2026-12-22T00:47+08:00",
   "scope": "沪深 A 股（上海、深圳；不含北京证券交易所）",
   "source": "东方财富牛熊风向标 + 东方财富沪深指数成交额/涨跌停分钟序列 + 腾讯指数收盘行情 + 东方财富个股日行情",
   "method": "涨跌家数采用官方近月序列；涨跌停统一为全部沪深A股口径；沪深成交额为上证综指与深证综指成交额之和，历史取东方财富f57，最新收盘以腾讯指数行情交叉补齐",
   "series": [
-    {
-      "date": "2026-09-18",
-      "up": 3936,
-      "down": 1109,
-      "limitUp": 78,
-      "limitDown": 1,
-      "limitSource": "eastmoney_hs_minute_close",
-      "limitAsOf": "2026-09-18 15:00",
-      "amountYi": 20771.0,
-      "amountSource": "eastmoney_index_kline",
-      "amountAsOf": "16:14",
-      "flat": 0
-    },
     {
       "date": "2026-09-21",
       "up": 4215,
@@ -745,6 +732,14 @@
       "amountSource": "eastmoney_index_kline",
       "amountAsOf": "16:14",
       "flat": 0
+    },
+    {
+      "date": "2026-12-21",
+      "up": 4388,
+      "down": 745,
+      "limitUp": 88,
+      "limitDown": 14,
+      "limitSource": "eastmoney_daily_limit_rule_total"
     }
   ]
 }
