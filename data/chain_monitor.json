@@ -1,24 +1,10 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-12-23",
-  "generatedAt": "2026-12-23T14:00:09.700012+08:00",
+  "generatedAt": "2026-12-23T23:47:57.197914+08:00",
   "lastSuccessAt": "2026-12-01T16:31:18.102805+08:00",
   "status": "stale",
   "errors": [
-    {
-      "stage": "financials",
-      "codes": [
-        "000977",
-        "603019",
-        "000063",
-        "002463",
-        "002916",
-        "600183",
-        "688041",
-        "688256"
-      ],
-      "message": "服务器繁忙"
-    },
     {
       "stage": "financials",
       "codes": [
@@ -36,14 +22,14 @@
     {
       "stage": "financials",
       "codes": [
-        "688327",
-        "688787",
-        "300308",
-        "300502",
-        "300394",
-        "300442",
-        "300738",
-        "603881"
+        "000977",
+        "603019",
+        "000063",
+        "002463",
+        "002916",
+        "600183",
+        "688041",
+        "688256"
       ],
       "message": "服务器繁忙"
     },
@@ -55,6 +41,20 @@
         "688111",
         "600588",
         "600570"
+      ],
+      "message": "服务器繁忙"
+    },
+    {
+      "stage": "financials",
+      "codes": [
+        "688327",
+        "688787",
+        "300308",
+        "300502",
+        "300394",
+        "300442",
+        "300738",
+        "603881"
       ],
       "message": "服务器繁忙"
     }
@@ -306,20 +306,20 @@
       ],
       "group": "server",
       "quote": {
-        "price": 44.84,
-        "capYi": 658.46,
-        "pb": 2.58,
-        "changePct": -1.41,
+        "price": 44.58,
+        "capYi": 654.65,
+        "pb": 2.57,
+        "changePct": -1.98,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:15:00+08:00",
         "source": "Tencent",
-        "peTtm": 13.73373295,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 13.46195723,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 13.54,
-        "providerPe53": 27.29,
+        "providerPe39": 13.46,
+        "providerPe53": 27.13,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 13.540368797205328,
+        "peTtmCalculated": 13.462021129742837,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -348,7 +348,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sz000977",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -458,7 +458,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22000977%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -617,20 +617,20 @@
       ],
       "group": "server",
       "quote": {
-        "price": 77.9,
-        "capYi": 1139.11,
-        "pb": 4.79,
-        "changePct": -0.47,
+        "price": 78.0,
+        "capYi": 1140.57,
+        "pb": 4.8,
+        "changePct": -0.34,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:08+08:00",
+        "dateTime": "2026-12-23T16:14:57+08:00",
         "source": "Tencent",
-        "peTtm": 38.99893441,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 38.86440378,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 38.81,
-        "providerPe53": 52.34,
+        "providerPe39": 38.86,
+        "providerPe53": 52.41,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 38.814626480319724,
+        "peTtmCalculated": 38.86437527952373,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -653,7 +653,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sh603019",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -763,7 +763,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22603019%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -927,10 +927,10 @@
         "pb": 1.77,
         "changePct": -1.79,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:14:45+08:00",
         "source": "Tencent",
-        "peTtm": 31.65383308,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 31.08777741,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
         "providerPe39": 31.09,
         "providerPe53": 24.11,
@@ -965,7 +965,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sz000063",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -1075,7 +1075,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22000063%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -1234,20 +1234,20 @@
       ],
       "group": "pcb",
       "quote": {
-        "price": 69.01,
-        "capYi": 1334.96,
-        "pb": 6.5,
-        "changePct": -5.47,
+        "price": 67.95,
+        "capYi": 1314.45,
+        "pb": 6.4,
+        "changePct": -6.92,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:15:00+08:00",
         "source": "Tencent",
-        "peTtm": 20.99326654,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 19.54099262,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 19.85,
-        "providerPe53": 34.93,
+        "providerPe39": 19.54,
+        "providerPe53": 34.39,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 19.845889275289657,
+        "peTtmCalculated": 19.5409818705463,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -1283,7 +1283,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sz002463",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -1393,7 +1393,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22002463%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -1552,20 +1552,20 @@
       ],
       "group": "pcb",
       "quote": {
-        "price": 179.01,
-        "capYi": 1219.3,
-        "pb": 6.08,
-        "changePct": -6.56,
+        "price": 177.17,
+        "capYi": 1206.77,
+        "pb": 6.02,
+        "changePct": -7.52,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:14:30+08:00",
         "source": "Tencent",
-        "peTtm": 25.69193308,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 23.75947272,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 24.01,
-        "providerPe53": 37.22,
+        "providerPe39": 23.76,
+        "providerPe53": 36.84,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 24.00626693226369,
+        "peTtmCalculated": 23.759569216638933,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -1602,7 +1602,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sz002916",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -1712,7 +1712,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22002916%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -1871,20 +1871,20 @@
       ],
       "group": "pcb",
       "quote": {
-        "price": 56.71,
-        "capYi": 1377.49,
-        "pb": 5.73,
-        "changePct": -5.33,
+        "price": 56.19,
+        "capYi": 1364.86,
+        "pb": 5.68,
+        "changePct": -6.19,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:14:57+08:00",
         "source": "Tencent",
-        "peTtm": 19.09870014,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 17.91579234,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 18.08,
-        "providerPe53": 41.32,
+        "providerPe39": 17.92,
+        "providerPe53": 40.94,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 18.08161723715922,
+        "peTtmCalculated": 17.91582959027589,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -1914,7 +1914,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sh600183",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -2024,7 +2024,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22600183%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -2183,20 +2183,20 @@
       ],
       "group": "chip",
       "quote": {
-        "price": 182.53,
-        "capYi": 4241.66,
-        "pb": 16.07,
-        "changePct": 0.78,
+        "price": 181.0,
+        "capYi": 4206.11,
+        "pb": 15.94,
+        "changePct": -0.07,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:08+08:00",
+        "dateTime": "2026-12-23T16:14:47+08:00",
         "source": "Tencent",
-        "peTtm": 122.71010005,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 122.62879919,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 123.67,
-        "providerPe53": 166.67,
+        "providerPe39": 122.63,
+        "providerPe53": 165.28,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 123.66524133918959,
+        "peTtmCalculated": 122.62878407255147,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -2233,7 +2233,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sh688041",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -2343,7 +2343,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22688041%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -2502,20 +2502,20 @@
       ],
       "group": "chip",
       "quote": {
-        "price": 899.12,
-        "capYi": 5654.15,
-        "pb": 37.39,
-        "changePct": -0.1,
+        "price": 895.0,
+        "capYi": 5628.24,
+        "pb": 37.21,
+        "changePct": -0.56,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:08+08:00",
+        "dateTime": "2026-12-23T16:14:56+08:00",
         "source": "Tencent",
-        "peTtm": 135.75300501,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 134.99882165,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 135.62,
-        "providerPe53": 274.58,
+        "providerPe39": 135.0,
+        "providerPe53": 273.32,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 135.6202170052269,
+        "peTtmCalculated": 134.9987407758015,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -2545,7 +2545,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sh688256",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -2655,7 +2655,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22688256%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -2814,20 +2814,20 @@
       ],
       "group": "chip",
       "quote": {
-        "price": 135.85,
-        "capYi": 1658.1,
-        "pb": 7.49,
-        "changePct": -3.96,
+        "price": 135.0,
+        "capYi": 1647.73,
+        "pb": 7.44,
+        "changePct": -4.56,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:14:48+08:00",
         "source": "Tencent",
-        "peTtm": 44.95493735,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 42.90503035,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 43.18,
-        "providerPe53": 74.17,
+        "providerPe39": 42.91,
+        "providerPe53": 73.7,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 43.17514965606176,
+        "peTtmCalculated": 42.90512595306836,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -2850,7 +2850,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sh688008",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -2960,7 +2960,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22688008%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -3119,20 +3119,20 @@
       ],
       "group": "memory",
       "quote": {
-        "price": 208.58,
-        "capYi": 1468.34,
-        "pb": 1.91,
-        "changePct": -2.03,
+        "price": 206.89,
+        "capYi": 1456.45,
+        "pb": 1.9,
+        "changePct": -2.82,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:10+08:00",
+        "dateTime": "2026-12-23T16:14:49+08:00",
         "source": "Tencent",
-        "peTtm": 12.88644054,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 12.52266643,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 12.62,
-        "providerPe53": 89.1,
+        "providerPe39": 12.52,
+        "providerPe53": 88.38,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 12.624928006793638,
+        "peTtmCalculated": 12.52269664757113,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -3155,7 +3155,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sh603986",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -3265,7 +3265,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22603986%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -3424,20 +3424,20 @@
       ],
       "group": "memory",
       "quote": {
-        "price": 132.39,
-        "capYi": 629.66,
-        "pb": 4.57,
-        "changePct": -3.43,
+        "price": 129.09,
+        "capYi": 613.97,
+        "pb": 4.46,
+        "changePct": -5.84,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:08+08:00",
+        "dateTime": "2026-12-23T16:14:53+08:00",
         "source": "Tencent",
-        "peTtm": 6.79864422,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 6.40190373,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 6.57,
-        "providerPe53": 73.81,
+        "providerPe39": 6.4,
+        "providerPe53": 71.97,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 6.565530733369496,
+        "peTtmCalculated": 6.401929460926325,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -3467,7 +3467,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sh688525",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -3577,7 +3577,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22688525%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -3736,20 +3736,20 @@
       ],
       "group": "memory",
       "quote": {
-        "price": 177.64,
-        "capYi": 816.54,
-        "pb": 2.7,
-        "changePct": -3.47,
+        "price": 176.19,
+        "capYi": 809.87,
+        "pb": 2.68,
+        "changePct": -4.26,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:14:45+08:00",
         "source": "Tencent",
-        "peTtm": 5.62725953,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 5.38752843,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 5.43,
-        "providerPe53": 57.37,
+        "providerPe39": 5.39,
+        "providerPe53": 56.9,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 5.431894666838351,
+        "peTtmCalculated": 5.38752361651894,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -3792,7 +3792,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sz301308",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -3902,7 +3902,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22301308%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -4061,20 +4061,20 @@
       ],
       "group": "cooling",
       "quote": {
-        "price": 31.33,
-        "capYi": 400.9,
-        "pb": 10.54,
-        "changePct": -3.84,
+        "price": 31.07,
+        "capYi": 397.57,
+        "pb": 10.45,
+        "changePct": -4.63,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:14:30+08:00",
         "source": "Tencent",
-        "peTtm": 84.80112105,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 80.87080513,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 81.57,
-        "providerPe53": 76.81,
+        "providerPe39": 80.89,
+        "providerPe53": 76.18,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 81.56589691299041,
+        "peTtmCalculated": 80.88838522249338,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -4104,7 +4104,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sz002837",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -4214,7 +4214,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22002837%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -4373,20 +4373,20 @@
       ],
       "group": "cooling",
       "quote": {
-        "price": 20.07,
-        "capYi": 61.26,
-        "pb": 4.32,
-        "changePct": -4.02,
+        "price": 19.88,
+        "capYi": 60.68,
+        "pb": 4.28,
+        "changePct": -4.93,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:14:30+08:00",
         "source": "Tencent",
-        "peTtm": 116.72297521,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 110.97334994,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 112.03,
-        "providerPe53": 215.84,
+        "providerPe39": 110.97,
+        "providerPe53": 213.8,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 112.02776690458833,
+        "peTtmCalculated": 110.96710570960529,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -4415,7 +4415,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sz300499",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -4525,7 +4525,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22300499%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -4684,20 +4684,20 @@
       ],
       "group": "cooling",
       "quote": {
-        "price": 23.24,
-        "capYi": 175.66,
-        "pb": 2.63,
-        "changePct": -1.53,
+        "price": 22.98,
+        "capYi": 173.7,
+        "pb": 2.6,
+        "changePct": -2.63,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:15:00+08:00",
         "source": "Tencent",
-        "peTtm": 32.05532414,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 31.21319274,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 31.57,
-        "providerPe53": 42.03,
+        "providerPe39": 31.21,
+        "providerPe53": 41.56,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 31.5659925762645,
+        "peTtmCalculated": 31.213781797205645,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -4720,7 +4720,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sz002335",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -4830,7 +4830,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22002335%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -4989,20 +4989,20 @@
       ],
       "group": "application",
       "quote": {
-        "price": 35.88,
-        "capYi": 861.87,
+        "price": 35.94,
+        "capYi": 863.31,
         "pb": 3.78,
-        "changePct": -2.84,
+        "changePct": -2.68,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:14:45+08:00",
         "source": "Tencent",
-        "peTtm": 95.5961787,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 93.03348667,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 92.88,
-        "providerPe53": 102.68,
+        "providerPe39": 93.03,
+        "providerPe53": 102.85,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 92.87857644215956,
+        "peTtmCalculated": 93.03375663183631,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -5032,7 +5032,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sz002230",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -5142,7 +5142,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22002230%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -5301,18 +5301,18 @@
       ],
       "group": "application",
       "quote": {
-        "price": 8.62,
-        "capYi": 89.65,
-        "pb": 12.71,
-        "changePct": -3.25,
+        "price": 8.58,
+        "capYi": 89.23,
+        "pb": 12.65,
+        "changePct": -3.7,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:14:51+08:00",
         "source": "Tencent",
         "peTtm": null,
         "peTtmDate": null,
         "peTtmSource": null,
-        "providerPe39": -25.75,
-        "providerPe53": -16.13,
+        "providerPe39": -25.63,
+        "providerPe53": -16.06,
         "marketCapBasis": "total_shares_at_A_price",
         "peTtmCalculated": null,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
@@ -5337,7 +5337,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sh688327",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -5447,7 +5447,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22688327%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -5606,20 +5606,20 @@
       ],
       "group": "application",
       "quote": {
-        "price": 109.12,
-        "capYi": 65.83,
-        "pb": 9.0,
-        "changePct": -5.93,
+        "price": 108.96,
+        "capYi": 65.73,
+        "pb": 8.98,
+        "changePct": -6.07,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:07+08:00",
+        "dateTime": "2026-12-23T16:14:49+08:00",
         "source": "Tencent",
-        "peTtm": 343.04175954,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 322.22267345,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 322.7,
-        "providerPe53": 466.25,
+        "providerPe39": 322.22,
+        "providerPe53": 465.56,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 322.7113429942798,
+        "peTtmCalculated": 322.22112372799654,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -5642,7 +5642,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sh688787",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -5752,7 +5752,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22688787%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -5911,20 +5911,20 @@
       ],
       "group": "optical",
       "quote": {
-        "price": 380.17,
-        "capYi": 4456.57,
-        "pb": 4.99,
-        "changePct": -5.3,
+        "price": 375.83,
+        "capYi": 4405.69,
+        "pb": 4.93,
+        "changePct": -6.38,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:14:45+08:00",
         "source": "Tencent",
-        "peTtm": 18.1667845,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 17.00825205,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 17.2,
-        "providerPe53": 41.28,
+        "providerPe39": 17.01,
+        "providerPe53": 40.8,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 17.204667868960765,
+        "peTtmCalculated": 17.008244722645834,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -5974,7 +5974,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sz300308",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -6084,7 +6084,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22300308%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -6243,20 +6243,20 @@
       ],
       "group": "optical",
       "quote": {
-        "price": 163.5,
-        "capYi": 2280.4,
-        "pb": 8.16,
-        "changePct": -5.97,
+        "price": 163.45,
+        "capYi": 2279.7,
+        "pb": 8.15,
+        "changePct": -6.0,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:14:15+08:00",
         "source": "Tencent",
-        "peTtm": 16.63677321,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 15.63883472,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
         "providerPe39": 15.64,
         "providerPe53": 23.92,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 15.643649939824929,
+        "peTtmCalculated": 15.638847907305246,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -6293,7 +6293,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sz300502",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -6403,7 +6403,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22300502%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -6562,20 +6562,20 @@
       ],
       "group": "optical",
       "quote": {
-        "price": 133.94,
-        "capYi": 1459.45,
-        "pb": 22.7,
-        "changePct": -2.28,
+        "price": 133.52,
+        "capYi": 1454.87,
+        "pb": 22.63,
+        "changePct": -2.59,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:14:51+08:00",
         "source": "Tencent",
-        "peTtm": 56.67348793,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 55.20569132,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 55.38,
-        "providerPe53": 72.35,
+        "providerPe39": 55.21,
+        "providerPe53": 72.12,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 55.37932539009886,
+        "peTtmCalculated": 55.20553573626581,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -6612,7 +6612,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sz300394",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -6722,7 +6722,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22300394%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -6881,20 +6881,20 @@
       ],
       "group": "aidc",
       "quote": {
-        "price": 44.83,
-        "capYi": 735.68,
-        "pb": 5.1,
-        "changePct": -2.73,
+        "price": 44.58,
+        "capYi": 731.58,
+        "pb": 5.07,
+        "changePct": -3.28,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:14:30+08:00",
         "source": "Tencent",
-        "peTtm": 35.20065204,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 34.04740873,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 34.24,
-        "providerPe53": 14.57,
+        "providerPe39": 34.05,
+        "providerPe53": 14.49,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 34.23838416774142,
+        "peTtmCalculated": 34.04757107633247,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -6923,7 +6923,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sz300442",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -7033,7 +7033,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22300442%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -7192,20 +7192,20 @@
       ],
       "group": "aidc",
       "quote": {
-        "price": 14.24,
-        "capYi": 139.79,
-        "pb": 3.3,
-        "changePct": -2.33,
+        "price": 14.15,
+        "capYi": 138.91,
+        "pb": 3.28,
+        "changePct": -2.95,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:14:45+08:00",
         "source": "Tencent",
-        "peTtm": 67.66047918,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 65.66500552,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 66.08,
-        "providerPe53": 105.63,
+        "providerPe39": 65.66,
+        "providerPe53": 104.97,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 66.08033542968586,
+        "peTtmCalculated": 65.66434934213937,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -7235,7 +7235,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sz300738",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -7345,7 +7345,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22300738%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -7504,20 +7504,20 @@
       ],
       "group": "aidc",
       "quote": {
-        "price": 18.11,
-        "capYi": 156.12,
-        "pb": 4.62,
-        "changePct": -1.95,
+        "price": 18.0,
+        "capYi": 155.17,
+        "pb": 4.59,
+        "changePct": -2.54,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:14:54+08:00",
         "source": "Tencent",
-        "peTtm": 114.04506238,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 111.14299528,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 111.82,
-        "providerPe53": 112.53,
+        "providerPe39": 111.14,
+        "providerPe53": 111.84,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 111.82385744349698,
+        "peTtmCalculated": 111.14340225152077,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -7546,7 +7546,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sh603881",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -7656,7 +7656,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22603881%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -7815,18 +7815,18 @@
       ],
       "group": "idc",
       "quote": {
-        "price": 8.97,
-        "capYi": 161.24,
-        "pb": 1.36,
-        "changePct": -2.29,
+        "price": 8.94,
+        "capYi": 160.7,
+        "pb": 1.35,
+        "changePct": -2.61,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:09+08:00",
+        "dateTime": "2026-12-23T16:14:45+08:00",
         "source": "Tencent",
         "peTtm": null,
         "peTtmDate": null,
         "peTtmSource": null,
-        "providerPe39": -19.15,
-        "providerPe53": -21.24,
+        "providerPe39": -19.09,
+        "providerPe53": -21.17,
         "marketCapBasis": "total_shares_at_A_price",
         "peTtmCalculated": null,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
@@ -7851,7 +7851,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sz300383",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -7961,7 +7961,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22300383%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -8120,20 +8120,20 @@
       ],
       "group": "idc",
       "quote": {
-        "price": 18.21,
-        "capYi": 520.42,
-        "pb": 4.58,
-        "changePct": 0.5,
+        "price": 18.16,
+        "capYi": 519.0,
+        "pb": 4.57,
+        "changePct": 0.22,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:08+08:00",
+        "dateTime": "2026-12-23T16:14:32+08:00",
         "source": "Tencent",
-        "peTtm": 43.39334706,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 43.48913811,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
-        "providerPe39": 43.61,
-        "providerPe53": 39.88,
+        "providerPe39": 43.49,
+        "providerPe53": 39.77,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 43.608512979251124,
+        "peTtmCalculated": 43.489524300048686,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -8162,7 +8162,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sh600845",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -8272,7 +8272,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22600845%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -8431,20 +8431,20 @@
       ],
       "group": "software",
       "quote": {
-        "price": 211.51,
-        "capYi": 981.43,
+        "price": 211.45,
+        "capYi": 981.16,
         "pb": 6.48,
-        "changePct": -2.82,
+        "changePct": -2.85,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:10+08:00",
+        "dateTime": "2026-12-23T16:14:47+08:00",
         "source": "Tencent",
-        "peTtm": 30.64956709,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 29.77648041,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
         "providerPe39": 29.78,
-        "providerPe53": 53.44,
+        "providerPe53": 53.43,
         "marketCapBasis": "total_shares_at_A_price",
-        "peTtmCalculated": 29.784783469792345,
+        "peTtmCalculated": 29.776589414651536,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
       },
       "sources": [
@@ -8467,7 +8467,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sh688111",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -8577,7 +8577,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22688111%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -8736,18 +8736,18 @@
       ],
       "group": "software",
       "quote": {
-        "price": 9.19,
-        "capYi": 314.02,
-        "pb": 4.91,
-        "changePct": -4.67,
+        "price": 9.42,
+        "capYi": 321.88,
+        "pb": 5.03,
+        "changePct": -2.28,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:07+08:00",
+        "dateTime": "2026-12-23T16:14:43+08:00",
         "source": "Tencent",
         "peTtm": null,
         "peTtmDate": null,
         "peTtmSource": null,
-        "providerPe39": -25.36,
-        "providerPe53": -22.6,
+        "providerPe39": -26.0,
+        "providerPe53": -23.17,
         "marketCapBasis": "total_shares_at_A_price",
         "peTtmCalculated": null,
         "peTtmCalculatedSource": "market_cap / reported_TTM_parent_net_profit"
@@ -8772,7 +8772,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sh600588",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -8882,7 +8882,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22600588%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     },
@@ -9046,10 +9046,10 @@
         "pb": 4.5,
         "changePct": -0.46,
         "date": "2026-12-23",
-        "dateTime": "2026-12-23T14:00:08+08:00",
+        "dateTime": "2026-12-23T16:14:43+08:00",
         "source": "Tencent",
-        "peTtm": 33.78655152,
-        "peTtmDate": "2026-12-22",
+        "peTtm": 33.63221096,
+        "peTtmDate": "2026-12-23",
         "peTtmSource": "Eastmoney RPT_VALUEANALYSIS_DET.PE_TTM",
         "providerPe39": 33.63,
         "providerPe53": 36.93,
@@ -9077,7 +9077,7 @@
         {
           "name": "Tencent live A-share quote",
           "url": "https://qt.gtimg.cn/q=sh600570",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         },
         {
           "name": "Eastmoney explicit TTM valuation",
@@ -9187,7 +9187,7 @@
         {
           "name": "Eastmoney explicit TTM valuation",
           "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CTRADE_DATE%2CCLOSE_PRICE%2CCHANGE_RATE%2CTOTAL_MARKET_CAP%2CPE_TTM%2CPE_LAR%2CPB_MRQ&filter=%28SECURITY_CODE+in+%28%22600570%22%29%29%28TRADE_DATE%3E%3D%272026-12-02%27%29%28TRADE_DATE%3C%3D%272026-12-23%27%29&pageSize=500&pageNumber=1&sortColumns=SECURITY_CODE%2CTRADE_DATE&sortTypes=1%2C-1&source=WEB&client=WEB",
-          "retrievedAt": "2026-12-23T14:00:09.700012+08:00"
+          "retrievedAt": "2026-12-23T23:47:57.197914+08:00"
         }
       ]
     }
