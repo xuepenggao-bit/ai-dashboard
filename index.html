@@ -38,9 +38,10 @@
 <link rel="stylesheet" href="assets/market-risk.css?v=20261015a">
 <link rel="stylesheet" href="assets/market-quality.css?v=20261209">
 <link rel="stylesheet" href="assets/market-heat.css?v=20261111a">
-<link rel="stylesheet" href="assets/market-environment.css?v=20261202">
+<link rel="stylesheet" href="assets/market-environment.css?v=20261223">
 <script defer src="assets/market-close-refresh.js?v=20261030a"></script>
 <script defer src="assets/market-kpi-snapshot.js?v=20261105a"></script>
+<script defer src="assets/hk-turnover-compare.js?v=20261223"></script>
 <script defer src="assets/market-industry-leaders.js?v=20261202"></script>
 <script defer src="assets/market-backfill-refresh.js?v=20261105a"></script>
 <style>
@@ -2107,6 +2108,10 @@ body{font-family:'Microsoft YaHei','微软雅黑','PingFang SC',sans-serif;backg
       <div>
         <span class="tx3">最新成交额&nbsp;</span>
         <span id="hkVolumeKpiVal" style="font-size:18px;font-weight:800;color:#be123c">—</span>
+      </div>
+      <div id="hkTurnoverDelta" aria-live="polite">
+        <span class="tx3" id="hkTurnoverLabel">较上个交易日</span>
+        <strong id="hkTurnoverPct">—</strong>
       </div>
       <span id="hkVolumeKpiDate" class="tx3">加载中…</span>
       <span id="hkVolumeKpiCompare" class="tx3" style="color:#64748b">5 日均额 —</span>
@@ -6731,6 +6736,7 @@ function _tabRefresh(idx){
   // 自检页先同步显示缓存，后台读取自行去重；不能被其他页的初始化节流挡住。
   if(tab==='tPre'){ preLoad(); return; }
   if(tab==='t0')globalThis.MarketIndustryLeaders?.refresh()?.catch(()=>{});
+  if(tab==='t0')globalThis.HkTurnoverCompare?.refresh();
   const now=Date.now();
   if(_TAB_TS[idx] && now-_TAB_TS[idx]<_TAB_THROTTLE) return; // 节流
   _TAB_TS[idx]=now;
@@ -7629,7 +7635,8 @@ function _isCurrentHkAmountPartial(latestDate){
   const minute=hk.getUTCHours()*60+hk.getUTCMinutes();
   const weekday=hk.getUTCDay();
   // 港股收市竞价约至 16:10；午休时仍展示上午收市累计值。
-  return latestDate===today&&weekday>=1&&weekday<=5&&minute>=9*60+30&&minute<16*60+10;
+  const close=globalThis.PortfolioMarketSession?.marketState('HK',Date.now()).closeMinute??970;
+  return latestDate===today&&weekday>=1&&weekday<=5&&minute>=9*60+30&&minute<close;
 }
 
 let _hkVolumeFetch=null;
@@ -7667,11 +7674,12 @@ function _renderHkAmountSeries(d,backend=false){
   const kv=document.getElementById('hkVolumeKpiVal'),kd=document.getElementById('hkVolumeKpiDate'),kc=document.getElementById('hkVolumeKpiCnt'),kcmp=document.getElementById('hkVolumeKpiCompare'),kf=document.getElementById('hkVolumeKpiFooter');
   const stamp=_marketKpiStampTs(d.asOf),time=stamp?new Date(stamp+28800000).toISOString().slice(11,16):'';
   if(kv)kv.textContent=d.latestVal.toLocaleString('zh-CN',{maximumFractionDigits:0})+' 亿港元';
+  globalThis.HkTurnoverCompare?.update(d,partial);
   if(kd)kd.textContent=d.latestDate+(time?' '+time:'')+(partial?' · 盘中累计':'')+(backend?' · 后台快照':'');
   if(kc)kc.textContent=`${d.labels.length}交易日 · ${d.dates[0]} 至 ${d.latestDate}`;
   if(kcmp){
     const avg=ma5[ma5.length-1],pct=!partial&&avg?(d.latestVal/avg-1)*100:null;
-    kcmp.textContent=partial?'盘中累计 · 收盘后比较 5 日均额':pct==null?'5 日均额 —':`较 5 日均额 ${pct>=0?'+':''}${pct.toFixed(1)}%`;
+    kcmp.textContent=partial?'同期对比每 10 分钟更新':pct==null?'5 日均额 —':`较 5 日均额 ${pct>=0?'+':''}${pct.toFixed(1)}%`;
     kcmp.style.color=partial||pct==null?'#64748b':pct>=0?'#dc2626':'#059669';
   }
   if(kf)kf.textContent=`来源: ${d.source} · 港股主板成交额 · 柱=每日成交额 · 线=5日均额 · 数据截至 ${d.latestDate}${partial?'（盘中累计）':''}${backend?' · 后台有效快照':''}`;
@@ -10157,6 +10165,7 @@ async function refreshBreadthTrendLive(force=false){
 function _refreshVisibleMacroBreadth(force=false){
   const macro=document.getElementById('t0');
   if(document.hidden||!macro||!macro.classList.contains('active')) return;
+  globalThis.HkTurnoverCompare?.refresh();
   Promise.allSettled([
     refreshBreadthTrendLive(force),
     _refreshAAmountChart(force),
