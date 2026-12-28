@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "modelVersion": "2026-10-15-v1",
-  "updatedAt": "2026-12-25T19:24:18.289Z",
+  "updatedAt": "2026-12-28T02:15:30.709Z",
   "scope": "沪深A股",
   "source": "本页沪深A股市场广度、个股收益、成交额、趋势位置及已披露资金数据；中证全指风险趋势含其官方成分范围",
   "methodology": "收盘综合热度，固定权重100分；市场广度35、赚钱效应20、成交热度25、趋势位置10、资金需求10。仅使用评分日及此前可获得数据；缺项不作零分，有效权重至少85且20/60日均线广度、个股收益中位数、成交活跃度及60日高点位置齐备才出分；有效项按其权重重新归一至100分。分数越高代表交易环境更热，不代表预期收益或市场健康。",
@@ -115,274 +115,6 @@
     }
   ],
   "series": [
-    {
-      "date": "2026-09-24",
-      "asOf": "15:00",
-      "status": "close",
-      "score": 40.592144,
-      "phase": "适中",
-      "coveragePct": 100,
-      "coverage": 100,
-      "availableWeight": 100,
-      "coreReady": true,
-      "components": [
-        {
-          "id": "ma20",
-          "label": "20日均线广度",
-          "group": "市场广度",
-          "weight": 8,
-          "unit": "%",
-          "formula": "收盘价高于20日均线的股票占有效样本比例，直接作为0—100分",
-          "value": 41.1346,
-          "score": 41.1346,
-          "contribution": 3.290768,
-          "available": true,
-          "sourceDate": "2026-09-24",
-          "date": "2026-09-24",
-          "availableOn": "2026-09-24",
-          "availability": "当日收盘数据",
-          "reason": ""
-        },
-        {
-          "id": "ma60",
-          "label": "60日均线广度",
-          "group": "市场广度",
-          "weight": 4,
-          "unit": "%",
-          "formula": "收盘价高于60日均线的股票占有效样本比例，直接作为0—100分",
-          "value": 54.5788,
-          "score": 54.5788,
-          "contribution": 2.183152,
-          "available": true,
-          "sourceDate": "2026-09-24",
-          "date": "2026-09-24",
-          "availableOn": "2026-09-24",
-          "availability": "当日收盘数据",
-          "reason": ""
-        },
-        {
-          "id": "ma120",
-          "label": "120日均线广度",
-          "group": "市场广度",
-          "weight": 3,
-          "unit": "%",
-          "formula": "收盘价高于120日均线的股票占有效样本比例，直接作为0—100分",
-          "value": 29.8297,
-          "score": 29.8297,
-          "contribution": 0.894891,
-          "available": true,
-          "sourceDate": "2026-09-24",
-          "date": "2026-09-24",
-          "availableOn": "2026-09-24",
-          "availability": "当日收盘数据",
-          "reason": ""
-        },
-        {
-          "id": "advanceRatio",
-          "label": "上涨股票占比",
-          "group": "市场广度",
-          "weight": 8,
-          "unit": "%",
-          "formula": "上涨家数÷（上涨家数+下跌家数）×100；平盘不计入分母；涨跌均为零时50分",
-          "value": 21.321794,
-          "score": 21.321794,
-          "contribution": 1.705744,
-          "available": true,
-          "sourceDate": "2026-09-24",
-          "date": "2026-09-24",
-          "availableOn": "2026-09-24",
-          "availability": "当日收盘数据",
-          "reason": ""
-        },
-        {
-          "id": "newHighLowBalance",
-          "label": "52周新高新低强弱",
-          "group": "市场广度",
-          "weight": 6,
-          "unit": "%",
-          "formula": "（新高家数−新低家数）÷52周有效股票数×100；-5%、0%、+5%对应0、50、100分",
-          "value": -0.077927,
-          "score": 49.220729,
-          "contribution": 2.953244,
-          "available": true,
-          "sourceDate": "2026-09-24",
-          "date": "2026-09-24",
-          "availableOn": "2026-09-24",
-          "availability": "当日收盘数据",
-          "reason": ""
-        },
-        {
-          "id": "limitBalance",
-          "label": "涨跌停强弱",
-          "group": "市场广度",
-          "weight": 6,
-          "unit": "%",
-          "formula": "（涨停家数−跌停家数）÷当日有成交且收益有效的沪深A股数×100；-2%、0%、+2%对应0、50、100分；分母来自同日个股收益统计，不推算未知平盘家数",
-          "value": 0.729367,
-          "score": 68.234165,
-          "contribution": 4.09405,
-          "available": true,
-          "sourceDate": "2026-09-24",
-          "date": "2026-09-24",
-          "availableOn": "2026-09-24",
-          "availability": "当日收盘数据",
-          "reason": ""
-        },
-        {
-          "id": "medianReturn",
-          "label": "个股收益中位数",
-          "group": "赚钱效应",
-          "weight": 20,
-          "unit": "%",
-          "formula": "中位数收益-3%、0%、+3%分别对应0、50、100分，区间线性映射并封顶封底",
-          "value": -1.256413,
-          "score": 29.059783,
-          "contribution": 5.811957,
-          "available": true,
-          "sourceDate": "2026-09-24",
-          "date": "2026-09-24",
-          "availableOn": "2026-09-24",
-          "availability": "当日收盘数据",
-          "reason": ""
-        },
-        {
-          "id": "amountRatio20",
-          "label": "成交活跃度",
-          "group": "成交热度",
-          "weight": 20,
-          "unit": "倍",
-          "formula": "当日成交额÷此前20个已收盘交易日平均成交额；0.5、1、1.5倍对应0、50、100分；不含当日均值，不回填未来数据",
-          "value": 0.864098,
-          "score": 36.409773,
-          "contribution": 7.281955,
-          "available": true,
-          "sourceDate": "2026-09-24",
-          "date": "2026-09-24",
-          "availableOn": "2026-09-24",
-          "availability": "当日收盘数据",
-          "reason": ""
-        },
-        {
-          "id": "concentration",
-          "label": "头部成交拥挤度",
-          "group": "成交热度",
-          "weight": 5,
-          "unit": "%",
-          "formula": "成交额前20只股票占比5%、12.5%、20%对应0、50、100分；拥挤只代表热度，不代表市场健康",
-          "value": 9.396062,
-          "score": 29.30708,
-          "contribution": 1.465354,
-          "available": true,
-          "sourceDate": "2026-09-24",
-          "date": "2026-09-24",
-          "availableOn": "2026-09-24",
-          "availability": "当日收盘数据",
-          "reason": ""
-        },
-        {
-          "id": "drawdown",
-          "label": "60日高点位置",
-          "group": "趋势位置",
-          "weight": 10,
-          "unit": "%",
-          "formula": "中证全指距离最近60日高点回撤-20%到0%线性映射至0到100分",
-          "value": -10.5891,
-          "score": 47.0545,
-          "contribution": 4.70545,
-          "available": true,
-          "sourceDate": "2026-09-24",
-          "date": "2026-09-24",
-          "availableOn": "2026-09-24",
-          "availability": "当日收盘数据",
-          "reason": ""
-        },
-        {
-          "id": "margin5d",
-          "label": "融资余额5日变化",
-          "group": "资金需求",
-          "weight": 5,
-          "unit": "%",
-          "formula": "使用严格早于评分日的最近已披露沪深两市融资余额，相比5个交易日前变化；-3%、0%、+3%对应0、50、100分；交易所融资需求代理指标，证券范围遵循源站口径",
-          "value": 0.677941,
-          "score": 61.299012,
-          "contribution": 3.064951,
-          "available": true,
-          "sourceDate": "2026-09-23",
-          "date": "2026-09-23",
-          "availableOn": "2026-09-24",
-          "availability": "采用上一交易日已披露融资余额",
-          "reason": ""
-        },
-        {
-          "id": "etf5d",
-          "label": "代表ETF份额5日变化",
-          "group": "资金需求",
-          "weight": 5,
-          "unit": "%",
-          "formula": "使用严格早于评分日的最近已披露份额，三只代表ETF各自5交易日份额增速等权平均；-3%、0%、+3%对应0、50、100分；非全市场合计",
-          "value": 0.768754,
-          "score": 62.812564,
-          "contribution": 3.140628,
-          "available": true,
-          "sourceDate": "2026-09-23",
-          "date": "2026-09-23",
-          "availableOn": "2026-09-24",
-          "availability": "采用上一交易日已披露份额",
-          "reason": ""
-        }
-      ],
-      "groups": [
-        {
-          "id": "市场广度",
-          "label": "市场广度",
-          "weight": 35,
-          "availableWeight": 35,
-          "score": 43.205283,
-          "contribution": 15.121849
-        },
-        {
-          "id": "赚钱效应",
-          "label": "赚钱效应",
-          "weight": 20,
-          "availableWeight": 20,
-          "score": 29.059785,
-          "contribution": 5.811957
-        },
-        {
-          "id": "成交热度",
-          "label": "成交热度",
-          "weight": 25,
-          "availableWeight": 25,
-          "score": 34.989236,
-          "contribution": 8.747309
-        },
-        {
-          "id": "趋势位置",
-          "label": "趋势位置",
-          "weight": 10,
-          "availableWeight": 10,
-          "score": 47.0545,
-          "contribution": 4.70545
-        },
-        {
-          "id": "资金需求",
-          "label": "资金需求",
-          "weight": 10,
-          "availableWeight": 10,
-          "score": 62.05579,
-          "contribution": 6.205579
-        }
-      ],
-      "contexts": {
-        "rv20": 14.2708,
-        "volatilityStress": "波动平稳"
-      },
-      "activityReference": {
-        "meanPrevious20AmountYuan": 1913131737400,
-        "window": 20,
-        "excludesCurrent": true
-      }
-    },
     {
       "date": "2026-09-28",
       "asOf": "15:00",
@@ -16194,20 +15926,283 @@
         "window": 20,
         "excludesCurrent": true
       }
+    },
+    {
+      "date": "2026-12-25",
+      "asOf": "15:00",
+      "status": "close",
+      "score": 19.122147,
+      "phase": "低温",
+      "coveragePct": 100,
+      "coverage": 100,
+      "availableWeight": 100,
+      "coreReady": true,
+      "components": [
+        {
+          "id": "ma20",
+          "label": "20日均线广度",
+          "group": "市场广度",
+          "weight": 8,
+          "unit": "%",
+          "formula": "收盘价高于20日均线的股票占有效样本比例，直接作为0—100分",
+          "value": 23.0386,
+          "score": 23.0386,
+          "contribution": 1.843088,
+          "available": true,
+          "sourceDate": "2026-12-25",
+          "date": "2026-12-25",
+          "availableOn": "2026-12-25",
+          "availability": "当日收盘数据",
+          "reason": ""
+        },
+        {
+          "id": "ma60",
+          "label": "60日均线广度",
+          "group": "市场广度",
+          "weight": 4,
+          "unit": "%",
+          "formula": "收盘价高于60日均线的股票占有效样本比例，直接作为0—100分",
+          "value": 20.2843,
+          "score": 20.2843,
+          "contribution": 0.811372,
+          "available": true,
+          "sourceDate": "2026-12-25",
+          "date": "2026-12-25",
+          "availableOn": "2026-12-25",
+          "availability": "当日收盘数据",
+          "reason": ""
+        },
+        {
+          "id": "ma120",
+          "label": "120日均线广度",
+          "group": "市场广度",
+          "weight": 3,
+          "unit": "%",
+          "formula": "收盘价高于120日均线的股票占有效样本比例，直接作为0—100分",
+          "value": 16.9786,
+          "score": 16.9786,
+          "contribution": 0.509358,
+          "available": true,
+          "sourceDate": "2026-12-25",
+          "date": "2026-12-25",
+          "availableOn": "2026-12-25",
+          "availability": "当日收盘数据",
+          "reason": ""
+        },
+        {
+          "id": "advanceRatio",
+          "label": "上涨股票占比",
+          "group": "市场广度",
+          "weight": 8,
+          "unit": "%",
+          "formula": "上涨家数÷（上涨家数+下跌家数）×100；平盘不计入分母；涨跌均为零时50分",
+          "value": 13.793103,
+          "score": 13.793103,
+          "contribution": 1.103448,
+          "available": true,
+          "sourceDate": "2026-12-25",
+          "date": "2026-12-25",
+          "availableOn": "2026-12-25",
+          "availability": "当日收盘数据",
+          "reason": ""
+        },
+        {
+          "id": "newHighLowBalance",
+          "label": "52周新高新低强弱",
+          "group": "市场广度",
+          "weight": 6,
+          "unit": "%",
+          "formula": "（新高家数−新低家数）÷52周有效股票数×100；-5%、0%、+5%对应0、50、100分",
+          "value": -10.036886,
+          "score": 0,
+          "contribution": 0,
+          "available": true,
+          "sourceDate": "2026-12-25",
+          "date": "2026-12-25",
+          "availableOn": "2026-12-25",
+          "availability": "当日收盘数据",
+          "reason": ""
+        },
+        {
+          "id": "limitBalance",
+          "label": "涨跌停强弱",
+          "group": "市场广度",
+          "weight": 6,
+          "unit": "%",
+          "formula": "（涨停家数−跌停家数）÷当日有成交且收益有效的沪深A股数×100；-2%、0%、+2%对应0、50、100分；分母来自同日个股收益统计，不推算未知平盘家数",
+          "value": -1.169254,
+          "score": 20.768641,
+          "contribution": 1.246118,
+          "available": true,
+          "sourceDate": "2026-12-25",
+          "date": "2026-12-25",
+          "availableOn": "2026-12-25",
+          "availability": "当日收盘数据",
+          "reason": ""
+        },
+        {
+          "id": "medianReturn",
+          "label": "个股收益中位数",
+          "group": "赚钱效应",
+          "weight": 20,
+          "unit": "%",
+          "formula": "中位数收益-3%、0%、+3%分别对应0、50、100分，区间线性映射并封顶封底",
+          "value": -3.225806,
+          "score": 0,
+          "contribution": 0,
+          "available": true,
+          "sourceDate": "2026-12-25",
+          "date": "2026-12-25",
+          "availableOn": "2026-12-25",
+          "availability": "当日收盘数据",
+          "reason": ""
+        },
+        {
+          "id": "amountRatio20",
+          "label": "成交活跃度",
+          "group": "成交热度",
+          "weight": 20,
+          "unit": "倍",
+          "formula": "当日成交额÷此前20个已收盘交易日平均成交额；0.5、1、1.5倍对应0、50、100分；不含当日均值，不回填未来数据",
+          "value": 0.769632,
+          "score": 26.963183,
+          "contribution": 5.392637,
+          "available": true,
+          "sourceDate": "2026-12-25",
+          "date": "2026-12-25",
+          "availableOn": "2026-12-25",
+          "availability": "当日收盘数据",
+          "reason": ""
+        },
+        {
+          "id": "concentration",
+          "label": "头部成交拥挤度",
+          "group": "成交热度",
+          "weight": 5,
+          "unit": "%",
+          "formula": "成交额前20只股票占比5%、12.5%、20%对应0、50、100分；拥挤只代表热度，不代表市场健康",
+          "value": 8.448182,
+          "score": 22.98788,
+          "contribution": 1.149394,
+          "available": true,
+          "sourceDate": "2026-12-25",
+          "date": "2026-12-25",
+          "availableOn": "2026-12-25",
+          "availability": "当日收盘数据",
+          "reason": ""
+        },
+        {
+          "id": "drawdown",
+          "label": "60日高点位置",
+          "group": "趋势位置",
+          "weight": 10,
+          "unit": "%",
+          "formula": "中证全指距离最近60日高点回撤-20%到0%线性映射至0到100分",
+          "value": -16.537,
+          "score": 17.315,
+          "contribution": 1.7315,
+          "available": true,
+          "sourceDate": "2026-12-25",
+          "date": "2026-12-25",
+          "availableOn": "2026-12-25",
+          "availability": "当日收盘数据",
+          "reason": ""
+        },
+        {
+          "id": "margin5d",
+          "label": "融资余额5日变化",
+          "group": "资金需求",
+          "weight": 5,
+          "unit": "%",
+          "formula": "使用严格早于评分日的最近已披露沪深两市融资余额，相比5个交易日前变化；-3%、0%、+3%对应0、50、100分；交易所融资需求代理指标，证券范围遵循源站口径",
+          "value": -0.877064,
+          "score": 35.382265,
+          "contribution": 1.769113,
+          "available": true,
+          "sourceDate": "2026-12-24",
+          "date": "2026-12-24",
+          "availableOn": "2026-12-25",
+          "availability": "采用上一交易日已披露融资余额",
+          "reason": ""
+        },
+        {
+          "id": "etf5d",
+          "label": "代表ETF份额5日变化",
+          "group": "资金需求",
+          "weight": 5,
+          "unit": "%",
+          "formula": "使用严格早于评分日的最近已披露份额，三只代表ETF各自5交易日份额增速等权平均；-3%、0%、+3%对应0、50、100分；非全市场合计",
+          "value": 1.279342,
+          "score": 71.322374,
+          "contribution": 3.566119,
+          "available": true,
+          "sourceDate": "2026-12-24",
+          "date": "2026-12-24",
+          "availableOn": "2026-12-25",
+          "availability": "采用上一交易日已披露份额",
+          "reason": ""
+        }
+      ],
+      "groups": [
+        {
+          "id": "市场广度",
+          "label": "市场广度",
+          "weight": 35,
+          "availableWeight": 35,
+          "score": 15.752526,
+          "contribution": 5.513384
+        },
+        {
+          "id": "赚钱效应",
+          "label": "赚钱效应",
+          "weight": 20,
+          "availableWeight": 20,
+          "score": 0,
+          "contribution": 0
+        },
+        {
+          "id": "成交热度",
+          "label": "成交热度",
+          "weight": 25,
+          "availableWeight": 25,
+          "score": 26.168124,
+          "contribution": 6.542031
+        },
+        {
+          "id": "趋势位置",
+          "label": "趋势位置",
+          "weight": 10,
+          "availableWeight": 10,
+          "score": 17.315,
+          "contribution": 1.7315
+        },
+        {
+          "id": "资金需求",
+          "label": "资金需求",
+          "weight": 10,
+          "availableWeight": 10,
+          "score": 53.35232,
+          "contribution": 5.335232
+        }
+      ],
+      "contexts": {
+        "rv20": 19.6599,
+        "volatilityStress": "波动平稳"
+      },
+      "activityReference": {
+        "meanPrevious20AmountYuan": 1593452725218.15,
+        "window": 20,
+        "excludesCurrent": true
+      }
     }
   ],
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-25",
   "refreshStatus": {
-    "rejectedIncompleteDates": 1,
-    "latestClosedDate": "2026-12-24",
+    "rejectedIncompleteDates": 0,
+    "latestClosedDate": "2026-12-25",
     "targetDate": "2026-12-25",
-    "pending": true,
-    "blockedBy": [
-      "ma20",
-      "ma60",
-      "ma120",
-      "newHighLowBalance"
-    ],
+    "pending": false,
+    "blockedBy": [],
     "mode": "close_only",
     "note": "各源分批更新期间保留已验证收盘数据，待核心指标齐备后更新当日得分"
   },
@@ -16217,16 +16212,16 @@
       "latestDate": "2026-12-25"
     },
     "ma": {
-      "updatedAt": "2026-12-25T09:58:04+08:00",
-      "latestDate": "2026-12-24"
+      "updatedAt": "2026-12-28T10:14:23+08:00",
+      "latestDate": "2026-12-25"
     },
     "breadth": {
       "updatedAt": "2026-12-25T23:43+08:00",
       "latestDate": "2026-12-25"
     },
     "highLow": {
-      "updatedAt": "2026-12-25T09:58:04+08:00",
-      "latestDate": "2026-12-24"
+      "updatedAt": "2026-12-28T10:14:23+08:00",
+      "latestDate": "2026-12-25"
     },
     "risk": {
       "updatedAt": "2026-12-26T03:19:58+08:00",
@@ -16242,15 +16237,15 @@
     },
     "margin": {
       "updatedAt": null,
-      "latestDate": "2026-12-24"
+      "latestDate": "2026-12-25"
     },
     "qualityClose": {
       "updatedAt": "2026-12-25T22:36:54+08:00",
       "latestDate": "2026-12-25"
     },
     "support": {
-      "updatedAt": "2026-12-26T03:24:15+08:00",
-      "latestDate": "2026-12-25"
+      "updatedAt": "2026-12-28T10:15:28+08:00",
+      "latestDate": "2026-12-28"
     }
   }
 }
