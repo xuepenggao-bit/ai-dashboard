@@ -1,16 +1,19 @@
 {
   "schemaVersion": 1,
-  "displayYear": 2026,
+  "displayYear": 2027,
   "unit": "万户",
   "scope": "上交所个人A股账户新开户数（非去重投资者人数）",
   "sourceUrl": "https://www.sse.com.cn/aboutus/publication/monthly/investor/",
   "seededFrom": "用户提供的上交所月度数据附件",
   "latestReportMonth": "202611",
-  "lastCheckedAt": "2026-12-31T15:17:28+08:00",
-  "lastSuccessAt": "2026-12-31T15:17:28+08:00",
+  "lastCheckedAt": "2027-01-01T00:26:59+08:00",
+  "lastSuccessAt": "2027-01-01T00:26:59+08:00",
   "check": {
-    "status": "ok",
-    "message": "官方检查完成：新增0个月，校正0个月，核验0个月"
+    "status": "partial",
+    "message": "官方检查完成：新增0个月，校正0个月，核验0个月；部分请求失败，未取得的月份保留原数据",
+    "errors": [
+      "2026年12月报: ValueError: 官方月报尚未发布或返回空数据"
+    ]
   },
   "records": [
     {
