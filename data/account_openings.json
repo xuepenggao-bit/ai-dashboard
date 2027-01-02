@@ -6,13 +6,14 @@
   "sourceUrl": "https://www.sse.com.cn/aboutus/publication/monthly/investor/",
   "seededFrom": "用户提供的上交所月度数据附件",
   "latestReportMonth": "202611",
-  "lastCheckedAt": "2027-01-02T00:44:09+08:00",
+  "lastCheckedAt": "2027-01-02T15:03:52+08:00",
   "lastSuccessAt": "2027-01-02T00:44:09+08:00",
   "check": {
-    "status": "partial",
-    "message": "官方检查完成：新增0个月，校正0个月，核验0个月；部分请求失败，未取得的月份保留原数据",
+    "status": "error",
+    "message": "官方检查失败，已保留全部历史数据",
     "errors": [
-      "2026年12月报: ValueError: 官方月报尚未发布或返回空数据"
+      "最新月报: RuntimeError: 官方月报请求失败: HTTP Error 403: Forbidden",
+      "2026年12月报: RuntimeError: 官方月报请求失败: HTTP Error 403: Forbidden"
     ]
   },
   "records": [
